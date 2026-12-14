@@ -1,51 +1,417 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+
+    <title>Gallery | Scarecrow Productions</title>
+
+    <!-- BOOTSTRAP CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- BOOTSTRAP ICONS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- GOOGLE FONT: MONTSERRAT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap" rel="stylesheet">
+
+    <!-- CUSTOM CSS -->
+    <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
-    
+
+    <!-- NAVIGATION -->
+    <nav class="navbar navbar-expand-xl navbar-dark main-nav">
+
+        <!-- FLYING RAVEN -->
+        <img src="img/raven_flight.gif"
+             alt="Flying Raven"
+             class="flying-raven">
+
+        <div class="container-fluid">
+
+            <!-- LOGO / HOME BUTTON -->
+            <a class="navbar-brand nav-logo" href="index.html">
+                <span>SCARECROW</span>
+                <span>PRODUCTIONS</span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#scarecrowNavigation"
+                aria-controls="scarecrowNavigation"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="scarecrowNavigation">
+
+                <ul class="navbar-nav ms-auto nav-menu">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="experience.html">THE EXPERIENCE</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="events.html">EVENTS</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="booking.html">BOOKING</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="photography.html">PHOTO BOOTH</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="gallery.html">GALLERY</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="volunteer.html">VOLUNTEER</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="merch.html">MERCH</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">CONTACT</a>
+                    </li>
+
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- GALLERY PAGE -->
+    <main class="gallery-page">
+
+        <!-- PAGE HEADING -->
+        <section class="gallery-hero container">
+
+            <h1>GALLERY</h1>
+
+            <p>PHOTOS, VIDEOS AND BEHIND-THE-SCENES</p>
+
+        </section>
+
+        <!-- GALLERY CATEGORY FILTERS -->
+        <section class="gallery-categories container">
+
+            <div class="gallery-category-grid">
+
+                <button class="gallery-category active"
+                    type="button"
+                    data-filter="ravensville"
+                    aria-pressed="true">
+
+                    <span class="gallery-category-image">
+                        RAVENSVILLE IMAGE
+                    </span>
+
+                    <span>RAVENSVILLE</span>
+
+                </button>
+
+                <button class="gallery-category"
+                    type="button"
+                    data-filter="dark-carnaval"
+                    aria-pressed="false">
+
+                    <span class="gallery-category-image">
+                        DARK CARNAVAL IMAGE
+                    </span>
+
+                    <span>DARK CARNAVAL</span>
+
+                </button>
+
+                <button class="gallery-category"
+                    type="button"
+                    data-filter="insane-asylum"
+                    aria-pressed="false">
+
+                    <span class="gallery-category-image">
+                        INSANE ASYLUM IMAGE
+                    </span>
+
+                    <span>INSANE ASYLUM</span>
+
+                </button>
+
+                <button class="gallery-category"
+                    type="button"
+                    data-filter="photo-booth"
+                    aria-pressed="false">
+
+                    <span class="gallery-category-image">
+                        PHOTO BOOTH IMAGE
+                    </span>
+
+                    <span>MOBILE PHOTO BOOTH</span>
+
+                </button>
+
+                <button class="gallery-category"
+                    type="button"
+                    data-filter="events"
+                    aria-pressed="false">
+
+                    <span class="gallery-category-image">
+                        EVENTS IMAGE
+                    </span>
+
+                    <span>EVENTS</span>
+
+                </button>
+
+                <button class="gallery-category"
+                    type="button"
+                    data-filter="behind-scenes"
+                    aria-pressed="false">
+
+                    <span class="gallery-category-image">
+                        BEHIND THE SCENES IMAGE
+                    </span>
+
+                    <span>BEHIND THE SCENES</span>
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- GALLERY CONTENT -->
+        <section class="gallery-content-section container">
+
+            <div class="gallery-content-heading">
+
+                <h2 id="gallery-category-title">RAVENSVILLE</h2>
+
+                <p id="gallery-category-description">
+                    Explore photos and videos from Ravensville.
+                </p>
+
+            </div>
+
+            <!-- RAVENSVILLE GALLERY -->
+            <div class="gallery-results" data-gallery="ravensville">
+
+                <div class="gallery-media-placeholder">
+                    RAVENSVILLE PHOTO 1
+                </div>
+
+                <div class="gallery-media-placeholder">
+                    RAVENSVILLE PHOTO 2
+                </div>
+
+                <div class="gallery-media-placeholder">
+                    RAVENSVILLE VIDEO
+                </div>
+
+            </div>
+
+            <!-- DARK CARNAVAL GALLERY -->
+            <div class="gallery-results" data-gallery="dark-carnaval" hidden>
+
+                <div class="gallery-media-placeholder">
+                    DARK CARNAVAL PHOTO 1
+                </div>
+
+                <div class="gallery-media-placeholder">
+                    DARK CARNAVAL PHOTO 2
+                </div>
+
+                <div class="gallery-media-placeholder">
+                    DARK CARNAVAL VIDEO
+                </div>
+
+            </div>
+
+            <!-- INSANE ASYLUM GALLERY -->
+            <div class="gallery-results" data-gallery="insane-asylum" hidden>
+
+                <div class="gallery-coming-soon">
+                    <h3>INSANE ASYLUM</h3>
+                    <p>This experience is currently in development. Gallery content coming soon.</p>
+                    <span>COMING SOON</span>
+                </div>
+
+            </div>
+
+            <!-- PHOTO BOOTH GALLERY -->
+            <div class="gallery-results" data-gallery="photo-booth" hidden>
+
+                <div class="gallery-media-placeholder">
+                    PHOTO BOOTH PHOTO 1
+                </div>
+
+                <div class="gallery-media-placeholder">
+                    PHOTO BOOTH PHOTO 2
+                </div>
+
+                <div class="gallery-media-placeholder">
+                    PHOTO BOOTH VIDEO
+                </div>
+
+            </div>
+
+            <!-- EVENTS GALLERY -->
+            <div class="gallery-results" data-gallery="events" hidden>
+
+                <div class="gallery-coming-soon">
+                    <h3>EVENT HIGHLIGHTS</h3>
+                    <p>Event photos and highlights will be added as Scarecrow Productions begins making appearances.</p>
+                    <span>COMING SOON</span>
+                </div>
+
+            </div>
+
+            <!-- BEHIND THE SCENES GALLERY -->
+            <div class="gallery-results" data-gallery="behind-scenes" hidden>
+
+                <div class="gallery-media-placeholder">
+                    PROP BUILDING
+                </div>
+
+                <div class="gallery-media-placeholder">
+                    CHARACTERS AND COSTUMES
+                </div>
+
+                <div class="gallery-media-placeholder">
+                    THE BUILD
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="footer-main">
+
+            <!-- FOOTER BRAND -->
+            <div class="footer-brand">
+
+                <h3>SCARECROW PRODUCTIONS</h3>
+
+                <p>Bringing the Fear to Your Events</p>
+
+            </div>
+
+            <div class="footer-divider"></div>
+
+            <!-- FOOTER NAVIGATION -->
+            <div class="footer-center">
+
+                <div class="footer-links">
+
+                    <a href="index.html">HOME</a>
+                    <a href="events.html">EVENTS</a>
+                    <a href="booking.html">BOOKING</a>
+                    <a href="contact.html">CONTACT</a>
+
+                </div>
+
+                <div class="footer-bottom">
+
+                    <p>
+                        &copy; 2026 Scarecrow Productions.
+                        All Rights Reserved.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="footer-divider"></div>
+
+            <!-- SOCIAL MEDIA ICONS -->
+            <div class="footer-social">
+
+                <span class="social-icon" aria-label="Facebook">
+                    <i class="bi bi-facebook"></i>
+                </span>
+
+                <span class="social-icon" aria-label="Instagram">
+                    <i class="bi bi-instagram"></i>
+                </span>
+
+                <span class="social-icon" aria-label="YouTube">
+                    <i class="bi bi-youtube"></i>
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- BOOTSTRAP JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- GALLERY CATEGORY FILTER -->
+    <script>
+        const galleryButtons = document.querySelectorAll(".gallery-category");
+        const galleryResults = document.querySelectorAll(".gallery-results");
+
+        const galleryTitle = document.getElementById("gallery-category-title");
+        const galleryDescription = document.getElementById("gallery-category-description");
+
+        const galleryDescriptions = {
+            "ravensville": "Explore photos and videos from Ravensville.",
+            "dark-carnaval": "Explore photos and videos from Dark Carnaval.",
+            "insane-asylum": "A look inside the upcoming Insane Asylum experience.",
+            "photo-booth": "See photo booth setups and memorable photo moments.",
+            "events": "Explore event appearances and highlights.",
+            "behind-scenes": "See the creativity and work behind Scarecrow Productions."
+        };
+
+        galleryButtons.forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                const selectedCategory = button.dataset.filter;
+
+                galleryButtons.forEach(function(item) {
+                    item.classList.remove("active");
+                    item.setAttribute("aria-pressed", "false");
+                });
+
+                button.classList.add("active");
+                button.setAttribute("aria-pressed", "true");
+
+                galleryResults.forEach(function(gallery) {
+                    gallery.hidden = gallery.dataset.gallery !== selectedCategory;
+                });
+
+                galleryTitle.textContent = button.dataset.filter === "photo-booth"
+                    ? "MOBILE PHOTO BOOTH"
+                    : button.textContent.trim();
+
+                galleryDescription.textContent =
+                    galleryDescriptions[selectedCategory];
+
+            });
+
+        });
+    </script>
+
+    <!-- CUSTOM JAVASCRIPT -->
+    <script src="js/main.js"></script>
+
 </body>
 </html>
-
-
-
-
-<!-- ================================= -->
-<!-- PHOTO GALLERY SECTION -->
-<!-- ================================= -->
-
-<section id="gallery" class="gallery-section">
-
-    <!-- SECTION HEADING -->
-     <h2>THE GALLERY</h2>
-     <div class="photo-placeholder">GALLERY PHOTO</div>
-
-     <!-- INTRODUCTIONS -->
-      <p>
-        Take a look behind the scenes at Scarecrow Productions. Explore our haunted attractions, event setups, characters, and photography.
-      </p>
-
-       <div class="gallery-grid row g-4">
-
-        <!-- PHOTO 1: MOBILE HAUNTED ATTRACTION -->
-         <div class="gallery-item col-12 col-md-6 col-lg-4">
-     <div class="photo-placeholder">HAUNTED TRAILER</div>
-         </div>
-
-        <!-- PHOTO 2: HAUNTED MONSTERS-->
-         <div class="gallery-item col-12 col-md-6 col-lg-4">
-             <div class="photo-placeholder">HAUNTED MONSTERS</div>
-
-         </div>
-
-        <!-- PHOTO 3: EVENT SETUP -->
-         <div class="gallery-item col-12 col-md-6 col-lg-4">
-     <div class="photo-placeholder">EVENT PHOTO</div>
-
-         </div>
-
-       </div>
-</section>
