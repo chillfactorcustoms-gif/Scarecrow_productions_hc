@@ -4259,3 +4259,1612 @@ h3 {
     letter-spacing: 2px;
     text-align: center;
 }
+
+/* =========================================
+   WHOLE-PAGE CREEPING FOG
+   ========================================= */
+
+body {
+    position: relative;
+    isolation: isolate;
+}
+
+/* FOG OVER THE PAGE BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 15% 85%,
+            rgba(208, 205, 208, 0.12),
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 80% 70%,
+            rgba(113, 58, 85, 0.14),
+            transparent 60%
+        ),
+        radial-gradient(
+            ellipse at 50% 100%,
+            rgba(208, 205, 208, 0.10),
+            transparent 50%
+        );
+
+    background-size: 200% 200%;
+
+    animation: page-fog-drift 35s ease-in-out infinite alternate;
+}
+
+/* SLOW FOG MOVEMENT */
+
+@keyframes page-fog-drift {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 60%;
+    }
+
+    100% {
+        background-position: 20% 100%;
+    }
+
+}
+
+/* =========================================
+   GLOBAL HEADING GLOW EFFECTS
+   ========================================= */
+
+/* SUBTLE GLOW FOR WHITE AND SILVER HEADINGS */
+
+@keyframes silver-glow {
+    0%, 100% {
+        text-shadow:
+            0 0 2px rgba(220, 220, 220, 0.12);
+    }
+
+    50% {
+        text-shadow:
+            0 0 4px rgba(220, 220, 220, 0.35);
+    }
+}
+
+/* MORE VISIBLE GLOW FOR RED HEADINGS */
+
+@keyframes red-glow {
+    0%, 100% {
+        text-shadow:
+            0 0 2px rgba(180, 20, 35, 0.35);
+    }
+
+    50% {
+        text-shadow:
+            0 0 5px rgba(230, 30, 45, 0.75),
+            0 0 10px rgba(180, 20, 35, 0.40);
+    }
+}
+
+/* DEFAULT HEADING GLOW */
+
+h1,
+h2,
+h3 {
+    animation: silver-glow 12s ease-in-out infinite;
+}
+
+/* RED HOME PAGE HEADINGS */
+
+.upcoming-events-section h2,
+.feature-links-section h2,
+.about-home-section h2,
+.feature-card h3,
+.homepage-main-panels h2,
+.site-footer h2 {
+    animation: red-glow 12s ease-in-out infinite;
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    h1,
+    h2,
+    h3 {
+        animation: none;
+    }
+}
+
+/* =========================================
+   DARK CARNAVAL 18+ ADMISSION RIBBON
+   ========================================= */
+
+.dark-carnaval-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.dark-carnaval-ribbon {
+    position: absolute;
+    top: 18px;
+    right: -38px;
+    z-index: 10;
+
+    width: 150px;
+    padding: 8px 0;
+
+    background: #8b1020;
+    color: #ffffff;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-align: center;
+
+    transform: rotate(45deg);
+
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    pointer-events: none;
+}
+
+/* =========================================
+   DARK CARNAVAL 18+ PAGE NOTICE
+   ========================================= */
+
+.dark-carnaval-age-notice {
+    max-width: 380px;
+    margin: 25px auto 0;
+    padding: 16px 20px;
+
+    background: rgba(15, 8, 10, 0.92);
+    border: 1px solid #8b1020;
+    border-top: 3px solid #a7192d;
+
+    text-align: center;
+
+    box-shadow:
+        0 0 10px rgba(139, 16, 32, 0.25),
+        inset 0 0 12px rgba(139, 16, 32, 0.12);
+}
+
+.age-notice-label {
+    display: block;
+    color: #c9c3c3;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 5px;
+}
+
+.dark-carnaval-age-notice strong {
+    display: block;
+    color: #d3263d;
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.age-notice-description {
+    display: block;
+    color: #e0dada;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 7px;
+}
+
+
+/* =========================================
+   PHOTO BOOTH PAGE CINEMATIC EFFECTS
+========================================= */
+
+.photo-booth-page {
+    position: relative;
+    isolation: isolate;
+}
+
+/* PAGE HEADING */
+
+.photo-booth-heading h1 {
+    color: var(--silver);
+    text-shadow:
+        0 0 8px rgba(139, 16, 28, 0.55),
+        0 0 18px rgba(139, 16, 28, 0.25);
+}
+
+.photo-booth-heading p {
+    text-shadow: 0 0 8px rgba(208, 205, 208, 0.22);
+}
+
+/* FEATURE IMAGE */
+
+.photo-booth-main-image {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--burgundy);
+    background: rgba(17, 16, 20, 0.88);
+    box-shadow: 0 0 22px rgba(139, 16, 28, 0.28);
+}
+
+.photo-booth-main-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 0;
+    transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+.photo-booth-main-image:hover img {
+    transform: scale(1.025);
+    filter: brightness(1.08);
+}
+
+.photo-booth-main-image h2 {
+    margin: 0;
+    padding: 16px 12px;
+    color: var(--silver);
+    background: rgba(17, 16, 20, 0.92);
+    text-align: center;
+    text-shadow: 0 0 10px rgba(139, 16, 28, 0.55);
+}
+
+/* INTRODUCTION PANEL */
+
+.photo-booth-about {
+    padding: 26px;
+    background: rgba(17, 16, 20, 0.76);
+    border-left: 2px solid var(--crimson);
+    box-shadow: 0 0 18px rgba(0, 0, 0, 0.22);
+}
+
+.photo-booth-about h2,
+.photo-booth-character h2,
+.photo-booth-features h2,
+.photo-booth-packages h2 {
+    text-shadow: 0 0 10px rgba(139, 16, 28, 0.35);
+}
+
+/* GALLERY PLACEHOLDERS */
+
+.photo-booth-gallery-placeholder {
+    border-color: rgba(208, 205, 208, 0.65);
+    background:
+        linear-gradient(rgba(17, 16, 20, 0.78), rgba(17, 16, 20, 0.88)),
+        url("../img/corn_field_background.png") center / cover no-repeat;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s ease, border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.photo-booth-gallery-placeholder:hover {
+    transform: translateY(-4px);
+    border-color: var(--crimson);
+    box-shadow: 0 0 18px rgba(139, 16, 28, 0.4);
+}
+
+/* PACKAGE BUTTONS */
+
+.photo-package-button {
+    border-radius: 3px;
+    background: var(--crimson);
+    box-shadow: 0 0 10px rgba(139, 16, 28, 0.18);
+}
+
+.photo-package-button:hover,
+.photo-package-button:focus-visible {
+    background: var(--smoky-purple);
+    border-color: var(--crimson);
+    color: var(--silver);
+    box-shadow: 0 0 14px rgba(139, 16, 28, 0.4);
+}
+
+/* GUEST INFORMATION DROPDOWN */
+
+.photo-booth-guest-info {
+    max-width: 1000px;
+    margin-top: 10px;
+    margin-bottom: 25px;
+}
+
+.photo-booth-details {
+    overflow: hidden;
+    border: 1px solid rgba(139, 16, 28, 0.75);
+    border-radius: 4px;
+    background: rgba(17, 16, 20, 0.88);
+    box-shadow: 0 0 14px rgba(139, 16, 28, 0.16);
+}
+
+.photo-booth-details summary {
+    padding: 16px 20px;
+    color: var(--silver);
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    list-style-position: inside;
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.photo-booth-details summary:hover {
+    color: #ffffff;
+    background: rgba(113, 58, 85, 0.22);
+}
+
+.photo-booth-details[open] summary {
+    border-bottom: 1px solid rgba(139, 16, 28, 0.55);
+}
+
+.photo-booth-details-content {
+    padding: 20px;
+}
+
+.photo-booth-details-content h3 {
+    margin: 15px 0 8px;
+    color: var(--crimson);
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+.photo-booth-details-content h3:first-child {
+    margin-top: 0;
+}
+
+.photo-booth-details-content p {
+    margin: 0 0 14px;
+    color: var(--silver);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.photo-booth-details-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* BOOKING CALLOUT */
+
+.photo-booth-booking {
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid var(--crimson);
+    border-bottom: 1px solid var(--burgundy);
+    background:
+        linear-gradient(rgba(17, 16, 20, 0.82), rgba(17, 16, 20, 0.9)),
+        url("../img/corn_field_background.png") center / cover no-repeat;
+    box-shadow: 0 0 20px rgba(139, 16, 28, 0.18);
+}
+
+.photo-booth-book-button {
+    display: inline-block;
+    padding: 13px 26px;
+    border: 2px solid var(--silver);
+    border-radius: 3px;
+    background: var(--crimson);
+    color: var(--silver);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease,
+                border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.photo-booth-book-button:hover,
+.photo-booth-book-button:focus-visible {
+    border-color: var(--crimson);
+    background: var(--smoky-purple);
+    color: var(--silver);
+    box-shadow: 0 0 15px rgba(139, 16, 28, 0.45);
+}
+
+/* PHOTO BOOTH MOBILE LAYOUT */
+
+@media (max-width: 767px) {
+    .photo-booth-intro,
+    .photo-booth-options {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .photo-booth-about {
+        padding: 22px 18px;
+    }
+
+    .photo-booth-features {
+        padding-right: 0;
+        padding-bottom: 20px;
+        border-right: 0;
+        border-bottom: 1px solid rgba(208, 205, 208, 0.4);
+    }
+
+    .photo-booth-main-image img {
+        max-height: 420px;
+        object-fit: cover;
+    }
+
+    .photo-booth-details summary {
+        padding: 14px;
+        font-size: 11px;
+    }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .photo-booth-main-image img,
+    .photo-booth-gallery-placeholder,
+    .photo-package-button,
+    .photo-booth-book-button {
+        transition: none;
+    }
+
+    .photo-booth-main-image:hover img,
+    .photo-booth-gallery-placeholder:hover {
+        transform: none;
+    }
+}
+
+
+/* =========================================
+   MERCH PAGE CINEMATIC EFFECTS
+========================================= */
+
+/* MERCH CATEGORY CARD HOVER */
+
+.merch-category-card {
+    position: relative;
+    transition:
+        transform 0.4s ease,
+        filter 0.4s ease;
+}
+
+.merch-category-card:hover {
+    transform: translateY(-7px);
+    filter: drop-shadow(0 0 12px rgba(139, 16, 28, 0.45));
+}
+
+/* MERCH IMAGE GLOW AND ZOOM */
+
+.merch-image-placeholder {
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform 0.5s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease,
+        background 0.4s ease;
+}
+
+.merch-category-card:hover .merch-image-placeholder {
+    border-color: var(--crimson);
+    box-shadow:
+        0 0 8px rgba(139, 16, 28, 0.5),
+        0 0 18px rgba(139, 16, 28, 0.25);
+    background: rgba(39, 36, 51, 0.95);
+}
+
+/* MERCH CATEGORY HEADING */
+
+.merch-category-card h2 {
+    transition:
+        color 0.4s ease,
+        text-shadow 0.4s ease;
+}
+
+.merch-category-card:hover h2 {
+    color: var(--crimson);
+    text-shadow:
+        0 0 5px rgba(220, 25, 45, 0.6),
+        0 0 12px rgba(139, 16, 28, 0.4);
+}
+
+/* COMING SOON SECTION GLOW */
+
+.merch-store-section {
+    position: relative;
+    border-top: 1px solid rgba(139, 16, 28, 0.7);
+    border-bottom: 1px solid rgba(139, 16, 28, 0.7);
+
+    box-shadow:
+        0 0 12px rgba(139, 16, 28, 0.15),
+        inset 0 0 18px rgba(139, 16, 28, 0.08);
+
+    animation: merch-store-glow 8s ease-in-out infinite;
+}
+
+@keyframes merch-store-glow {
+
+    0%, 100% {
+        box-shadow:
+            0 0 10px rgba(139, 16, 28, 0.15),
+            inset 0 0 12px rgba(139, 16, 28, 0.05);
+    }
+
+    50% {
+        box-shadow:
+            0 0 20px rgba(139, 16, 28, 0.4),
+            inset 0 0 20px rgba(139, 16, 28, 0.12);
+    }
+}
+
+/* SHOP BUTTON HOVER */
+
+.merch-shop-button {
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.merch-shop-button:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 0 10px rgba(220, 25, 45, 0.6),
+        0 0 20px rgba(139, 16, 28, 0.35);
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .merch-store-section {
+        animation: none;
+    }
+
+    .merch-category-card,
+    .merch-image-placeholder,
+    .merch-category-card h2,
+    .merch-shop-button {
+        transition: none;
+    }
+
+}
+
+
+/* =========================================
+   CONTACT PAGE CINEMATIC EFFECTS
+========================================= */
+
+/* ABOUT IMAGE HOVER */
+.contact-about-image {
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform 0.5s ease,
+        border-color 0.5s ease,
+        box-shadow 0.5s ease;
+}
+
+.contact-about-image:hover {
+    transform: translateY(-5px);
+    border-color: var(--crimson);
+    box-shadow:
+        0 0 10px rgba(139, 16, 28, 0.4),
+        0 0 22px rgba(139, 16, 28, 0.2);
+}
+
+.contact-about-image i {
+    transition:
+        transform 0.5s ease,
+        text-shadow 0.5s ease;
+}
+
+.contact-about-image:hover i {
+    transform: scale(1.12);
+    text-shadow: 0 0 16px rgba(220, 25, 45, 0.7);
+}
+
+
+/* ABOUT CONTENT EFFECTS */
+.contact-about-list li {
+    transition:
+        transform 0.3s ease,
+        color 0.3s ease;
+}
+
+.contact-about-list li:hover {
+    transform: translateX(6px);
+    color: var(--crimson);
+}
+
+.contact-about-list i {
+    transition: text-shadow 0.3s ease;
+}
+
+.contact-about-list li:hover i {
+    text-shadow: 0 0 10px rgba(220, 25, 45, 0.7);
+}
+
+
+/* CONTACT PANELS HOVER */
+.contact-panel {
+    transition:
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.contact-panel:hover {
+    border-color: rgba(139, 16, 28, 0.9);
+    box-shadow:
+        0 0 12px rgba(139, 16, 28, 0.2),
+        inset 0 0 18px rgba(139, 16, 28, 0.04);
+}
+
+
+/* CONTACT FORM FOCUS EFFECTS */
+.contact-form-group input,
+.contact-form-group textarea {
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background-color 0.3s ease;
+}
+
+.contact-form-group input:focus,
+.contact-form-group textarea:focus {
+    background-color: rgba(39, 36, 51, 0.98);
+    box-shadow:
+        0 0 8px rgba(139, 16, 28, 0.45),
+        0 0 16px rgba(139, 16, 28, 0.2);
+}
+
+
+/* CONTACT INFORMATION ICONS */
+.contact-information-item > i {
+    transition:
+        transform 0.4s ease,
+        text-shadow 0.4s ease;
+}
+
+.contact-information-item:hover > i {
+    transform: scale(1.15);
+    text-shadow: 0 0 12px rgba(220, 25, 45, 0.7);
+}
+
+
+/* SOCIAL ICON HOVER */
+.contact-social-icon {
+    transition:
+        transform 0.35s ease,
+        background-color 0.35s ease,
+        color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.contact-social-icon:hover {
+    transform: translateY(-5px);
+    box-shadow:
+        0 0 10px rgba(220, 25, 45, 0.55),
+        0 0 18px rgba(139, 16, 28, 0.3);
+}
+
+
+/* FAQ HOVER EFFECTS */
+.contact-faq-item {
+    transition:
+        border-color 0.35s ease,
+        box-shadow 0.35s ease,
+        background-color 0.35s ease;
+}
+
+.contact-faq-item:hover,
+.contact-faq-item[open] {
+    border-color: var(--crimson);
+    box-shadow: 0 0 12px rgba(139, 16, 28, 0.25);
+}
+
+.contact-faq-item summary {
+    transition:
+        color 0.3s ease,
+        background-color 0.3s ease;
+}
+
+.contact-faq-item summary:hover {
+    background-color: rgba(139, 16, 28, 0.15);
+    color: var(--crimson);
+}
+
+.contact-faq-item summary::after {
+    transition:
+        transform 0.3s ease,
+        text-shadow 0.3s ease;
+}
+
+.contact-faq-item[open] summary::after {
+    text-shadow: 0 0 10px rgba(220, 25, 45, 0.8);
+}
+
+
+/* FAQ LINK HOVER */
+.contact-faq-link {
+    transition:
+        transform 0.3s ease,
+        background-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.contact-faq-link:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 12px rgba(220, 25, 45, 0.5);
+}
+
+
+/* REDUCED MOTION ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    .contact-about-image,
+    .contact-about-image i,
+    .contact-about-list li,
+    .contact-about-list i,
+    .contact-panel,
+    .contact-form-group input,
+    .contact-form-group textarea,
+    .contact-information-item > i,
+    .contact-social-icon,
+    .contact-faq-item,
+    .contact-faq-item summary,
+    .contact-faq-item summary::after,
+    .contact-faq-link {
+        transition: none;
+    }
+
+    .contact-about-image:hover,
+    .contact-about-list li:hover,
+    .contact-social-icon:hover,
+    .contact-faq-link:hover {
+        transform: none;
+    }
+}
+
+
+/* =========================================
+   THE FORGOTTEN WARD
+========================================= */
+
+.forgotten-ward-page {
+    padding-bottom: 60px;
+}
+
+/* HERO SECTION */
+
+.forgotten-ward-hero {
+    position: relative;
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    text-align: center;
+    background:
+        linear-gradient(
+            rgba(8, 7, 10, 0.58),
+            rgba(8, 7, 10, 0.88)
+        ),
+        url("../img/corn_field_background.png") center/cover no-repeat;
+    border-bottom: 1px solid rgba(139, 16, 28, 0.65);
+}
+
+.forgotten-ward-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 10%,
+            rgba(0, 0, 0, 0.65) 100%
+        );
+    pointer-events: none;
+}
+
+.forgotten-ward-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    padding: 70px 20px;
+}
+
+.forgotten-ward-eyebrow,
+.forgotten-ward-section-label {
+    color: var(--crimson);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.forgotten-ward-hero h1 {
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    line-height: 1.1;
+    margin-bottom: 18px;
+    text-shadow: 0 0 18px rgba(0, 0, 0, 0.9);
+}
+
+.forgotten-ward-divider {
+    width: 130px;
+    height: 2px;
+    margin: 22px auto;
+    background: var(--crimson);
+    box-shadow: 0 0 12px rgba(220, 25, 45, 0.7);
+}
+
+.forgotten-ward-hero h2 {
+    color: var(--crimson);
+    font-family: "Montserrat", sans-serif;
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.forgotten-ward-hero-content > p:not(.forgotten-ward-eyebrow) {
+    max-width: 650px;
+    margin: 22px auto;
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 1rem;
+    line-height: 1.9;
+}
+
+.forgotten-ward-status,
+.forgotten-ward-coming-label {
+    display: inline-block;
+    padding: 12px 28px;
+    background: var(--crimson);
+    color: #fff;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    box-shadow: 0 0 18px rgba(139, 16, 28, 0.35);
+}
+
+
+/* INTRODUCTION */
+
+.forgotten-ward-intro {
+    max-width: 900px;
+    padding-top: 75px;
+    padding-bottom: 65px;
+    text-align: center;
+}
+
+.forgotten-ward-intro h2,
+.forgotten-ward-story h2,
+.forgotten-ward-gallery h2,
+.forgotten-ward-coming h2 {
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+    margin-bottom: 22px;
+}
+
+.forgotten-ward-intro > p:last-child {
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.95rem;
+    line-height: 2;
+    white-space: pre-line;
+}
+
+
+/* STORY SECTION */
+
+.forgotten-ward-story {
+    padding: 75px 20px;
+    background:
+        linear-gradient(
+            rgba(10, 9, 13, 0.94),
+            rgba(17, 16, 20, 0.96)
+        );
+    border-top: 1px solid rgba(139, 16, 28, 0.45);
+    border-bottom: 1px solid rgba(139, 16, 28, 0.45);
+}
+
+.forgotten-ward-story-content {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 35px;
+    background: rgba(0, 0, 0, 0.25);
+    border-left: 3px solid var(--crimson);
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.35);
+}
+
+.forgotten-ward-story h2 {
+    margin-bottom: 28px;
+}
+
+.forgotten-ward-story-content > p:not(.forgotten-ward-section-label) {
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.95rem;
+    line-height: 2;
+    margin-bottom: 22px;
+}
+
+.forgotten-ward-final-line {
+    color: var(--crimson) !important;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-align: center;
+    padding-top: 15px;
+}
+
+
+/* GALLERY */
+
+.forgotten-ward-gallery {
+    padding-top: 75px;
+    padding-bottom: 65px;
+}
+
+.forgotten-ward-gallery-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.forgotten-ward-gallery-heading > p:last-child {
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.9rem;
+}
+
+.forgotten-ward-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.forgotten-ward-photo {
+    position: relative;
+    min-height: 260px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 20px;
+    overflow: hidden;
+    background:
+        linear-gradient(
+            rgba(12, 10, 14, 0.25),
+            rgba(12, 10, 14, 0.9)
+        );
+    border: 1px solid rgba(208, 205, 208, 0.35);
+    transition:
+        transform 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.forgotten-ward-photo span {
+    position: relative;
+    z-index: 1;
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.forgotten-ward-photo:hover {
+    transform: translateY(-6px);
+    border-color: var(--crimson);
+    box-shadow: 0 0 18px rgba(139, 16, 28, 0.35);
+}
+
+
+/* COMING SOON */
+
+.forgotten-ward-coming {
+    max-width: 900px;
+    padding: 55px 25px;
+    text-align: center;
+    background: rgba(17, 16, 20, 0.85);
+    border-top: 1px solid var(--crimson);
+    border-bottom: 1px solid var(--crimson);
+    box-shadow:
+        0 0 15px rgba(139, 16, 28, 0.15),
+        inset 0 0 20px rgba(139, 16, 28, 0.06);
+    animation: forgotten-ward-glow 8s ease-in-out infinite;
+}
+
+.forgotten-ward-coming > p:not(.forgotten-ward-section-label) {
+    max-width: 650px;
+    margin: 0 auto 28px;
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.9;
+}
+
+@keyframes forgotten-ward-glow {
+    0%, 100% {
+        box-shadow: 0 0 12px rgba(139, 16, 28, 0.15);
+    }
+
+    50% {
+        box-shadow: 0 0 25px rgba(139, 16, 28, 0.38);
+    }
+}
+
+
+/* RETURN LINK */
+
+.forgotten-ward-return {
+    padding-top: 45px;
+    text-align: center;
+}
+
+.forgotten-ward-return a {
+    display: inline-block;
+    padding: 13px 25px;
+    color: var(--silver);
+    border: 1px solid var(--crimson);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition:
+        color 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.forgotten-ward-return a:hover {
+    color: #fff;
+    background: var(--crimson);
+    box-shadow: 0 0 15px rgba(139, 16, 28, 0.45);
+}
+
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 767px) {
+
+    .forgotten-ward-hero {
+        min-height: 480px;
+    }
+
+    .forgotten-ward-hero-content {
+        padding: 55px 18px;
+    }
+
+    .forgotten-ward-eyebrow,
+    .forgotten-ward-section-label {
+        letter-spacing: 2px;
+        font-size: 0.7rem;
+    }
+
+    .forgotten-ward-hero h2 {
+        letter-spacing: 2px;
+    }
+
+    .forgotten-ward-intro {
+        padding-top: 50px;
+        padding-bottom: 45px;
+    }
+
+    .forgotten-ward-story {
+        padding: 45px 15px;
+    }
+
+    .forgotten-ward-story-content {
+        padding: 22px 18px;
+    }
+
+    .forgotten-ward-gallery {
+        padding-top: 50px;
+        padding-bottom: 45px;
+    }
+
+    .forgotten-ward-gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .forgotten-ward-photo {
+        min-height: 220px;
+    }
+
+    .forgotten-ward-coming {
+        padding: 40px 18px;
+    }
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .forgotten-ward-coming {
+        animation: none;
+    }
+
+    .forgotten-ward-photo,
+    .forgotten-ward-return a {
+        transition: none;
+    }
+
+    .forgotten-ward-photo:hover {
+        transform: none;
+    }
+}
+
+
+/* =========================================
+   KRAMPUS: THE WINTER HUNT
+========================================= */
+
+.winter-hunt-page {
+    padding-bottom: 60px;
+}
+
+/* HERO SECTION */
+
+.winter-hunt-hero {
+    position: relative;
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(90, 110, 130, 0.18),
+            transparent 65%
+        ),
+        linear-gradient(
+            180deg,
+            #111923 0%,
+            #17151b 55%,
+            #09090c 100%
+        );
+
+    border-bottom: 1px solid rgba(139, 16, 28, 0.65);
+}
+
+.winter-hunt-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(190, 210, 225, 0.12),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 80% 70%,
+            rgba(139, 16, 28, 0.12),
+            transparent 30%
+        );
+
+    animation: winter-hunt-atmosphere 10s ease-in-out infinite alternate;
+}
+
+.winter-hunt-hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.12),
+            rgba(0, 0, 0, 0.65)
+        );
+
+    pointer-events: none;
+}
+
+.winter-hunt-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    padding: 75px 20px;
+}
+
+.winter-hunt-eyebrow,
+.winter-hunt-section-label {
+    color: var(--crimson);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.winter-hunt-hero h1 {
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: clamp(3.5rem, 9vw, 7rem);
+    line-height: 1.1;
+    margin-bottom: 15px;
+    text-shadow:
+        0 0 12px rgba(180, 205, 225, 0.25),
+        0 0 25px rgba(0, 0, 0, 0.9);
+}
+
+.winter-hunt-divider {
+    width: 140px;
+    height: 2px;
+    margin: 22px auto;
+    background: var(--crimson);
+    box-shadow: 0 0 12px rgba(220, 25, 45, 0.7);
+}
+
+.winter-hunt-hero h2 {
+    color: #b8c8d5;
+    font-family: "Montserrat", sans-serif;
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    font-weight: 800;
+    letter-spacing: 5px;
+}
+
+.winter-hunt-hero-content > p:not(.winter-hunt-eyebrow) {
+    max-width: 650px;
+    margin: 24px auto;
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 1rem;
+    line-height: 1.9;
+}
+
+.winter-hunt-status,
+.winter-hunt-coming-label {
+    display: inline-block;
+    padding: 12px 28px;
+    background: var(--crimson);
+    color: #fff;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    box-shadow: 0 0 18px rgba(139, 16, 28, 0.35);
+}
+
+
+/* INTRODUCTION */
+
+.winter-hunt-intro {
+    max-width: 900px;
+    padding-top: 75px;
+    padding-bottom: 65px;
+    text-align: center;
+}
+
+.winter-hunt-intro h2,
+.winter-hunt-story h2,
+.winter-hunt-gallery h2,
+.winter-hunt-coming h2 {
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+    margin-bottom: 22px;
+}
+
+.winter-hunt-intro > p:last-child {
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.95rem;
+    line-height: 2;
+    white-space: pre-line;
+}
+
+
+/* STORY UNDER CONSTRUCTION */
+
+.winter-hunt-story {
+    padding: 75px 20px;
+
+    background:
+        linear-gradient(
+            rgba(10, 13, 18, 0.96),
+            rgba(17, 16, 20, 0.96)
+        );
+
+    border-top: 1px solid rgba(139, 16, 28, 0.45);
+    border-bottom: 1px solid rgba(139, 16, 28, 0.45);
+}
+
+.winter-hunt-story-content {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 35px;
+
+    background: rgba(0, 0, 0, 0.28);
+    border-left: 3px solid var(--crimson);
+
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.35);
+}
+
+.winter-hunt-story h2 {
+    margin-bottom: 28px;
+}
+
+.winter-hunt-construction {
+    padding: 35px 25px;
+    text-align: center;
+    background: rgba(25, 34, 44, 0.45);
+    border: 1px solid rgba(170, 195, 215, 0.25);
+}
+
+.winter-hunt-warning-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+
+    border: 2px solid var(--crimson);
+    border-radius: 50%;
+
+    color: var(--crimson);
+    font-family: "Montserrat", sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.winter-hunt-construction h3 {
+    color: #b8c8d5;
+    font-family: "Montserrat", sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.winter-hunt-construction p {
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.9;
+    white-space: pre-line;
+}
+
+.winter-hunt-classified {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--crimson);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+
+/* GALLERY */
+
+.winter-hunt-gallery {
+    padding-top: 75px;
+    padding-bottom: 65px;
+}
+
+.winter-hunt-gallery-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.winter-hunt-gallery-heading > p:last-child {
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.9rem;
+}
+
+.winter-hunt-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.winter-hunt-photo {
+    position: relative;
+    min-height: 260px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 20px;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(80, 100, 120, 0.2),
+            rgba(10, 12, 17, 0.95)
+        );
+
+    border: 1px solid rgba(170, 195, 215, 0.3);
+
+    transition:
+        transform 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.winter-hunt-photo span {
+    position: relative;
+    z-index: 1;
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.winter-hunt-photo:hover {
+    transform: translateY(-6px);
+    border-color: var(--crimson);
+    box-shadow: 0 0 18px rgba(139, 16, 28, 0.35);
+}
+
+
+/* COMING SOON */
+
+.winter-hunt-coming {
+    max-width: 900px;
+    padding: 55px 25px;
+    text-align: center;
+
+    background: rgba(17, 20, 27, 0.9);
+
+    border-top: 1px solid var(--crimson);
+    border-bottom: 1px solid var(--crimson);
+
+    animation: winter-hunt-glow 8s ease-in-out infinite;
+}
+
+.winter-hunt-coming > p:not(.winter-hunt-section-label) {
+    max-width: 650px;
+    margin: 0 auto 28px;
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.9;
+}
+
+@keyframes winter-hunt-glow {
+    0%, 100% {
+        box-shadow: 0 0 12px rgba(139, 16, 28, 0.15);
+    }
+
+    50% {
+        box-shadow: 0 0 25px rgba(139, 16, 28, 0.38);
+    }
+}
+
+@keyframes winter-hunt-atmosphere {
+    from {
+        opacity: 0.45;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+}
+
+
+/* RETURN LINK */
+
+.winter-hunt-return {
+    padding-top: 45px;
+    text-align: center;
+}
+
+.winter-hunt-return a {
+    display: inline-block;
+    padding: 13px 25px;
+
+    color: var(--silver);
+    border: 1px solid var(--crimson);
+
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-decoration: none;
+
+    transition:
+        color 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.winter-hunt-return a:hover {
+    color: #fff;
+    background: var(--crimson);
+    box-shadow: 0 0 15px rgba(139, 16, 28, 0.45);
+}
+
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 767px) {
+
+    .winter-hunt-hero {
+        min-height: 480px;
+    }
+
+    .winter-hunt-hero-content {
+        padding: 55px 18px;
+    }
+
+    .winter-hunt-eyebrow,
+    .winter-hunt-section-label {
+        letter-spacing: 2px;
+        font-size: 0.7rem;
+    }
+
+    .winter-hunt-hero h2 {
+        letter-spacing: 2px;
+    }
+
+    .winter-hunt-intro {
+        padding-top: 50px;
+        padding-bottom: 45px;
+    }
+
+    .winter-hunt-story {
+        padding: 45px 15px;
+    }
+
+    .winter-hunt-story-content {
+        padding: 22px 18px;
+    }
+
+    .winter-hunt-construction {
+        padding: 25px 15px;
+    }
+
+    .winter-hunt-gallery {
+        padding-top: 50px;
+        padding-bottom: 45px;
+    }
+
+    .winter-hunt-gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .winter-hunt-photo {
+        min-height: 220px;
+    }
+
+    .winter-hunt-coming {
+        padding: 40px 18px;
+    }
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .winter-hunt-coming,
+    .winter-hunt-hero::before {
+        animation: none;
+    }
+
+    .winter-hunt-photo,
+    .winter-hunt-return a {
+        transition: none;
+    }
+
+    .winter-hunt-photo:hover {
+        transform: none;
+    }
+}
