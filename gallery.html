@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -137,14 +138,27 @@
 
                 <button class="gallery-category"
                     type="button"
-                    data-filter="insane-asylum"
+                    data-filter="forgotten-ward"
                     aria-pressed="false">
 
                     <span class="gallery-category-image">
-                        INSANE ASYLUM IMAGE
+                        THE FORGOTTEN WARD IMAGE
                     </span>
 
-                    <span>INSANE ASYLUM</span>
+                    <span>THE FORGOTTEN WARD</span>
+
+                </button>
+
+                <button class="gallery-category"
+                    type="button"
+                    data-filter="winter-hunt"
+                    aria-pressed="false">
+
+                    <span class="gallery-category-image">
+                        THE WINTER HUNT IMAGE
+                    </span>
+
+                    <span>THE WINTER HUNT</span>
 
                 </button>
 
@@ -238,11 +252,22 @@
 
             </div>
 
-            <!-- INSANE ASYLUM GALLERY -->
-            <div class="gallery-results" data-gallery="insane-asylum" hidden>
+            <!-- THE FORGOTTEN WARD GALLERY -->
+            <div class="gallery-results" data-gallery="forgotten-ward" hidden>
 
                 <div class="gallery-coming-soon">
-                    <h3>INSANE ASYLUM</h3>
+                    <h3>THE FORGOTTEN WARD</h3>
+                    <p>This experience is currently in development. Gallery content coming soon.</p>
+                    <span>COMING SOON</span>
+                </div>
+
+            </div>
+
+            <!-- THE WINTER HUNT GALLERY -->
+            <div class="gallery-results" data-gallery="winter-hunt" hidden>
+
+                <div class="gallery-coming-soon">
+                    <h3>THE WINTER HUNT</h3>
                     <p>This experience is currently in development. Gallery content coming soon.</p>
                     <span>COMING SOON</span>
                 </div>
@@ -374,7 +399,8 @@
         const galleryDescriptions = {
             "ravensville": "Explore photos and videos from Ravensville.",
             "dark-carnaval": "Explore photos and videos from Dark Carnaval.",
-            "insane-asylum": "A look inside the upcoming Insane Asylum experience.",
+            "forgotten-ward": "Explore photos and videos from The Forgotten Ward.",
+            "winter-hunt": "Explore photos and videos from The Winter Hunt.",
             "photo-booth": "See photo booth setups and memorable photo moments.",
             "events": "Explore event appearances and highlights.",
             "behind-scenes": "See the creativity and work behind Scarecrow Productions."

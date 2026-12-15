@@ -1,0 +1,5870 @@
+
+/* FONTS */
+@font-face {
+    font-family: 'Capture it';
+    src: url('../fonts/capture_it.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* BRAND COLORS */
+:root {
+    --charcoal: #111014;
+    --smoky-purple: #272433;
+    --crimson: #8B101C;
+    --silver: #D0CDD0;
+    --burgundy: #713A55;
+}
+
+/* GENERAL PAGE SETTINGS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--charcoal);
+    background-image: url("../img/corn_field_background.png");
+    background-size: cover;
+    background-position: center top;
+    background-attachment: scroll;
+    background-repeat: no-repeat;
+    color: var(--silver);
+    font-family: 'Montserrat', sans-serif;
+}
+
+h1,
+h2,
+h3 {
+    font-family: 'Capture it', Arial, sans-serif;
+}
+
+/* TOP INFORMATION BAR */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 12px 5%;
+    background-color: var(--smoky-purple);
+    color: var(--silver);
+}
+
+.top-bar-services span {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.top-bar-services a {
+    color: var(--silver);
+    font-size: 15px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.top-bar-social {
+    display: flex;
+    gap: 15px;
+}
+
+/* MAIN NAVIGATION */
+.main-nav {
+    padding: 20px 5%;
+    background-color: var(--charcoal);
+    position: relative;
+}
+
+.main-nav .nav-logo a {
+    color: var(--silver);
+    font-family: 'Capture it', Arial, sans-serif;
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.nav-logo img {
+    width: 100px;
+    height: auto;
+    display: block;
+}
+
+.nav-menu {
+    gap: 16px;
+    position: relative;
+    left: 0;
+}
+
+.nav-menu a {
+    color: var(--silver);
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.nav-menu a:hover {
+    color: var(--crimson);
+}
+
+.nav-menu .booking-link {
+    padding: 10px 16px;
+    border-radius: 3px;
+    background-color: var(--crimson);
+    color: var(--silver);
+}
+
+.nav-menu .booking-link:hover {
+    background-color: var(--burgundy);
+    color: var(--silver);
+}
+
+/* HOMEPAGE HERO BANNER */
+.hero-section {
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+}
+
+.hero-banner-image {
+    display: block;
+    width: calc(100% + 60px);
+    height: auto;
+    position: relative;
+    left: -60px;
+}
+
+/* HERO ACTION BUTTONS */
+.hero-section > .hero-button {
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    transform: translateX(-50%);
+}
+
+.hero-section .hero-button a.btn {
+    border: 2px solid var(--silver);
+    border-radius: 4px;
+    background-color: var(--crimson);
+    color: var(--silver);
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    padding: 14px 26px;
+    font-size: 16px;
+}
+
+.hero-section .hero-button a.btn:hover {
+    border-color: var(--crimson);
+    background-color: var(--smoky-purple);
+    color: var(--silver);
+}
+
+.hero-section .hero-button a.btn:focus,
+.hero-section .hero-button a.btn:active {
+    border-color: var(--crimson);
+    background-color: var(--smoky-purple);
+    color: var(--silver);
+    box-shadow: none;
+}
+
+.hero-section .hero-button .booking-button {
+    position: relative;
+    left: 75px;
+}
+
+/* QUICK-LINK CARDS */
+.quick-links-section {
+    padding: 0;
+}
+
+.quick-link-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100px;
+    padding: 12px 12px 4px;
+    border: none;
+    border-radius: 4px;
+    background-color: rgba(17, 16, 20, 0.62);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    color: var(--silver);
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.quick-link-card:hover,
+.quick-link-card:focus-visible {
+    background-color: rgba(17, 16, 20, 0.78);
+}
+
+.quick-link-card h2 {
+    margin-bottom: 3px;
+    color: var(--silver);
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+.quick-link-card p {
+    margin-bottom: 15px;
+    color: var(--silver);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.quick-link-card:hover h2,
+.quick-link-card:hover p,
+.quick-link-card:focus-visible h2,
+.quick-link-card:focus-visible p {
+    color: var(--silver);
+}
+
+/* HOMEPAGE MAIN PANELS */
+.homepage-main-panels > section {
+    padding: 25px;
+    border: none;
+    border-radius: 4px;
+    background-color: rgba(17, 16, 20, 0.62);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+
+.homepage-main-panels h2 {
+    margin-bottom: 15px;
+    color: var(--crimson);
+    font-size: 24px;
+    letter-spacing: 1px;
+}
+
+.homepage-main-panels h2::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 3px;
+    margin-top: 12px;
+    background-color: var(--crimson);
+}
+
+.homepage-main-panels p {
+    max-width: 850px;
+    margin-bottom: 20px;
+    color: var(--silver);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.homepage-main-panels a {
+    color: var(--silver);
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.homepage-main-panels a:hover {
+    color: var(--crimson);
+}
+
+/* HOMEPAGE PHOTO PLACEHOLDERS */
+.homepage-main-panels .photo-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 180px;
+    margin-bottom: 20px;
+    padding: 20px;
+    border: 1px dashed var(--silver);
+    background-color: rgba(39, 36, 51, 0.55);
+    color: var(--silver);
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+/* FOOTER */
+.site-footer {
+    padding: 20px 5%;
+    border: none;
+    border-top: none;
+    background-color: rgba(17, 16, 20, 0.72);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    color: var(--silver);
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.site-footer h2 {
+    margin-bottom: 8px;
+    color: var(--crimson);
+    font-size: 26px;
+    letter-spacing: 2px;
+}
+
+.site-footer p {
+    margin-bottom: 8px;
+    color: var(--silver);
+}
+
+.site-footer a {
+    color: var(--silver);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.site-footer a:hover {
+    color: var(--crimson);
+}
+
+.footer-links {
+    align-items: center;
+    justify-content: center;
+    margin-top: 12px;
+    margin-bottom: 12px;
+}
+
+.site-footer .copyright {
+    margin-bottom: 0;
+    font-size: 11px;
+}
+
+/* CREEPING FOG ANIMATION */
+.hero-section::after,
+.events-header::after {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    content: "";
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 20% 80%, rgba(208, 205, 208, 0.18), transparent 55%),
+        radial-gradient(ellipse at 75% 65%, rgba(113, 58, 85, 0.20), transparent 60%),
+        radial-gradient(ellipse at 50% 100%, rgba(208, 205, 208, 0.15), transparent 50%);
+    background-size: 200% 200%;
+    animation: creeping-fog 4s ease-in-out infinite alternate;
+}
+
+.events-header h1,
+.events-header p {
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes creeping-fog {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 100% 50%;
+    }
+}
+
+/* MOBILE VIEW-SCREEN HERO BUTTONS */
+@media (max-width: 576px) {
+    .hero-section > .hero-button {
+        width: 100%;
+        left: 50%;
+        bottom: 8%;
+        gap: 6px;
+        justify-content: center;
+    }
+
+    .hero-section .hero-button a.btn {
+        padding: 4px 6px;
+        font-size: 8px;
+        letter-spacing: 0;
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+
+    .hero-section .hero-button .booking-button {
+        left: 0;
+    }
+}
+
+/* EXPERIENCE PAGE HERO */
+.experience-page .page-hero {
+    background-color: rgba(17, 16, 20, 0.82);
+    padding: 60px 5%;
+    text-align: center;
+    border-bottom: 2px solid var(--crimson);
+}
+
+.experience-page .page-hero h1 {
+    font-size: 48px;
+    letter-spacing: 4px;
+    text-shadow: 0 0 15px rgba(139, 16, 28, 0.7);
+    margin-bottom: 15px;
+}
+
+.experience-page .page-hero p {
+    margin: 0 auto 35px;
+    font-size: 15px;
+    letter-spacing: 3px;
+}
+
+.experience-video {
+    width: 100%;
+    max-width: 1100px;
+    aspect-ratio: 16 / 9;
+    margin: 0 auto;
+    border: 2px solid var(--burgundy);
+    box-shadow: 0 0 25px rgba(139, 16, 28, 0.35);
+    overflow: hidden;
+}
+
+.experience-video .hero-video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border: 0;
+}
+
+.section-photo {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+/* FLYING RAVEN */
+.flying-raven {
+    position: absolute;
+    top: 50%;
+    left: -150px;
+    width: 140px;
+    height: auto;
+    z-index: 10;
+    transform: translateY(-50%);
+    animation: raven-fly 12s linear infinite;
+}
+
+@keyframes raven-fly {
+    from {
+        left: -150px;
+    }
+
+    to {
+        left: calc(100% + 150px);
+    }
+}
+
+/* EVENT PAGE STYLES */
+.events-header {
+    text-align: center;
+    padding: 60px 20px;
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+}
+
+.events-header h1 {
+    color: #c0c0c0;
+    text-shadow: 0 0 10px rgba(139, 0, 0, 0.8);
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.events-header p {
+    color: var(--silver);
+    font-size: 18px;
+    letter-spacing: 1px;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+/* RAVENSVILLE WELCOME BANNER */
+.ravensville-banner {
+    width: 100%;
+    padding: 40px 0;
+    text-align: center;
+}
+
+.ravensville-banner img {
+    width: 100%;
+    max-width: 1200px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border: 2px solid var(--burgundy);
+    box-shadow: 0 0 20px rgba(139, 16, 28, 0.5);
+}
+
+/* RAVENSVILLE INTRODUCTION */
+.ravensville-intro {
+    padding: 50px 20px;
+    background: rgba(17, 16, 20, 0.85);
+    border-top: 1px solid var(--burgundy);
+}
+
+.ravensville-intro h1 {
+    color: var(--silver);
+    font-family: 'Capture it', serif;
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px var(--crimson);
+    margin-bottom: 25px;
+}
+
+.ravensville-intro p {
+    color: var(--silver);
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 850px;
+    margin: 15px auto;
+}
+
+/* FEATURED EVENT POP-UP */
+#featuredEventModal .modal-content {
+    background: var(--charcoal);
+    color: var(--silver);
+    border: 2px solid var(--burgundy);
+    box-shadow: 0 0 25px rgba(139, 16, 28, 0.7);
+}
+
+#featuredEventModal .modal-header {
+    border-bottom: 1px solid var(--burgundy);
+}
+
+#featuredEventModal .modal-title {
+    color: var(--silver);
+    font-family: 'Capture it', serif;
+    letter-spacing: 2px;
+}
+
+#featuredEventModal .btn-close {
+    filter: invert(1);
+}
+
+.featured-event-image {
+    width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+    margin-bottom: 25px;
+}
+
+#featuredEventModal h3 {
+    color: var(--silver);
+    text-shadow: 0 0 10px var(--crimson);
+    margin-bottom: 15px;
+}
+
+#featuredEventModal p {
+    color: var(--silver);
+    line-height: 1.7;
+}
+
+#featuredEventModal .btn-danger {
+    background-color: var(--crimson);
+    border-color: var(--crimson);
+    padding: 12px 30px;
+    letter-spacing: 2px;
+}
+
+#featuredEventModal .btn-danger:hover {
+    background-color: var(--burgundy);
+    border-color: var(--burgundy);
+}
+
+#featuredEventModal a:not(.btn) {
+    color: var(--silver);
+    text-decoration: none;
+}
+
+#featuredEventModal a:not(.btn):hover {
+    color: var(--crimson);
+}
+
+/* THE STORY OF RAVENSVILLE */
+.ravensville-story {
+    padding: 60px 20px;
+    background: rgba(17, 16, 20, 0.88);
+    border-top: 1px solid var(--burgundy);
+}
+
+.ravensville-story h2 {
+    color: var(--silver);
+    font-family: 'Capture it', serif;
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px var(--crimson);
+    margin-bottom: 35px;
+}
+
+.ravensville-story p {
+    color: var(--silver);
+    font-size: 18px;
+    line-height: 1.9;
+    max-width: 1200px;
+    margin: 30px auto;
+    text-align: center;
+}
+
+/* =========================================
+   NEW HOMEPAGE DESIGN
+   DESKTOP / TABLET / MOBILE
+========================================= */
+
+/* UPCOMING EVENTS */
+.upcoming-events-section {
+    width: min(1200px, 90%);
+    margin: 55px auto;
+    padding: 35px;
+    background-color: rgba(17, 16, 20, 0.68);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.upcoming-events-section h2,
+.feature-links-section h2,
+.about-home-section h2 {
+    margin-bottom: 25px;
+    color: var(--crimson);
+    font-size: clamp(26px, 3vw, 38px);
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.upcoming-events-section > p {
+    max-width: 850px;
+    margin: 0 auto 30px;
+    color: var(--silver);
+    font-size: 15px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.event-card {
+    height: 100%;
+    overflow: hidden;
+    background-color: rgba(17, 16, 20, 0.82);
+    color: var(--silver);
+    text-align: center;
+}
+
+.event-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.event-card .event-image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    padding: 15px;
+    background-color: rgba(39, 36, 51, 0.8);
+    color: var(--silver);
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.event-card-content {
+    padding: 22px 18px;
+}
+
+.event-card h3 {
+    margin-bottom: 12px;
+    color: var(--silver);
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+.event-card p {
+    margin-bottom: 18px;
+    color: var(--silver);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.event-card a {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid var(--silver);
+    border-radius: 3px;
+    background-color: var(--crimson);
+    color: var(--silver);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.event-card a:hover,
+.event-card a:focus-visible {
+    background-color: var(--smoky-purple);
+    color: var(--silver);
+}
+
+/* FOUR FEATURE LINKS */
+.feature-links-section {
+    width: min(1200px, 90%);
+    margin: 55px auto;
+}
+
+.feature-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    min-height: 180px;
+    padding: 28px 20px;
+    background-color: rgba(17, 16, 20, 0.72);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    color: var(--silver);
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.feature-card:hover,
+.feature-card:focus-visible {
+    background-color: rgba(39, 36, 51, 0.92);
+    color: var(--silver);
+    transform: translateY(-4px);
+}
+
+.feature-card h3 {
+    margin-bottom: 12px;
+    color: var(--crimson);
+    font-size: 23px;
+    letter-spacing: 1px;
+}
+
+.feature-card p {
+    margin: 0;
+    color: var(--silver);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* ABOUT SCARECROW PRODUCTIONS */
+.about-home-section {
+    width: min(1200px, 90%);
+    margin: 55px auto;
+    padding: 38px;
+    background-color: rgba(17, 16, 20, 0.72);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    text-align: center;
+}
+
+.about-home-section p {
+    max-width: 900px;
+    margin: 0 auto;
+    color: var(--silver);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* COMPACT HOMEPAGE FOOTER */
+.site-footer {
+    padding: 22px 5% 12px;
+    background-color: rgba(17, 16, 20, 0.88);
+    text-align: left;
+}
+
+.footer-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    width: min(1200px, 100%);
+    margin: 0 auto;
+}
+
+.footer-brand h2 {
+    margin: 0 0 5px;
+    color: var(--silver);
+    font-size: 23px;
+    letter-spacing: 1px;
+}
+
+.footer-brand p {
+    margin: 0;
+    color: var(--silver);
+    font-size: 12px;
+}
+
+.site-footer .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 18px;
+    margin: 0;
+}
+
+.site-footer .footer-links a {
+    color: var(--silver);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.site-footer .footer-links a:hover,
+.site-footer .footer-links a:focus-visible {
+    color: var(--crimson);
+}
+
+.footer-bottom {
+    width: min(1200px, 100%);
+    margin: 15px auto 0;
+    padding-top: 10px;
+    border-top: 1px solid rgba(208, 205, 208, 0.18);
+    text-align: center;
+}
+
+.footer-bottom p {
+    margin: 0;
+    color: rgba(208, 205, 208, 0.75);
+    font-size: 10px;
+}
+
+/* HOMEPAGE HERO BUTTON OVERRIDES */
+.hero-section .hero-button a.hero-ticket-button,
+.hero-section .hero-button a.hero-booking-button {
+    position: static;
+    display: inline-block;
+    min-width: 190px;
+    padding: 14px 22px;
+    border: 2px solid var(--silver);
+    border-radius: 4px;
+    background-color: var(--crimson);
+    color: var(--silver);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.hero-section .hero-button a.hero-ticket-button:hover,
+.hero-section .hero-button a.hero-booking-button:hover,
+.hero-section .hero-button a.hero-ticket-button:focus-visible,
+.hero-section .hero-button a.hero-booking-button:focus-visible {
+    border-color: var(--crimson);
+    background-color: var(--smoky-purple);
+    color: var(--silver);
+}
+
+/* TABLET LAYOUT */
+@media (max-width: 991px) {
+    .upcoming-events-section,
+    .feature-links-section,
+    .about-home-section {
+        width: 92%;
+    }
+
+    .upcoming-events-section,
+    .about-home-section {
+        padding: 28px;
+    }
+
+    .feature-card {
+        min-height: 160px;
+    }
+
+    .footer-main {
+        align-items: flex-start;
+    }
+}
+
+/* MOBILE LAYOUT */
+@media (max-width: 767px) {
+    .upcoming-events-section,
+    .about-home-section {
+        width: 94%;
+        margin: 35px auto;
+        padding: 22px 16px;
+    }
+
+    .feature-links-section {
+        width: 94%;
+        margin: 35px auto;
+    }
+
+    .upcoming-events-section h2,
+    .feature-links-section h2,
+    .about-home-section h2 {
+        margin-bottom: 18px;
+        font-size: 26px;
+    }
+
+    .event-card-content {
+        padding: 18px 14px;
+    }
+
+    .feature-card {
+        min-height: 135px;
+        padding: 22px 15px;
+    }
+
+    .footer-main {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .site-footer .footer-links {
+        justify-content: center;
+        gap: 12px 18px;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-section > .hero-button {
+        width: 100%;
+        bottom: 7%;
+        gap: 8px;
+        padding: 0 8px;
+    }
+
+    .hero-section .hero-button a.hero-ticket-button,
+    .hero-section .hero-button a.hero-booking-button {
+        min-width: 0;
+        padding: 8px 10px;
+        font-size: 9px;
+        letter-spacing: 0;
+        white-space: nowrap;
+    }
+
+    .footer-brand h2 {
+        font-size: 20px;
+    }
+}
+
+/* =========================================
+   NEW SCARECROW PRODUCTIONS HOMEPAGE
+   DESKTOP / TABLET / MOBILE
+========================================= */
+
+
+/* =========================================
+   MAIN NAVIGATION LOGO
+========================================= */
+
+.nav-logo {
+    display: flex;
+    flex-direction: column;
+    color: var(--silver);
+    font-family: 'Capture it', Arial, sans-serif;
+    font-size: 25px;
+    line-height: 1;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.nav-logo:hover {
+    color: var(--silver);
+}
+
+
+/* =========================================
+   HERO BUTTONS
+========================================= */
+
+.hero-section .hero-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+}
+
+.hero-section .hero-button a.hero-ticket-button,
+.hero-section .hero-button a.hero-booking-button {
+    display: inline-block;
+    min-width: 190px;
+    padding: 14px 22px;
+    border: 2px solid var(--silver);
+    border-radius: 4px;
+    background-color: var(--crimson);
+    color: var(--silver);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.hero-section .hero-button a.hero-ticket-button:hover,
+.hero-section .hero-button a.hero-booking-button:hover {
+    border-color: var(--crimson);
+    background-color: var(--smoky-purple);
+    color: var(--silver);
+}
+
+
+/* =========================================
+   MOBILE HAUNTED EXPERIENCE
+========================================= */
+
+.upcoming-events-section {
+    width: min(1200px, 92%);
+    margin: 55px auto;
+    padding: 35px;
+    background-color: rgba(17, 16, 20, 0.72);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.upcoming-events-section h2,
+.feature-links-section h2,
+.about-home-section h2 {
+    margin-bottom: 22px;
+    color: var(--crimson);
+    font-size: clamp(25px, 3vw, 36px);
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.upcoming-events-section > .container-fluid > .text-center > p {
+    max-width: 850px;
+    margin: 0 auto;
+    color: var(--silver);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   HAUNT THEME CARDS
+========================================= */
+
+.event-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    background-color: rgba(17, 16, 20, 0.88);
+    color: var(--silver);
+    text-align: center;
+}
+
+.event-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.event-card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    padding: 22px 18px;
+}
+
+.event-card h3 {
+    margin-bottom: 14px;
+    color: var(--silver);
+    font-size: 23px;
+    letter-spacing: 1px;
+}
+
+.event-card p {
+    flex: 1;
+    margin-bottom: 20px;
+    color: var(--silver);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.event-card a:not(:has(img)) {
+    display: inline-block;
+    padding: 10px 17px;
+    border: 1px solid var(--silver);
+    border-radius: 3px;
+    background-color: var(--crimson);
+    color: var(--silver);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.event-card a:hover {
+    background-color: var(--smoky-purple);
+    color: var(--silver);
+}
+
+
+/* =========================================
+   IMAGE PLACEHOLDERS
+========================================= */
+
+.event-image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 190px;
+    padding: 20px;
+    background-color: rgba(39, 36, 51, 0.85);
+    color: var(--silver);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+
+/* =========================================
+   MORE FROM SCARECROW PRODUCTIONS
+========================================= */
+
+.feature-links-section {
+    width: min(1200px, 92%);
+    margin: 55px auto;
+}
+
+.feature-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    padding-bottom: 22px;
+    background-color: rgba(17, 16, 20, 0.78);
+    color: var(--silver);
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.feature-card:hover {
+    background-color: rgba(39, 36, 51, 0.95);
+    color: var(--silver);
+    transform: translateY(-4px);
+}
+
+.feature-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.feature-card .event-image-placeholder {
+    aspect-ratio: 16 / 10;
+}
+
+.feature-card h3 {
+    margin: 20px 12px 10px;
+    color: var(--crimson);
+    font-size: 21px;
+    letter-spacing: 1px;
+}
+
+.feature-card p {
+    flex: 1;
+    margin: 0 18px 18px;
+    color: var(--silver);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.feature-card span {
+    align-self: center;
+    padding: 9px 16px;
+    border: 1px solid var(--silver);
+    color: var(--silver);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   ABOUT SCARECROW PRODUCTIONS
+========================================= */
+
+.about-home-section {
+    width: min(1200px, 92%);
+    margin: 55px auto;
+    padding: 38px;
+    background-color: rgba(17, 16, 20, 0.76);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    text-align: center;
+}
+
+.about-home-section p {
+    max-width: 900px;
+    margin: 0 auto;
+    color: var(--silver);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+
+/* =========================================
+   ORIGINAL FOOTER LAYOUT
+========================================= */
+
+.site-footer {
+    padding: 25px 4%;
+    background-color: rgba(17, 16, 20, 0.92);
+    color: var(--silver);
+    text-align: left;
+}
+
+.footer-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    width: min(1400px, 100%);
+    margin: 0 auto;
+}
+
+.footer-brand {
+    flex: 1.2;
+    text-align: center;
+}
+
+.footer-brand h2 {
+    margin-bottom: 6px;
+    color: var(--silver);
+    font-size: 23px;
+    letter-spacing: 1px;
+}
+
+.footer-brand p {
+    margin: 0;
+    color: var(--silver);
+    font-size: 14px;
+    font-style: italic;
+}
+
+.footer-divider {
+    width: 2px;
+    align-self: stretch;
+    min-height: 65px;
+    background-color: var(--silver);
+    opacity: 0.7;
+}
+
+.footer-center {
+    flex: 1.5;
+    text-align: center;
+}
+
+.site-footer .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 0 0 12px;
+}
+
+.site-footer .footer-links a {
+    color: var(--silver);
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.site-footer .footer-links a:hover {
+    color: var(--crimson);
+}
+
+.footer-bottom p {
+    margin: 0;
+    color: var(--silver);
+    font-size: 11px;
+}
+
+.footer-social {
+    display: flex;
+    flex: 0.6;
+    justify-content: center;
+    gap: 12px;
+}
+
+.footer-social span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 2px solid var(--silver);
+    border-radius: 3px;
+    color: var(--silver);
+    font-size: 19px;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   TABLET LAYOUT
+========================================= */
+
+@media (max-width: 991px) {
+
+    .upcoming-events-section,
+    .feature-links-section,
+    .about-home-section {
+        width: 94%;
+    }
+
+    .upcoming-events-section,
+    .about-home-section {
+        padding: 25px;
+    }
+
+    .footer-main {
+        gap: 15px;
+    }
+
+    .footer-brand h2 {
+        font-size: 19px;
+    }
+
+    .site-footer .footer-links {
+        gap: 8px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE LAYOUT
+========================================= */
+
+@media (max-width: 767px) {
+
+    .upcoming-events-section,
+    .feature-links-section,
+    .about-home-section {
+        width: 94%;
+        margin: 35px auto;
+    }
+
+    .upcoming-events-section,
+    .about-home-section {
+        padding: 22px 16px;
+    }
+
+    .feature-links-section h2,
+    .upcoming-events-section h2,
+    .about-home-section h2 {
+        font-size: 25px;
+    }
+
+    .event-card-content {
+        padding: 20px 15px;
+    }
+
+    .feature-card {
+        min-height: 0;
+    }
+
+    .footer-main {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .footer-divider {
+        width: 80%;
+        min-height: 1px;
+        height: 1px;
+    }
+
+    .footer-brand,
+    .footer-center {
+        width: 100%;
+    }
+
+    .footer-social {
+        flex: none;
+    }
+
+}
+
+
+/* =========================================
+   SMALL PHONE LAYOUT
+========================================= */
+
+@media (max-width: 576px) {
+
+    .hero-section > .hero-button {
+        width: 100%;
+        bottom: 7%;
+        gap: 8px;
+        padding: 0 8px;
+    }
+
+    .hero-section .hero-button a.hero-ticket-button,
+    .hero-section .hero-button a.hero-booking-button {
+        min-width: 0;
+        padding: 8px 10px;
+        font-size: 9px;
+        letter-spacing: 0;
+        white-space: nowrap;
+    }
+
+    .event-card h3 {
+        font-size: 21px;
+    }
+
+    .about-home-section p {
+        font-size: 14px;
+    }
+
+    .footer-brand h2 {
+        font-size: 19px;
+    }
+
+}
+
+
+/* =========================================
+   THE EXPERIENCE PAGE
+========================================= */
+
+/* EXPERIENCE HERO */
+
+.experience-page-hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 190px;
+    padding: 40px 20px;
+    background:
+        linear-gradient(rgba(17, 16, 20, 0.48), rgba(17, 16, 20, 0.75)),
+        url("../img/corn_field_background.png") center 45% / cover no-repeat;
+    border-bottom: 2px solid var(--crimson);
+    text-align: center;
+}
+
+.experience-hero-content h1 {
+    margin-bottom: 12px;
+    color: var(--silver);
+    font-size: clamp(34px, 5vw, 58px);
+    letter-spacing: 3px;
+    text-shadow: 0 0 15px rgba(139, 16, 28, 0.8);
+}
+
+.experience-hero-content p {
+    margin: 0;
+    color: var(--silver);
+    font-size: clamp(13px, 2vw, 19px);
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+
+/* EXPERIENCE INTRODUCTION */
+
+.experience-intro {
+    padding: 45px 20px 30px;
+    background-color: rgba(17, 16, 20, 0.78);
+    text-align: center;
+}
+
+.experience-intro h2 {
+    margin-bottom: 18px;
+    color: var(--silver);
+    font-size: clamp(25px, 3vw, 36px);
+    letter-spacing: 2px;
+    text-shadow: 0 0 12px var(--crimson);
+}
+
+.experience-intro p {
+    max-width: 850px;
+    margin: 0 auto;
+    color: var(--silver);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+
+/* HAUNT THEME SECTION */
+
+.haunt-themes-section {
+    width: 100%;
+    padding: 35px 5%;
+    background-color: rgba(17, 16, 20, 0.72);
+}
+
+.haunt-themes-section > .container-fluid > h2 {
+    margin-bottom: 30px;
+    color: var(--silver);
+    font-size: clamp(25px, 3vw, 36px);
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+
+/* HAUNT THEME CARDS */
+
+.haunt-theme-card {
+    height: 100%;
+    overflow: hidden;
+    background-color: rgba(17, 16, 20, 0.92);
+    border: 1px solid var(--burgundy);
+    border-radius: 5px;
+    box-shadow: 0 0 12px rgba(139, 16, 28, 0.25);
+    text-align: center;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.haunt-theme-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 20px rgba(139, 16, 28, 0.55);
+}
+
+.haunt-theme-card > a:first-child {
+    display: block;
+}
+
+.haunt-theme-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.haunt-theme-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 190px;
+    padding: 20px 15px;
+}
+
+.haunt-theme-content h3 {
+    margin-bottom: 12px;
+    color: var(--silver);
+    font-size: 23px;
+    letter-spacing: 1px;
+}
+
+.haunt-theme-content p {
+    flex: 1;
+    margin-bottom: 18px;
+    color: var(--silver);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* THEME BUTTONS */
+
+.theme-button {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid var(--silver);
+    border-radius: 3px;
+    background-color: var(--crimson);
+    color: var(--silver);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.theme-button:hover {
+    background-color: var(--smoky-purple);
+    color: var(--silver);
+}
+
+
+/* THEME IMAGE PLACEHOLDERS */
+
+.theme-image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    padding: 15px;
+    background-color: rgba(39, 36, 51, 0.9);
+    color: var(--silver);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+
+/* PACKAGE AND AVAILABILITY FINE PRINT */
+
+.theme-fine-print {
+    max-width: 1050px;
+    margin: 25px auto 0;
+    padding: 12px 18px;
+    border: 1px solid rgba(139, 16, 28, 0.7);
+    border-radius: 4px;
+    background-color: rgba(17, 16, 20, 0.85);
+}
+
+.theme-fine-print p {
+    margin: 0;
+    color: rgba(208, 205, 208, 0.8);
+    font-size: 11px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+
+/* GALLERY AND BOOKING CALLOUT */
+
+.experience-callout {
+    padding: 40px 20px;
+    background:
+        linear-gradient(rgba(17, 16, 20, 0.75), rgba(17, 16, 20, 0.85)),
+        url("../img/corn_field_background.png") center / cover no-repeat;
+    border-top: 1px solid var(--crimson);
+    border-bottom: 1px solid var(--crimson);
+}
+
+.experience-callout h2 {
+    margin-bottom: 25px;
+    color: var(--silver);
+    font-size: clamp(24px, 3vw, 36px);
+    letter-spacing: 2px;
+    text-shadow: 0 0 12px var(--crimson);
+}
+
+.experience-action-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.experience-action-button {
+    display: inline-block;
+    min-width: 210px;
+    padding: 14px 22px;
+    border: 2px solid var(--silver);
+    border-radius: 4px;
+    background-color: var(--crimson);
+    color: var(--silver);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.experience-action-button:hover {
+    border-color: var(--crimson);
+    background-color: var(--smoky-purple);
+    color: var(--silver);
+}
+
+
+/* EXPERIENCE HIGHLIGHTS */
+
+.experience-highlights {
+    padding: 30px 5%;
+    background-color: rgba(17, 16, 20, 0.9);
+    border-bottom: 1px solid var(--burgundy);
+}
+
+.highlight-item {
+    height: 100%;
+    padding: 15px 8px;
+    text-align: center;
+}
+
+.highlight-item h3 {
+    margin-bottom: 8px;
+    color: var(--silver);
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+.highlight-item p {
+    margin: 0;
+    color: rgba(208, 205, 208, 0.8);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+
+/* EXPERIENCE PAGE MOBILE LAYOUT */
+
+@media (max-width: 767px) {
+
+    .experience-page-hero {
+        min-height: 150px;
+        padding: 30px 15px;
+    }
+
+    .experience-intro {
+        padding: 32px 18px 25px;
+    }
+
+    .experience-intro p {
+        font-size: 14px;
+    }
+
+    .haunt-themes-section {
+        padding: 30px 4%;
+    }
+
+    .haunt-themes-section > .container-fluid > h2 {
+        margin-bottom: 22px;
+    }
+
+    .haunt-theme-content {
+        min-height: 170px;
+    }
+
+    .theme-fine-print {
+        margin-top: 20px;
+        padding: 12px;
+    }
+
+    .experience-callout {
+        padding: 32px 15px;
+    }
+
+    .experience-action-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .experience-action-button {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .highlight-item h3 {
+        font-size: 12px;
+    }
+
+    .highlight-item p {
+        font-size: 10px;
+    }
+
+}
+
+
+/* =========================================
+   RAVENSVILLE PAGE
+========================================= */
+
+/* RAVENSVILLE INTRODUCTION */
+
+.ravensville-hero {
+    padding: 40px 5%;
+    background-color: rgba(17, 16, 20, 0.82);
+}
+
+.ravensville-main-image {
+    display: block;
+    width: 100%;
+    max-height: 340px;
+    object-fit: cover;
+    border: 1px solid var(--burgundy);
+}
+
+.ravensville-heading h1 {
+    margin-bottom: 8px;
+    color: var(--silver);
+    font-size: clamp(32px, 4vw, 48px);
+    letter-spacing: 2px;
+    text-shadow: 0 0 12px var(--crimson);
+}
+
+.ravensville-heading p {
+    margin-bottom: 18px;
+    color: var(--silver);
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.ravensville-heading-line {
+    width: 100%;
+    height: 2px;
+    background-color: var(--crimson);
+}
+
+
+/* THE STORY */
+
+.ravensville-story {
+    padding: 35px 5%;
+    background-color: rgba(17, 16, 20, 0.88);
+}
+
+.ravensville-story h2,
+.ravensville-video-section h2,
+.ravensville-gallery h2 {
+    margin-bottom: 20px;
+    color: var(--silver);
+    font-size: clamp(25px, 3vw, 34px);
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px var(--crimson);
+}
+
+.ravensville-story p {
+    max-width: 1100px;
+    margin: 0 auto;
+    color: var(--silver);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+
+/* YOUTUBE VIDEO */
+
+.ravensville-video-section {
+    padding: 40px 5%;
+    background-color: rgba(17, 16, 20, 0.75);
+    text-align: center;
+}
+
+.ravensville-video-section > .container > p {
+    color: var(--silver);
+    font-size: 14px;
+}
+
+.ravensville-video {
+    width: 100%;
+    max-width: 950px;
+    aspect-ratio: 16 / 9;
+    margin: 25px auto 12px;
+    overflow: hidden;
+    border: 2px solid var(--burgundy);
+    box-shadow: 0 0 20px rgba(139, 16, 28, 0.35);
+}
+
+.ravensville-video iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.video-fallback a {
+    color: var(--silver);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-decoration: underline;
+}
+
+.video-fallback a:hover {
+    color: var(--crimson);
+}
+
+
+/* THREE-PHOTO GALLERY */
+
+.ravensville-gallery {
+    padding: 40px 5%;
+    background-color: rgba(17, 16, 20, 0.88);
+    text-align: center;
+}
+
+.ravensville-gallery-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 1px solid var(--burgundy);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.ravensville-gallery-image:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 16px rgba(139, 16, 28, 0.5);
+}
+
+
+/* BOOK RAVENSVILLE */
+
+.ravensville-booking {
+    padding: 45px 20px;
+    background-color: rgba(17, 16, 20, 0.92);
+    border-top: 1px solid var(--burgundy);
+    text-align: center;
+}
+
+.ravensville-booking h2 {
+    margin-bottom: 12px;
+    color: var(--silver);
+    font-size: clamp(25px, 3vw, 35px);
+    letter-spacing: 2px;
+    text-shadow: 0 0 12px var(--crimson);
+}
+
+.ravensville-booking > .container > p {
+    color: var(--silver);
+    font-size: 14px;
+}
+
+.ravensville-book-button {
+    display: inline-block;
+    margin: 15px 0;
+    padding: 13px 30px;
+    border: 2px solid var(--silver);
+    border-radius: 3px;
+    background-color: var(--crimson);
+    color: var(--silver);
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.ravensville-book-button:hover {
+    border-color: var(--crimson);
+    background-color: var(--smoky-purple);
+    color: var(--silver);
+}
+
+.ravensville-booking .ravensville-booking-note {
+    margin: 12px auto 0;
+    color: rgba(208, 205, 208, 0.75);
+    font-size: 11px;
+}
+
+
+/* RAVENSVILLE MOBILE LAYOUT */
+
+@media (max-width: 767px) {
+
+    .ravensville-hero {
+        padding: 25px 5%;
+        text-align: center;
+    }
+
+    .ravensville-main-image {
+        max-height: 260px;
+    }
+
+    .ravensville-heading {
+        padding-top: 10px;
+    }
+
+    .ravensville-heading-line {
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    .ravensville-story,
+    .ravensville-video-section,
+    .ravensville-gallery {
+        padding: 30px 5%;
+    }
+
+    .ravensville-story p {
+        font-size: 14px;
+    }
+
+    .ravensville-gallery-image {
+        aspect-ratio: 16 / 9;
+    }
+
+    .ravensville-booking {
+        padding: 35px 18px;
+    }
+
+}
+
+
+/* =========================================
+   DARK CARNAVAL PAGE
+========================================= */
+
+/* DARK CARNAVAL INTRODUCTION */
+
+.dark-carnaval-hero {
+    padding: 40px 5%;
+    background-color: rgba(17, 16, 20, 0.82);
+}
+
+.dark-carnaval-main-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 280px;
+    padding: 20px;
+    background-color: rgba(39, 36, 51, 0.9);
+    border: 1px solid var(--burgundy);
+    color: var(--silver);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.dark-carnaval-heading h1 {
+    margin-bottom: 8px;
+    color: var(--silver);
+    font-size: clamp(32px, 4vw, 48px);
+    letter-spacing: 2px;
+    text-shadow: 0 0 12px var(--crimson);
+}
+
+.dark-carnaval-heading p {
+    margin-bottom: 18px;
+    color: var(--silver);
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.dark-carnaval-heading-line {
+    width: 100%;
+    height: 2px;
+    background-color: var(--crimson);
+}
+
+
+/* THE STORY */
+
+.dark-carnaval-story {
+    padding: 35px 5%;
+    background-color: rgba(17, 16, 20, 0.88);
+}
+
+.dark-carnaval-story h2,
+.dark-carnaval-video-section h2,
+.dark-carnaval-gallery h2 {
+    margin-bottom: 20px;
+    color: var(--silver);
+    font-size: clamp(25px, 3vw, 34px);
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px var(--crimson);
+}
+
+.dark-carnaval-story p {
+    max-width: 1100px;
+    margin: 0 auto;
+    color: var(--silver);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+
+/* YOUTUBE VIDEO */
+
+.dark-carnaval-video-section {
+    padding: 40px 5%;
+    background-color: rgba(17, 16, 20, 0.75);
+    text-align: center;
+}
+
+.dark-carnaval-video-section > .container > p {
+    color: var(--silver);
+    font-size: 14px;
+}
+
+.dark-carnaval-video {
+    width: 100%;
+    max-width: 950px;
+    aspect-ratio: 16 / 9;
+    margin: 25px auto 12px;
+    overflow: hidden;
+    border: 2px solid var(--burgundy);
+    box-shadow: 0 0 20px rgba(139, 16, 28, 0.35);
+}
+
+.dark-carnaval-video iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.dark-carnaval-video-fallback a {
+    color: var(--silver);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-decoration: underline;
+}
+
+.dark-carnaval-video-fallback a:hover {
+    color: var(--crimson);
+}
+
+
+/* THREE-PHOTO GALLERY */
+
+.dark-carnaval-gallery {
+    padding: 40px 5%;
+    background-color: rgba(17, 16, 20, 0.88);
+    text-align: center;
+}
+
+.dark-carnaval-gallery-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    padding: 15px;
+    background-color: rgba(39, 36, 51, 0.9);
+    border: 1px solid var(--burgundy);
+    color: var(--silver);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+
+/* BOOK DARK CARNAVAL */
+
+.dark-carnaval-booking {
+    padding: 45px 20px;
+    background-color: rgba(17, 16, 20, 0.92);
+    border-top: 1px solid var(--burgundy);
+    text-align: center;
+}
+
+.dark-carnaval-booking h2 {
+    margin-bottom: 12px;
+    color: var(--silver);
+    font-size: clamp(25px, 3vw, 35px);
+    letter-spacing: 2px;
+    text-shadow: 0 0 12px var(--crimson);
+}
+
+.dark-carnaval-booking > .container > p {
+    color: var(--silver);
+    font-size: 14px;
+}
+
+.dark-carnaval-book-button {
+    display: inline-block;
+    margin: 15px 0;
+    padding: 13px 30px;
+    border: 2px solid var(--silver);
+    border-radius: 3px;
+    background-color: var(--crimson);
+    color: var(--silver);
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.dark-carnaval-book-button:hover {
+    border-color: var(--crimson);
+    background-color: var(--smoky-purple);
+    color: var(--silver);
+}
+
+.dark-carnaval-booking .dark-carnaval-booking-note {
+    max-width: 750px;
+    margin: 12px auto 0;
+    color: rgba(208, 205, 208, 0.75);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* DARK CARNAVAL MOBILE LAYOUT */
+
+@media (max-width: 767px) {
+
+    .dark-carnaval-hero {
+        padding: 25px 5%;
+        text-align: center;
+    }
+
+    .dark-carnaval-main-placeholder {
+        min-height: 220px;
+    }
+
+    .dark-carnaval-heading {
+        padding-top: 10px;
+    }
+
+    .dark-carnaval-heading-line {
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    .dark-carnaval-story,
+    .dark-carnaval-video-section,
+    .dark-carnaval-gallery {
+        padding: 30px 5%;
+    }
+
+    .dark-carnaval-story p {
+        font-size: 14px;
+    }
+
+    .dark-carnaval-gallery-placeholder {
+        aspect-ratio: 16 / 9;
+    }
+
+    .dark-carnaval-booking {
+        padding: 35px 18px;
+    }
+
+}
+
+
+/* ========================================
+   INSANE ASYLUM PAGE
+======================================== */
+
+.insane-asylum-page {
+    padding-bottom: 60px;
+}
+
+/* HERO SECTION */
+
+.insane-asylum-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 35px;
+    padding-top: 55px;
+    padding-bottom: 35px;
+}
+
+.insane-asylum-main-placeholder {
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(17, 16, 20, 0.78);
+    border: 1px solid var(--silver);
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.insane-asylum-hero-content h1 {
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.1;
+    margin-bottom: 10px;
+}
+
+.insane-asylum-hero-content h2 {
+    color: var(--crimson);
+    font-family: "Montserrat", sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.insane-asylum-hero-content p {
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+/* COMING SOON LABEL */
+
+.insane-asylum-coming-soon {
+    display: inline-block;
+    padding: 9px 20px;
+    background: var(--crimson);
+    color: #fff;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* THE STORY */
+
+.insane-asylum-story {
+    padding-top: 20px;
+    padding-bottom: 35px;
+}
+
+.insane-asylum-story h2 {
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.insane-asylum-story p {
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.9;
+    white-space: pre-line;
+}
+
+/* PHOTO GALLERY */
+
+.insane-asylum-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding-top: 20px;
+    padding-bottom: 35px;
+}
+
+.insane-asylum-gallery-placeholder {
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(17, 16, 20, 0.78);
+    border: 1px solid var(--silver);
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+/* COMING SOON MESSAGE */
+
+.insane-asylum-coming-section {
+    max-width: 850px;
+    margin: 10px auto 0;
+    padding: 35px 25px;
+    background: rgba(17, 16, 20, 0.78);
+    text-align: center;
+}
+
+.insane-asylum-coming-section h2 {
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    margin-bottom: 15px;
+}
+
+.insane-asylum-coming-section p {
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+.insane-asylum-coming-section span {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--crimson);
+    font-family: "Montserrat", sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 767px) {
+
+    .insane-asylum-hero {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding-top: 30px;
+    }
+
+    .insane-asylum-main-placeholder {
+        min-height: 240px;
+    }
+
+    .insane-asylum-hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .insane-asylum-story {
+        padding-top: 10px;
+    }
+
+    .insane-asylum-gallery {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .insane-asylum-gallery-placeholder {
+        min-height: 220px;
+    }
+
+    .insane-asylum-coming-section {
+        margin-left: 12px;
+        margin-right: 12px;
+    }
+}
+
+
+/* ========================================
+   EVENTS PAGE
+======================================== */
+
+.events-page {
+    padding-bottom: 60px;
+}
+
+/* PAGE INTRO */
+
+.events-hero {
+    padding-top: 55px;
+    padding-bottom: 35px;
+    text-align: center;
+}
+
+.events-hero h1 {
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin-bottom: 10px;
+}
+
+.events-hero p {
+    color: var(--crimson);
+    font-family: "Montserrat", sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+/* SECTION HEADINGS */
+
+.events-section-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.events-section-heading h2 {
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    margin-bottom: 10px;
+}
+
+.events-section-heading p {
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+/* UPCOMING EVENTS */
+
+.upcoming-events {
+    padding-top: 20px;
+    padding-bottom: 45px;
+}
+
+.no-upcoming-events {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 40px 25px;
+    background: rgba(17, 16, 20, 0.82);
+    border: 1px solid rgba(208, 205, 208, 0.35);
+    text-align: center;
+}
+
+.no-upcoming-events h3 {
+    color: var(--crimson);
+    font-family: "Montserrat", sans-serif;
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.no-upcoming-events p {
+    max-width: 600px;
+    margin: 0 auto;
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+/* BEHIND THE SCENES */
+
+.behind-scenes-section {
+    padding-top: 20px;
+    padding-bottom: 45px;
+}
+
+.behind-scenes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.behind-scenes-card {
+    background: rgba(17, 16, 20, 0.82);
+    padding: 12px;
+    text-align: center;
+}
+
+.behind-scenes-image {
+    min-height: 210px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--smoky-purple);
+    border: 1px solid rgba(208, 205, 208, 0.45);
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+}
+
+.behind-scenes-card h3 {
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 800;
+    margin-top: 18px;
+}
+
+.behind-scenes-card p {
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.8rem;
+    line-height: 1.7;
+    margin-bottom: 8px;
+}
+
+/* PAST EVENTS */
+
+.past-events-section {
+    padding-top: 20px;
+    padding-bottom: 45px;
+}
+
+.past-events-empty {
+    padding: 35px 20px;
+    background: rgba(17, 16, 20, 0.65);
+    text-align: center;
+}
+
+.past-events-empty h3 {
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+}
+
+.past-events-empty p {
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+/* BOOKING CALLOUT */
+
+.events-booking-callout {
+    max-width: 850px;
+    padding: 40px 25px;
+    background: rgba(17, 16, 20, 0.82);
+    text-align: center;
+}
+
+.events-booking-callout h2 {
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    margin-bottom: 15px;
+}
+
+.events-booking-callout p {
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+.events-booking-button {
+    display: inline-block;
+    padding: 13px 35px;
+    background: var(--crimson);
+    border: 1px solid var(--crimson);
+    color: #fff;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.events-booking-button:hover {
+    background: transparent;
+    color: var(--silver);
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 767px) {
+
+    .events-hero {
+        padding-top: 35px;
+    }
+
+    .events-hero p {
+        font-size: 0.8rem;
+        letter-spacing: 2px;
+    }
+
+    .behind-scenes-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .behind-scenes-image {
+        min-height: 220px;
+    }
+
+    .no-upcoming-events {
+        padding: 30px 18px;
+    }
+
+    .events-booking-callout {
+        margin-left: 12px;
+        margin-right: 12px;
+        width: auto;
+    }
+}
+
+
+/* ========================================
+   FOOTER SOCIAL ICONS
+======================================== */
+
+.footer-social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+}
+
+.social-icon {
+    color: var(--silver);
+    font-size: 1.6rem;
+    transition: color 0.3s ease;
+}
+
+.social-icon:hover {
+    color: var(--crimson);
+}
+
+
+/* ========================================
+   MOBILE PHOTO BOOTH PAGE
+======================================== */
+
+.photo-booth-page {
+    padding-bottom: 60px;
+}
+
+/* PAGE HEADING */
+
+.photo-booth-heading {
+    padding-top: 40px;
+    padding-bottom: 25px;
+    text-align: center;
+}
+
+.photo-booth-heading h1 {
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: clamp(2rem, 4vw, 3.3rem);
+    margin-bottom: 8px;
+}
+
+.photo-booth-heading p {
+    max-width: 550px;
+    margin: 0 auto;
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.6;
+    text-transform: uppercase;
+}
+
+/* INTRODUCTION */
+
+.photo-booth-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 35px;
+    padding-top: 15px;
+    padding-bottom: 35px;
+}
+
+.photo-booth-main-placeholder {
+    min-height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(17, 16, 20, 0.78);
+    border: 1px solid var(--silver);
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.photo-booth-about h2 {
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.photo-booth-about p {
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+/* FEATURES AND PACKAGES */
+
+.photo-booth-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    padding-top: 25px;
+    padding-bottom: 35px;
+    border-top: 1px solid rgba(208, 205, 208, 0.4);
+}
+
+.photo-booth-features {
+    border-right: 1px solid rgba(208, 205, 208, 0.4);
+    padding-right: 25px;
+}
+
+.photo-booth-features h2,
+.photo-booth-packages h2 {
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+}
+
+.photo-booth-features ul {
+    padding-left: 22px;
+    margin-bottom: 0;
+}
+
+.photo-booth-features li {
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.9;
+}
+
+.photo-booth-packages {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+}
+
+.photo-booth-packages h2 {
+    text-align: center;
+}
+
+/* PACKAGE BUTTONS */
+
+.photo-package-button {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    margin: 0 auto;
+    padding: 11px 15px;
+    background: var(--charcoal);
+    border: 1px solid var(--silver);
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.3s ease, color 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.photo-package-button:hover {
+    background: var(--crimson);
+    border-color: var(--crimson);
+    color: #fff;
+}
+
+/* BOOKING CALLOUT */
+
+.photo-booth-booking {
+    max-width: 850px;
+    margin-top: 15px;
+    padding: 35px 25px;
+    background: rgba(17, 16, 20, 0.82);
+    text-align: center;
+}
+
+.photo-booth-booking h2 {
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    margin-bottom: 12px;
+}
+
+.photo-booth-booking p {
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.photo-booth-book-button {
+    display: inline-block;
+    padding: 13px 30px;
+    background: var(--crimson);
+    border: 1px solid var(--crimson);
+    color: #fff;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.photo-booth-book-button:hover {
+    background: transparent;
+    color: var(--silver);
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 767px) {
+
+    .photo-booth-heading {
+        padding-top: 30px;
+    }
+
+    .photo-booth-intro {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .photo-booth-main-placeholder {
+        min-height: 230px;
+    }
+
+    .photo-booth-options {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .photo-booth-features {
+        border-right: none;
+        border-bottom: 1px solid rgba(208, 205, 208, 0.4);
+        padding-right: 0;
+        padding-bottom: 25px;
+    }
+
+    .photo-booth-packages {
+        padding-top: 5px;
+    }
+
+    .photo-booth-booking {
+        margin-left: 12px;
+        margin-right: 12px;
+        width: auto;
+    }
+}
+
+
+/* ========================================
+   GALLERY PAGE
+======================================== */
+
+.gallery-page {
+    padding-bottom: 60px;
+}
+
+/* PAGE HEADING */
+
+.gallery-hero {
+    padding-top: 40px;
+    padding-bottom: 30px;
+    text-align: center;
+}
+
+.gallery-hero h1 {
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    margin-bottom: 8px;
+}
+
+.gallery-hero p {
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* CATEGORY GRID */
+
+.gallery-categories {
+    padding-bottom: 40px;
+}
+
+.gallery-category-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.gallery-category {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 800;
+    text-align: center;
+    cursor: pointer;
+}
+
+.gallery-category-image {
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    background: rgba(17, 16, 20, 0.82);
+    border: 1px solid rgba(208, 205, 208, 0.65);
+    color: var(--silver);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: border-color 0.3s ease,
+                background 0.3s ease;
+}
+
+.gallery-category:hover .gallery-category-image,
+.gallery-category.active .gallery-category-image {
+    border-color: var(--crimson);
+    background: rgba(113, 16, 28, 0.25);
+}
+
+.gallery-category.active > span:last-child {
+    color: var(--crimson);
+}
+
+/* GALLERY CONTENT */
+
+.gallery-content-section {
+    padding-top: 25px;
+    border-top: 1px solid rgba(208, 205, 208, 0.4);
+}
+
+.gallery-content-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.gallery-content-heading h2 {
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.gallery-content-heading p {
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+/* GALLERY MEDIA GRID */
+
+.gallery-results {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.gallery-results[hidden] {
+    display: none;
+}
+
+.gallery-media-placeholder {
+    min-height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    background: rgba(17, 16, 20, 0.82);
+    border: 1px solid rgba(208, 205, 208, 0.5);
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+/* COMING SOON */
+
+.gallery-coming-soon {
+    grid-column: 1 / -1;
+    padding: 45px 25px;
+    background: rgba(17, 16, 20, 0.82);
+    text-align: center;
+}
+
+.gallery-coming-soon h3 {
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.gallery-coming-soon p {
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+.gallery-coming-soon span {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--crimson);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 767px) {
+
+    .gallery-hero {
+        padding-top: 30px;
+    }
+
+    .gallery-hero p {
+        font-size: 0.8rem;
+    }
+
+    .gallery-category-grid {
+        gap: 18px 12px;
+    }
+
+    .gallery-category {
+        font-size: 0.75rem;
+    }
+
+    .gallery-category-image {
+        min-height: 110px;
+        font-size: 0.65rem;
+    }
+
+    .gallery-results {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .gallery-media-placeholder {
+        min-height: 210px;
+    }
+
+    .gallery-content-heading h2 {
+        font-size: 1.7rem;
+    }
+}
+
+
+/* ========================================
+   VOLUNTEER PAGE
+======================================== */
+
+.volunteer-page {
+    padding-bottom: 60px;
+}
+
+/* PAGE HEADING */
+
+.volunteer-hero {
+    padding-top: 35px;
+    padding-bottom: 25px;
+    text-align: center;
+}
+
+.volunteer-hero h1 {
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: clamp(2.3rem, 5vw, 3.5rem);
+    margin-bottom: 8px;
+}
+
+.volunteer-hero p {
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* INTRODUCTION */
+
+.volunteer-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 30px;
+    padding-top: 10px;
+    padding-bottom: 30px;
+}
+
+.volunteer-main-placeholder {
+    min-height: 270px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    background: rgba(17, 16, 20, 0.82);
+    border: 1px solid var(--silver);
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.volunteer-opportunities h2 {
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: 1.7rem;
+    margin-bottom: 12px;
+}
+
+.volunteer-opportunities ul {
+    padding-left: 22px;
+    margin-bottom: 0;
+}
+
+.volunteer-opportunities li {
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.9;
+}
+
+/* REQUIREMENTS AND SIGN UP */
+
+.volunteer-information {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    padding-top: 15px;
+    padding-bottom: 30px;
+}
+
+.volunteer-info-card {
+    min-height: 190px;
+    padding: 20px;
+    background: rgba(17, 16, 20, 0.82);
+    border: 1px solid rgba(208, 205, 208, 0.6);
+}
+
+.volunteer-info-card h2 {
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.volunteer-info-card ul {
+    padding-left: 20px;
+    margin-bottom: 0;
+}
+
+.volunteer-info-card li,
+.volunteer-info-card p {
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.8rem;
+    line-height: 1.8;
+}
+
+.volunteer-info-card p:last-child {
+    margin-bottom: 0;
+}
+
+/* APPLY BUTTON */
+
+.volunteer-apply-section {
+    padding-top: 5px;
+    text-align: center;
+}
+
+.volunteer-apply-button {
+    display: inline-block;
+    width: min(100%, 520px);
+    padding: 14px 25px;
+    background: var(--charcoal);
+    border: 1px solid var(--silver);
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    text-decoration: none;
+    text-align: center;
+    transition: background 0.3s ease, color 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.volunteer-apply-button:hover {
+    background: var(--crimson);
+    border-color: var(--crimson);
+    color: #fff;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 767px) {
+
+    .volunteer-hero {
+        padding-top: 30px;
+    }
+
+    .volunteer-hero p {
+        font-size: 0.8rem;
+    }
+
+    .volunteer-intro {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .volunteer-main-placeholder {
+        min-height: 230px;
+    }
+
+    .volunteer-opportunities h2 {
+        font-size: 1.6rem;
+    }
+
+    .volunteer-information {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .volunteer-info-card {
+        min-height: auto;
+    }
+
+    .volunteer-apply-button {
+        font-size: 0.9rem;
+    }
+}
+
+
+/* ========================================
+   MERCH PAGE
+======================================== */
+
+.merch-page {
+    padding-bottom: 60px;
+}
+
+/* PAGE HEADING */
+
+.merch-hero {
+    padding-top: 45px;
+    padding-bottom: 35px;
+    text-align: center;
+}
+
+.merch-hero h1 {
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    margin-bottom: 10px;
+}
+
+.merch-hero p {
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* MERCH CATEGORY GRID */
+
+.merch-categories {
+    padding-bottom: 35px;
+}
+
+.merch-category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.merch-category-card {
+    text-align: center;
+}
+
+.merch-image-placeholder {
+    min-height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    background: rgba(17, 16, 20, 0.82);
+    border: 1px solid rgba(208, 205, 208, 0.65);
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    transition: border-color 0.3s ease,
+                background 0.3s ease;
+}
+
+.merch-category-card:hover .merch-image-placeholder {
+    border-color: var(--crimson);
+    background: rgba(39, 36, 51, 0.9);
+}
+
+.merch-category-card h2 {
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: 1.3rem;
+    margin-top: 12px;
+}
+
+/* STORE COMING SOON */
+
+.merch-store-section {
+    max-width: 850px;
+    margin-top: 15px;
+    padding: 35px 25px;
+    background: rgba(17, 16, 20, 0.82);
+    text-align: center;
+}
+
+.merch-store-section h2 {
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    margin-bottom: 15px;
+}
+
+.merch-store-section p {
+    max-width: 650px;
+    margin: 0 auto 22px;
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+/* SHOP BUTTON */
+
+.merch-shop-button {
+    display: inline-block;
+    min-width: 220px;
+    padding: 13px 30px;
+    background: var(--charcoal);
+    border: 1px solid var(--silver);
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.3s ease,
+                color 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.merch-shop-button:hover {
+    background: var(--crimson);
+    border-color: var(--crimson);
+    color: #fff;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 767px) {
+
+    .merch-hero {
+        padding-top: 30px;
+        padding-bottom: 25px;
+    }
+
+    .merch-hero p {
+        font-size: 0.8rem;
+        line-height: 1.7;
+    }
+
+    .merch-category-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .merch-image-placeholder {
+        min-height: 230px;
+    }
+
+    .merch-category-card h2 {
+        font-size: 1.2rem;
+    }
+
+    .merch-store-section {
+        margin-left: 12px;
+        margin-right: 12px;
+        width: auto;
+    }
+
+}
+
+
+/* =========================================
+   CONTACT / ABOUT / FAQ PAGE
+========================================= */
+
+/* CONTACT PAGE GENERAL SETTINGS */
+
+.contact-page {
+    width: 100%;
+    color: var(--silver);
+}
+
+.contact-page section {
+    width: min(1200px, 92%);
+    margin: 55px auto;
+}
+
+.contact-page h1,
+.contact-page h2,
+.contact-page h3 {
+    font-family: 'Capture it', Arial, sans-serif;
+}
+
+
+/* CONTACT PAGE HERO */
+
+.contact-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 240px;
+    padding: 45px 20px;
+    overflow: hidden;
+    border-top: 1px solid var(--burgundy);
+    border-bottom: 2px solid var(--crimson);
+    background:
+        linear-gradient(
+            rgba(17, 16, 20, 0.78),
+            rgba(17, 16, 20, 0.86)
+        );
+    text-align: center;
+}
+
+.contact-hero::before,
+.contact-hero::after {
+    position: absolute;
+    top: 0;
+    width: 22%;
+    height: 100%;
+    content: "";
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+.contact-hero::before {
+    left: 0;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(17, 16, 20, 0.1),
+            transparent
+        );
+}
+
+.contact-hero::after {
+    right: 0;
+    background:
+        linear-gradient(
+            270deg,
+            rgba(17, 16, 20, 0.1),
+            transparent
+        );
+}
+
+.contact-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.contact-eyebrow {
+    margin-bottom: 10px;
+    color: var(--crimson);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.contact-hero h1 {
+    margin-bottom: 12px;
+    color: var(--silver);
+    font-size: clamp(38px, 6vw, 64px);
+    letter-spacing: 3px;
+    text-shadow: 0 0 18px rgba(139, 16, 28, 0.65);
+}
+
+.contact-hero-content > p:last-child {
+    margin: 0;
+    color: var(--silver);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+
+/* SECTION HEADINGS */
+
+.contact-section-heading {
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.contact-section-label {
+    margin-bottom: 8px;
+    color: var(--crimson);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.contact-section-heading h2 {
+    margin-bottom: 0;
+    color: var(--silver);
+    font-size: clamp(25px, 4vw, 36px);
+    letter-spacing: 2px;
+    text-shadow: 0 0 12px rgba(139, 16, 28, 0.3);
+}
+
+
+/* ABOUT SECTION */
+
+.contact-about-section {
+    padding: 38px;
+    border: 1px solid rgba(113, 58, 85, 0.65);
+    background-color: rgba(17, 16, 20, 0.84);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.contact-about-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 330px;
+    padding: 25px;
+    border: 1px solid var(--burgundy);
+    background:
+        linear-gradient(
+            rgba(17, 16, 20, 0.4),
+            rgba(17, 16, 20, 0.8)
+        ),
+        var(--smoky-purple);
+    color: var(--silver);
+    text-align: center;
+}
+
+.contact-about-image i {
+    color: var(--crimson);
+    font-size: 48px;
+}
+
+.contact-about-image p {
+    margin: 12px 0 4px;
+    font-family: 'Capture it', Arial, sans-serif;
+    font-size: 25px;
+    letter-spacing: 2px;
+}
+
+.contact-about-image span {
+    color: rgba(208, 205, 208, 0.75);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.contact-about-content h3 {
+    margin-bottom: 18px;
+    color: var(--crimson);
+    font-size: 25px;
+    letter-spacing: 1px;
+}
+
+.contact-about-content > p {
+    margin-bottom: 16px;
+    color: var(--silver);
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+.contact-about-list {
+    margin: 20px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.contact-about-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    color: var(--silver);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.contact-about-list i {
+    margin-top: 2px;
+    color: var(--crimson);
+}
+
+.contact-about-content .contact-history {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(113, 58, 85, 0.65);
+    color: var(--silver);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+
+/* CONTACT PANELS */
+
+.contact-details-section {
+    margin-top: 55px;
+}
+
+.contact-panel {
+    height: 100%;
+    padding: 32px;
+    border: 1px solid rgba(113, 58, 85, 0.7);
+    background-color: rgba(17, 16, 20, 0.88);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.contact-panel .contact-section-heading h2 {
+    font-size: clamp(24px, 3vw, 32px);
+}
+
+
+/* CONTACT FORM */
+
+.contact-form-group {
+    margin-bottom: 18px;
+}
+
+.contact-form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--silver);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.contact-form-group input,
+.contact-form-group textarea {
+    display: block;
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid var(--burgundy);
+    border-radius: 3px;
+    background-color: rgba(39, 36, 51, 0.8);
+    color: var(--silver);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+}
+
+.contact-form-group input::placeholder,
+.contact-form-group textarea::placeholder {
+    color: rgba(208, 205, 208, 0.55);
+}
+
+.contact-form-group input:focus,
+.contact-form-group textarea:focus {
+    outline: none;
+    border-color: var(--crimson);
+    box-shadow: 0 0 8px rgba(139, 16, 28, 0.35);
+}
+
+.contact-form-group textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.contact-form-group input:disabled,
+.contact-form-group textarea:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.contact-submit-button {
+    width: 100%;
+    padding: 14px 20px;
+    border: 1px solid var(--silver);
+    border-radius: 3px;
+    background-color: var(--crimson);
+    color: var(--silver);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.contact-form-notice {
+    margin: 14px 0 0;
+    color: rgba(208, 205, 208, 0.7);
+    font-size: 10px;
+    line-height: 1.7;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+
+/* CONTACT INFORMATION */
+
+.contact-information-list {
+    padding: 10px 0 25px;
+}
+
+.contact-information-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.contact-information-item > i {
+    width: 38px;
+    color: var(--crimson);
+    font-size: 28px;
+    text-align: center;
+}
+
+.contact-information-item h3 {
+    margin-bottom: 5px;
+    color: var(--silver);
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+.contact-information-item p {
+    margin: 0;
+    color: rgba(208, 205, 208, 0.75);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+
+/* CONTACT SOCIAL ICONS */
+
+.contact-social-section {
+    padding-top: 25px;
+    border-top: 1px solid rgba(208, 205, 208, 0.35);
+    text-align: center;
+}
+
+.contact-social-section h3 {
+    margin-bottom: 10px;
+    color: var(--silver);
+    font-size: 24px;
+    letter-spacing: 2px;
+}
+
+.contact-social-section p {
+    margin-bottom: 20px;
+    color: rgba(208, 205, 208, 0.75);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.contact-social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.contact-social-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--burgundy);
+    border-radius: 50%;
+    color: var(--silver);
+    font-size: 23px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.contact-social-icon:hover {
+    background-color: var(--crimson);
+    color: var(--silver);
+}
+
+
+/* FAQ SECTION */
+
+.contact-faq-section {
+    padding: 38px;
+    border: 1px solid rgba(113, 58, 85, 0.7);
+    background-color: rgba(17, 16, 20, 0.88);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.contact-faq-intro {
+    max-width: 700px;
+    margin: 15px auto 0;
+    color: rgba(208, 205, 208, 0.75);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.contact-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.contact-faq-item {
+    overflow: hidden;
+    border: 1px solid rgba(113, 58, 85, 0.75);
+    border-radius: 3px;
+    background-color: rgba(39, 36, 51, 0.72);
+}
+
+.contact-faq-item summary {
+    position: relative;
+    display: block;
+    padding: 17px 55px 17px 18px;
+    color: var(--silver);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    line-height: 1.6;
+    list-style: none;
+    cursor: pointer;
+}
+
+.contact-faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.contact-faq-item summary::after {
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    color: var(--crimson);
+    content: "+";
+    font-size: 25px;
+    font-weight: 700;
+    transform: translateY(-50%);
+}
+
+.contact-faq-item[open] summary::after {
+    content: "−";
+}
+
+.contact-faq-item[open] summary {
+    border-bottom: 1px solid rgba(113, 58, 85, 0.6);
+    color: var(--silver);
+}
+
+.contact-faq-answer {
+    padding: 18px 20px;
+}
+
+.contact-faq-answer p {
+    margin: 0;
+    color: rgba(208, 205, 208, 0.85);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.contact-faq-link {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 16px;
+    border: 1px solid var(--silver);
+    border-radius: 3px;
+    background-color: var(--crimson);
+    color: var(--silver);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.contact-faq-link:hover {
+    background-color: var(--burgundy);
+    color: var(--silver);
+}
+
+
+/* CONTACT PAGE FOOTER LAYOUT */
+
+.contact-page + .site-footer {
+    margin-top: 55px;
+}
+
+.site-footer .footer-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    width: min(1200px, 100%);
+    margin: 0 auto;
+}
+
+.site-footer .footer-brand {
+    flex: 1;
+}
+
+.site-footer .footer-brand h2 {
+    margin-bottom: 8px;
+    color: var(--silver);
+    font-size: 23px;
+    letter-spacing: 1px;
+}
+
+.site-footer .footer-brand p {
+    margin: 0;
+    color: var(--silver);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.site-footer .footer-divider {
+    width: 1px;
+    min-height: 65px;
+    background-color: rgba(208, 205, 208, 0.5);
+}
+
+.site-footer .footer-center {
+    flex: 2;
+    text-align: center;
+}
+
+.site-footer .footer-center .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 20px;
+    margin: 0;
+}
+
+.site-footer .footer-center .footer-links a {
+    color: var(--silver);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+.site-footer .footer-center .footer-links a:hover {
+    color: var(--crimson);
+}
+
+.site-footer .footer-center .footer-bottom {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(208, 205, 208, 0.18);
+}
+
+.site-footer .footer-center .footer-bottom p {
+    margin: 0;
+    color: rgba(208, 205, 208, 0.7);
+    font-size: 9px;
+}
+
+.site-footer .footer-social {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+}
+
+.site-footer .social-icon {
+    color: var(--silver);
+    font-size: 25px;
+    transition: color 0.3s ease;
+}
+
+.site-footer .social-icon:hover {
+    color: var(--crimson);
+}
+
+
+/* TABLET LAYOUT */
+
+@media (max-width: 991px) {
+
+    .contact-about-section,
+    .contact-faq-section {
+        padding: 28px;
+    }
+
+    .contact-about-image {
+        min-height: 260px;
+    }
+
+    .site-footer .footer-main {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .site-footer .footer-brand,
+    .site-footer .footer-center,
+    .site-footer .footer-social {
+        flex: 1 1 100%;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .site-footer .footer-divider {
+        display: none;
+    }
+
+}
+
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 767px) {
+
+    .contact-page section {
+        width: 94%;
+        margin: 35px auto;
+    }
+
+    .contact-hero {
+        min-height: 190px;
+        padding: 35px 15px;
+    }
+
+    .contact-hero-content > p:last-child {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .contact-about-section,
+    .contact-faq-section {
+        padding: 22px 16px;
+    }
+
+    .contact-about-image {
+        min-height: 220px;
+    }
+
+    .contact-about-content h3 {
+        font-size: 21px;
+    }
+
+    .contact-panel {
+        padding: 24px 18px;
+    }
+
+    .contact-faq-item summary {
+        padding: 15px 45px 15px 13px;
+        font-size: 11px;
+    }
+
+    .contact-faq-item summary::after {
+        right: 14px;
+    }
+
+    .site-footer .footer-main {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .site-footer .footer-brand,
+    .site-footer .footer-center,
+    .site-footer .footer-social {
+        width: 100%;
+    }
+
+    .site-footer .footer-social {
+        justify-content: center;
+    }
+
+}
+
+
+/* MR. CREEPY PHOTO GALLERY */
+.mr-creepy-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 900px;
+    margin: 25px auto;
+}
+
+.mr-creepy-gallery img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* MOBILE PHOTO GALLERY */
+@media (max-width: 600px) {
+    .mr-creepy-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .mr-creepy-gallery img {
+        height: auto;
+    }
+}
+
+
+/* PHOTO BOOTH GALLERY PLACEHOLDERS */
+
+.photo-booth-character {
+    padding-top: 20px;
+    padding-bottom: 35px;
+    text-align: center;
+}
+
+.photo-booth-character h2 {
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    margin-bottom: 25px;
+}
+
+.photo-booth-gallery-placeholders {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.photo-booth-gallery-placeholder {
+    min-height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(17, 16, 20, 0.78);
+    border: 1px dashed var(--silver);
+    border-radius: 8px;
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+
+    .photo-booth-gallery-placeholders {
+        grid-template-columns: 1fr;
+    }
+
+    .photo-booth-gallery-placeholder {
+        min-height: 210px;
+    }
+
+}
+
+
+/* RAVENSVILLE PHOTO PLACEHOLDERS */
+
+.ravensville-photo-placeholder {
+    min-height: 260px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(17, 16, 20, 0.78);
+    border: 1px dashed var(--silver);
+    border-radius: 8px;
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+/* =========================================
+   WHOLE-PAGE CREEPING FOG
+   ========================================= */
+
+body {
+    position: relative;
+    isolation: isolate;
+}
+
+/* FOG OVER THE PAGE BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 15% 85%,
+            rgba(208, 205, 208, 0.12),
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 80% 70%,
+            rgba(113, 58, 85, 0.14),
+            transparent 60%
+        ),
+        radial-gradient(
+            ellipse at 50% 100%,
+            rgba(208, 205, 208, 0.10),
+            transparent 50%
+        );
+
+    background-size: 200% 200%;
+
+    animation: page-fog-drift 35s ease-in-out infinite alternate;
+}
+
+/* SLOW FOG MOVEMENT */
+
+@keyframes page-fog-drift {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 60%;
+    }
+
+    100% {
+        background-position: 20% 100%;
+    }
+
+}
+
+/* =========================================
+   GLOBAL HEADING GLOW EFFECTS
+   ========================================= */
+
+/* SUBTLE GLOW FOR WHITE AND SILVER HEADINGS */
+
+@keyframes silver-glow {
+    0%, 100% {
+        text-shadow:
+            0 0 2px rgba(220, 220, 220, 0.12);
+    }
+
+    50% {
+        text-shadow:
+            0 0 4px rgba(220, 220, 220, 0.35);
+    }
+}
+
+/* MORE VISIBLE GLOW FOR RED HEADINGS */
+
+@keyframes red-glow {
+    0%, 100% {
+        text-shadow:
+            0 0 2px rgba(180, 20, 35, 0.35);
+    }
+
+    50% {
+        text-shadow:
+            0 0 5px rgba(230, 30, 45, 0.75),
+            0 0 10px rgba(180, 20, 35, 0.40);
+    }
+}
+
+/* DEFAULT HEADING GLOW */
+
+h1,
+h2,
+h3 {
+    animation: silver-glow 12s ease-in-out infinite;
+}
+
+/* RED HOME PAGE HEADINGS */
+
+.upcoming-events-section h2,
+.feature-links-section h2,
+.about-home-section h2,
+.feature-card h3,
+.homepage-main-panels h2,
+.site-footer h2 {
+    animation: red-glow 12s ease-in-out infinite;
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    h1,
+    h2,
+    h3 {
+        animation: none;
+    }
+}
+
+/* =========================================
+   DARK CARNAVAL 18+ ADMISSION RIBBON
+   ========================================= */
+
+.dark-carnaval-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.dark-carnaval-ribbon {
+    position: absolute;
+    top: 18px;
+    right: -38px;
+    z-index: 10;
+
+    width: 150px;
+    padding: 8px 0;
+
+    background: #8b1020;
+    color: #ffffff;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-align: center;
+
+    transform: rotate(45deg);
+
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    pointer-events: none;
+}
+
+/* =========================================
+   DARK CARNAVAL 18+ PAGE NOTICE
+   ========================================= */
+
+.dark-carnaval-age-notice {
+    max-width: 380px;
+    margin: 25px auto 0;
+    padding: 16px 20px;
+
+    background: rgba(15, 8, 10, 0.92);
+    border: 1px solid #8b1020;
+    border-top: 3px solid #a7192d;
+
+    text-align: center;
+
+    box-shadow:
+        0 0 10px rgba(139, 16, 32, 0.25),
+        inset 0 0 12px rgba(139, 16, 32, 0.12);
+}
+
+.age-notice-label {
+    display: block;
+    color: #c9c3c3;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 5px;
+}
+
+.dark-carnaval-age-notice strong {
+    display: block;
+    color: #d3263d;
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.age-notice-description {
+    display: block;
+    color: #e0dada;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 7px;
+}
+
+
+/* =========================================
+   PHOTO BOOTH PAGE CINEMATIC EFFECTS
+========================================= */
+
+.photo-booth-page {
+    position: relative;
+    isolation: isolate;
+}
+
+/* PAGE HEADING */
+
+.photo-booth-heading h1 {
+    color: var(--silver);
+    text-shadow:
+        0 0 8px rgba(139, 16, 28, 0.55),
+        0 0 18px rgba(139, 16, 28, 0.25);
+}
+
+.photo-booth-heading p {
+    text-shadow: 0 0 8px rgba(208, 205, 208, 0.22);
+}
+
+/* FEATURE IMAGE */
+
+.photo-booth-main-image {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--burgundy);
+    background: rgba(17, 16, 20, 0.88);
+    box-shadow: 0 0 22px rgba(139, 16, 28, 0.28);
+}
+
+.photo-booth-main-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 0;
+    transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+.photo-booth-main-image:hover img {
+    transform: scale(1.025);
+    filter: brightness(1.08);
+}
+
+.photo-booth-main-image h2 {
+    margin: 0;
+    padding: 16px 12px;
+    color: var(--silver);
+    background: rgba(17, 16, 20, 0.92);
+    text-align: center;
+    text-shadow: 0 0 10px rgba(139, 16, 28, 0.55);
+}
+
+/* INTRODUCTION PANEL */
+
+.photo-booth-about {
+    padding: 26px;
+    background: rgba(17, 16, 20, 0.76);
+    border-left: 2px solid var(--crimson);
+    box-shadow: 0 0 18px rgba(0, 0, 0, 0.22);
+}
+
+.photo-booth-about h2,
+.photo-booth-character h2,
+.photo-booth-features h2,
+.photo-booth-packages h2 {
+    text-shadow: 0 0 10px rgba(139, 16, 28, 0.35);
+}
+
+/* GALLERY PLACEHOLDERS */
+
+.photo-booth-gallery-placeholder {
+    border-color: rgba(208, 205, 208, 0.65);
+    background:
+        linear-gradient(rgba(17, 16, 20, 0.78), rgba(17, 16, 20, 0.88)),
+        url("../img/corn_field_background.png") center / cover no-repeat;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s ease, border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.photo-booth-gallery-placeholder:hover {
+    transform: translateY(-4px);
+    border-color: var(--crimson);
+    box-shadow: 0 0 18px rgba(139, 16, 28, 0.4);
+}
+
+/* PACKAGE BUTTONS */
+
+.photo-package-button {
+    border-radius: 3px;
+    background: var(--crimson);
+    box-shadow: 0 0 10px rgba(139, 16, 28, 0.18);
+}
+
+.photo-package-button:hover,
+.photo-package-button:focus-visible {
+    background: var(--smoky-purple);
+    border-color: var(--crimson);
+    color: var(--silver);
+    box-shadow: 0 0 14px rgba(139, 16, 28, 0.4);
+}
+
+/* GUEST INFORMATION DROPDOWN */
+
+.photo-booth-guest-info {
+    max-width: 1000px;
+    margin-top: 10px;
+    margin-bottom: 25px;
+}
+
+.photo-booth-details {
+    overflow: hidden;
+    border: 1px solid rgba(139, 16, 28, 0.75);
+    border-radius: 4px;
+    background: rgba(17, 16, 20, 0.88);
+    box-shadow: 0 0 14px rgba(139, 16, 28, 0.16);
+}
+
+.photo-booth-details summary {
+    padding: 16px 20px;
+    color: var(--silver);
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    list-style-position: inside;
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.photo-booth-details summary:hover {
+    color: #ffffff;
+    background: rgba(113, 58, 85, 0.22);
+}
+
+.photo-booth-details[open] summary {
+    border-bottom: 1px solid rgba(139, 16, 28, 0.55);
+}
+
+.photo-booth-details-content {
+    padding: 20px;
+}
+
+.photo-booth-details-content h3 {
+    margin: 15px 0 8px;
+    color: var(--crimson);
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+.photo-booth-details-content h3:first-child {
+    margin-top: 0;
+}
+
+.photo-booth-details-content p {
+    margin: 0 0 14px;
+    color: var(--silver);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.photo-booth-details-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* BOOKING CALLOUT */
+
+.photo-booth-booking {
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid var(--crimson);
+    border-bottom: 1px solid var(--burgundy);
+    background:
+        linear-gradient(rgba(17, 16, 20, 0.82), rgba(17, 16, 20, 0.9)),
+        url("../img/corn_field_background.png") center / cover no-repeat;
+    box-shadow: 0 0 20px rgba(139, 16, 28, 0.18);
+}
+
+.photo-booth-book-button {
+    display: inline-block;
+    padding: 13px 26px;
+    border: 2px solid var(--silver);
+    border-radius: 3px;
+    background: var(--crimson);
+    color: var(--silver);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease,
+                border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.photo-booth-book-button:hover,
+.photo-booth-book-button:focus-visible {
+    border-color: var(--crimson);
+    background: var(--smoky-purple);
+    color: var(--silver);
+    box-shadow: 0 0 15px rgba(139, 16, 28, 0.45);
+}
+
+/* PHOTO BOOTH MOBILE LAYOUT */
+
+@media (max-width: 767px) {
+    .photo-booth-intro,
+    .photo-booth-options {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .photo-booth-about {
+        padding: 22px 18px;
+    }
+
+    .photo-booth-features {
+        padding-right: 0;
+        padding-bottom: 20px;
+        border-right: 0;
+        border-bottom: 1px solid rgba(208, 205, 208, 0.4);
+    }
+
+    .photo-booth-main-image img {
+        max-height: 420px;
+        object-fit: cover;
+    }
+
+    .photo-booth-details summary {
+        padding: 14px;
+        font-size: 11px;
+    }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .photo-booth-main-image img,
+    .photo-booth-gallery-placeholder,
+    .photo-package-button,
+    .photo-booth-book-button {
+        transition: none;
+    }
+
+    .photo-booth-main-image:hover img,
+    .photo-booth-gallery-placeholder:hover {
+        transform: none;
+    }
+}
+
+
+/* =========================================
+   MERCH PAGE CINEMATIC EFFECTS
+========================================= */
+
+/* MERCH CATEGORY CARD HOVER */
+
+.merch-category-card {
+    position: relative;
+    transition:
+        transform 0.4s ease,
+        filter 0.4s ease;
+}
+
+.merch-category-card:hover {
+    transform: translateY(-7px);
+    filter: drop-shadow(0 0 12px rgba(139, 16, 28, 0.45));
+}
+
+/* MERCH IMAGE GLOW AND ZOOM */
+
+.merch-image-placeholder {
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform 0.5s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease,
+        background 0.4s ease;
+}
+
+.merch-category-card:hover .merch-image-placeholder {
+    border-color: var(--crimson);
+    box-shadow:
+        0 0 8px rgba(139, 16, 28, 0.5),
+        0 0 18px rgba(139, 16, 28, 0.25);
+    background: rgba(39, 36, 51, 0.95);
+}
+
+/* MERCH CATEGORY HEADING */
+
+.merch-category-card h2 {
+    transition:
+        color 0.4s ease,
+        text-shadow 0.4s ease;
+}
+
+.merch-category-card:hover h2 {
+    color: var(--crimson);
+    text-shadow:
+        0 0 5px rgba(220, 25, 45, 0.6),
+        0 0 12px rgba(139, 16, 28, 0.4);
+}
+
+/* COMING SOON SECTION GLOW */
+
+.merch-store-section {
+    position: relative;
+    border-top: 1px solid rgba(139, 16, 28, 0.7);
+    border-bottom: 1px solid rgba(139, 16, 28, 0.7);
+
+    box-shadow:
+        0 0 12px rgba(139, 16, 28, 0.15),
+        inset 0 0 18px rgba(139, 16, 28, 0.08);
+
+    animation: merch-store-glow 8s ease-in-out infinite;
+}
+
+@keyframes merch-store-glow {
+
+    0%, 100% {
+        box-shadow:
+            0 0 10px rgba(139, 16, 28, 0.15),
+            inset 0 0 12px rgba(139, 16, 28, 0.05);
+    }
+
+    50% {
+        box-shadow:
+            0 0 20px rgba(139, 16, 28, 0.4),
+            inset 0 0 20px rgba(139, 16, 28, 0.12);
+    }
+}
+
+/* SHOP BUTTON HOVER */
+
+.merch-shop-button {
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.merch-shop-button:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 0 10px rgba(220, 25, 45, 0.6),
+        0 0 20px rgba(139, 16, 28, 0.35);
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .merch-store-section {
+        animation: none;
+    }
+
+    .merch-category-card,
+    .merch-image-placeholder,
+    .merch-category-card h2,
+    .merch-shop-button {
+        transition: none;
+    }
+
+}
+
+
+/* =========================================
+   CONTACT PAGE CINEMATIC EFFECTS
+========================================= */
+
+/* ABOUT IMAGE HOVER */
+.contact-about-image {
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform 0.5s ease,
+        border-color 0.5s ease,
+        box-shadow 0.5s ease;
+}
+
+.contact-about-image:hover {
+    transform: translateY(-5px);
+    border-color: var(--crimson);
+    box-shadow:
+        0 0 10px rgba(139, 16, 28, 0.4),
+        0 0 22px rgba(139, 16, 28, 0.2);
+}
+
+.contact-about-image i {
+    transition:
+        transform 0.5s ease,
+        text-shadow 0.5s ease;
+}
+
+.contact-about-image:hover i {
+    transform: scale(1.12);
+    text-shadow: 0 0 16px rgba(220, 25, 45, 0.7);
+}
+
+
+/* ABOUT CONTENT EFFECTS */
+.contact-about-list li {
+    transition:
+        transform 0.3s ease,
+        color 0.3s ease;
+}
+
+.contact-about-list li:hover {
+    transform: translateX(6px);
+    color: var(--crimson);
+}
+
+.contact-about-list i {
+    transition: text-shadow 0.3s ease;
+}
+
+.contact-about-list li:hover i {
+    text-shadow: 0 0 10px rgba(220, 25, 45, 0.7);
+}
+
+
+/* CONTACT PANELS HOVER */
+.contact-panel {
+    transition:
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.contact-panel:hover {
+    border-color: rgba(139, 16, 28, 0.9);
+    box-shadow:
+        0 0 12px rgba(139, 16, 28, 0.2),
+        inset 0 0 18px rgba(139, 16, 28, 0.04);
+}
+
+
+/* CONTACT FORM FOCUS EFFECTS */
+.contact-form-group input,
+.contact-form-group textarea {
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background-color 0.3s ease;
+}
+
+.contact-form-group input:focus,
+.contact-form-group textarea:focus {
+    background-color: rgba(39, 36, 51, 0.98);
+    box-shadow:
+        0 0 8px rgba(139, 16, 28, 0.45),
+        0 0 16px rgba(139, 16, 28, 0.2);
+}
+
+
+/* CONTACT INFORMATION ICONS */
+.contact-information-item > i {
+    transition:
+        transform 0.4s ease,
+        text-shadow 0.4s ease;
+}
+
+.contact-information-item:hover > i {
+    transform: scale(1.15);
+    text-shadow: 0 0 12px rgba(220, 25, 45, 0.7);
+}
+
+
+/* SOCIAL ICON HOVER */
+.contact-social-icon {
+    transition:
+        transform 0.35s ease,
+        background-color 0.35s ease,
+        color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.contact-social-icon:hover {
+    transform: translateY(-5px);
+    box-shadow:
+        0 0 10px rgba(220, 25, 45, 0.55),
+        0 0 18px rgba(139, 16, 28, 0.3);
+}
+
+
+/* FAQ HOVER EFFECTS */
+.contact-faq-item {
+    transition:
+        border-color 0.35s ease,
+        box-shadow 0.35s ease,
+        background-color 0.35s ease;
+}
+
+.contact-faq-item:hover,
+.contact-faq-item[open] {
+    border-color: var(--crimson);
+    box-shadow: 0 0 12px rgba(139, 16, 28, 0.25);
+}
+
+.contact-faq-item summary {
+    transition:
+        color 0.3s ease,
+        background-color 0.3s ease;
+}
+
+.contact-faq-item summary:hover {
+    background-color: rgba(139, 16, 28, 0.15);
+    color: var(--crimson);
+}
+
+.contact-faq-item summary::after {
+    transition:
+        transform 0.3s ease,
+        text-shadow 0.3s ease;
+}
+
+.contact-faq-item[open] summary::after {
+    text-shadow: 0 0 10px rgba(220, 25, 45, 0.8);
+}
+
+
+/* FAQ LINK HOVER */
+.contact-faq-link {
+    transition:
+        transform 0.3s ease,
+        background-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.contact-faq-link:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 12px rgba(220, 25, 45, 0.5);
+}
+
+
+/* REDUCED MOTION ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    .contact-about-image,
+    .contact-about-image i,
+    .contact-about-list li,
+    .contact-about-list i,
+    .contact-panel,
+    .contact-form-group input,
+    .contact-form-group textarea,
+    .contact-information-item > i,
+    .contact-social-icon,
+    .contact-faq-item,
+    .contact-faq-item summary,
+    .contact-faq-item summary::after,
+    .contact-faq-link {
+        transition: none;
+    }
+
+    .contact-about-image:hover,
+    .contact-about-list li:hover,
+    .contact-social-icon:hover,
+    .contact-faq-link:hover {
+        transform: none;
+    }
+}
+
+
+/* =========================================
+   THE FORGOTTEN WARD
+========================================= */
+
+.forgotten-ward-page {
+    padding-bottom: 60px;
+}
+
+/* HERO SECTION */
+
+.forgotten-ward-hero {
+    position: relative;
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    text-align: center;
+    background:
+        linear-gradient(
+            rgba(8, 7, 10, 0.58),
+            rgba(8, 7, 10, 0.88)
+        ),
+        url("../img/corn_field_background.png") center/cover no-repeat;
+    border-bottom: 1px solid rgba(139, 16, 28, 0.65);
+}
+
+.forgotten-ward-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 10%,
+            rgba(0, 0, 0, 0.65) 100%
+        );
+    pointer-events: none;
+}
+
+.forgotten-ward-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    padding: 70px 20px;
+}
+
+.forgotten-ward-eyebrow,
+.forgotten-ward-section-label {
+    color: var(--crimson);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.forgotten-ward-hero h1 {
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    line-height: 1.1;
+    margin-bottom: 18px;
+    text-shadow: 0 0 18px rgba(0, 0, 0, 0.9);
+}
+
+.forgotten-ward-divider {
+    width: 130px;
+    height: 2px;
+    margin: 22px auto;
+    background: var(--crimson);
+    box-shadow: 0 0 12px rgba(220, 25, 45, 0.7);
+}
+
+.forgotten-ward-hero h2 {
+    color: var(--crimson);
+    font-family: "Montserrat", sans-serif;
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.forgotten-ward-hero-content > p:not(.forgotten-ward-eyebrow) {
+    max-width: 650px;
+    margin: 22px auto;
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 1rem;
+    line-height: 1.9;
+}
+
+.forgotten-ward-status,
+.forgotten-ward-coming-label {
+    display: inline-block;
+    padding: 12px 28px;
+    background: var(--crimson);
+    color: #fff;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    box-shadow: 0 0 18px rgba(139, 16, 28, 0.35);
+}
+
+
+/* INTRODUCTION */
+
+.forgotten-ward-intro {
+    max-width: 900px;
+    padding-top: 75px;
+    padding-bottom: 65px;
+    text-align: center;
+}
+
+.forgotten-ward-intro h2,
+.forgotten-ward-story h2,
+.forgotten-ward-gallery h2,
+.forgotten-ward-coming h2 {
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+    margin-bottom: 22px;
+}
+
+.forgotten-ward-intro > p:last-child {
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.95rem;
+    line-height: 2;
+    white-space: pre-line;
+}
+
+
+/* STORY SECTION */
+
+.forgotten-ward-story {
+    padding: 75px 20px;
+    background:
+        linear-gradient(
+            rgba(10, 9, 13, 0.94),
+            rgba(17, 16, 20, 0.96)
+        );
+    border-top: 1px solid rgba(139, 16, 28, 0.45);
+    border-bottom: 1px solid rgba(139, 16, 28, 0.45);
+}
+
+.forgotten-ward-story-content {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 35px;
+    background: rgba(0, 0, 0, 0.25);
+    border-left: 3px solid var(--crimson);
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.35);
+}
+
+.forgotten-ward-story h2 {
+    margin-bottom: 28px;
+}
+
+.forgotten-ward-story-content > p:not(.forgotten-ward-section-label) {
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.95rem;
+    line-height: 2;
+    margin-bottom: 22px;
+}
+
+.forgotten-ward-final-line {
+    color: var(--crimson) !important;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-align: center;
+    padding-top: 15px;
+}
+
+
+/* GALLERY */
+
+.forgotten-ward-gallery {
+    padding-top: 75px;
+    padding-bottom: 65px;
+}
+
+.forgotten-ward-gallery-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.forgotten-ward-gallery-heading > p:last-child {
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.9rem;
+}
+
+.forgotten-ward-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.forgotten-ward-photo {
+    position: relative;
+    min-height: 260px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 20px;
+    overflow: hidden;
+    background:
+        linear-gradient(
+            rgba(12, 10, 14, 0.25),
+            rgba(12, 10, 14, 0.9)
+        );
+    border: 1px solid rgba(208, 205, 208, 0.35);
+    transition:
+        transform 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.forgotten-ward-photo span {
+    position: relative;
+    z-index: 1;
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.forgotten-ward-photo:hover {
+    transform: translateY(-6px);
+    border-color: var(--crimson);
+    box-shadow: 0 0 18px rgba(139, 16, 28, 0.35);
+}
+
+
+/* COMING SOON */
+
+.forgotten-ward-coming {
+    max-width: 900px;
+    padding: 55px 25px;
+    text-align: center;
+    background: rgba(17, 16, 20, 0.85);
+    border-top: 1px solid var(--crimson);
+    border-bottom: 1px solid var(--crimson);
+    box-shadow:
+        0 0 15px rgba(139, 16, 28, 0.15),
+        inset 0 0 20px rgba(139, 16, 28, 0.06);
+    animation: forgotten-ward-glow 8s ease-in-out infinite;
+}
+
+.forgotten-ward-coming > p:not(.forgotten-ward-section-label) {
+    max-width: 650px;
+    margin: 0 auto 28px;
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.9;
+}
+
+@keyframes forgotten-ward-glow {
+    0%, 100% {
+        box-shadow: 0 0 12px rgba(139, 16, 28, 0.15);
+    }
+
+    50% {
+        box-shadow: 0 0 25px rgba(139, 16, 28, 0.38);
+    }
+}
+
+
+/* RETURN LINK */
+
+.forgotten-ward-return {
+    padding-top: 45px;
+    text-align: center;
+}
+
+.forgotten-ward-return a {
+    display: inline-block;
+    padding: 13px 25px;
+    color: var(--silver);
+    border: 1px solid var(--crimson);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition:
+        color 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.forgotten-ward-return a:hover {
+    color: #fff;
+    background: var(--crimson);
+    box-shadow: 0 0 15px rgba(139, 16, 28, 0.45);
+}
+
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 767px) {
+
+    .forgotten-ward-hero {
+        min-height: 480px;
+    }
+
+    .forgotten-ward-hero-content {
+        padding: 55px 18px;
+    }
+
+    .forgotten-ward-eyebrow,
+    .forgotten-ward-section-label {
+        letter-spacing: 2px;
+        font-size: 0.7rem;
+    }
+
+    .forgotten-ward-hero h2 {
+        letter-spacing: 2px;
+    }
+
+    .forgotten-ward-intro {
+        padding-top: 50px;
+        padding-bottom: 45px;
+    }
+
+    .forgotten-ward-story {
+        padding: 45px 15px;
+    }
+
+    .forgotten-ward-story-content {
+        padding: 22px 18px;
+    }
+
+    .forgotten-ward-gallery {
+        padding-top: 50px;
+        padding-bottom: 45px;
+    }
+
+    .forgotten-ward-gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .forgotten-ward-photo {
+        min-height: 220px;
+    }
+
+    .forgotten-ward-coming {
+        padding: 40px 18px;
+    }
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .forgotten-ward-coming {
+        animation: none;
+    }
+
+    .forgotten-ward-photo,
+    .forgotten-ward-return a {
+        transition: none;
+    }
+
+    .forgotten-ward-photo:hover {
+        transform: none;
+    }
+}
+
+
+/* =========================================
+   KRAMPUS: THE WINTER HUNT
+========================================= */
+
+.winter-hunt-page {
+    padding-bottom: 60px;
+}
+
+/* HERO SECTION */
+
+.winter-hunt-hero {
+    position: relative;
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(90, 110, 130, 0.18),
+            transparent 65%
+        ),
+        linear-gradient(
+            180deg,
+            #111923 0%,
+            #17151b 55%,
+            #09090c 100%
+        );
+
+    border-bottom: 1px solid rgba(139, 16, 28, 0.65);
+}
+
+.winter-hunt-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(190, 210, 225, 0.12),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 80% 70%,
+            rgba(139, 16, 28, 0.12),
+            transparent 30%
+        );
+
+    animation: winter-hunt-atmosphere 10s ease-in-out infinite alternate;
+}
+
+.winter-hunt-hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.12),
+            rgba(0, 0, 0, 0.65)
+        );
+
+    pointer-events: none;
+}
+
+.winter-hunt-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    padding: 75px 20px;
+}
+
+.winter-hunt-eyebrow,
+.winter-hunt-section-label {
+    color: var(--crimson);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.winter-hunt-hero h1 {
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: clamp(3.5rem, 9vw, 7rem);
+    line-height: 1.1;
+    margin-bottom: 15px;
+    text-shadow:
+        0 0 12px rgba(180, 205, 225, 0.25),
+        0 0 25px rgba(0, 0, 0, 0.9);
+}
+
+.winter-hunt-divider {
+    width: 140px;
+    height: 2px;
+    margin: 22px auto;
+    background: var(--crimson);
+    box-shadow: 0 0 12px rgba(220, 25, 45, 0.7);
+}
+
+.winter-hunt-hero h2 {
+    color: #b8c8d5;
+    font-family: "Montserrat", sans-serif;
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    font-weight: 800;
+    letter-spacing: 5px;
+}
+
+.winter-hunt-hero-content > p:not(.winter-hunt-eyebrow) {
+    max-width: 650px;
+    margin: 24px auto;
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 1rem;
+    line-height: 1.9;
+}
+
+.winter-hunt-status,
+.winter-hunt-coming-label {
+    display: inline-block;
+    padding: 12px 28px;
+    background: var(--crimson);
+    color: #fff;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    box-shadow: 0 0 18px rgba(139, 16, 28, 0.35);
+}
+
+
+/* INTRODUCTION */
+
+.winter-hunt-intro {
+    max-width: 900px;
+    padding-top: 75px;
+    padding-bottom: 65px;
+    text-align: center;
+}
+
+.winter-hunt-intro h2,
+.winter-hunt-story h2,
+.winter-hunt-gallery h2,
+.winter-hunt-coming h2 {
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+    margin-bottom: 22px;
+}
+
+.winter-hunt-intro > p:last-child {
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.95rem;
+    line-height: 2;
+    white-space: pre-line;
+}
+
+
+/* STORY UNDER CONSTRUCTION */
+
+.winter-hunt-story {
+    padding: 75px 20px;
+
+    background:
+        linear-gradient(
+            rgba(10, 13, 18, 0.96),
+            rgba(17, 16, 20, 0.96)
+        );
+
+    border-top: 1px solid rgba(139, 16, 28, 0.45);
+    border-bottom: 1px solid rgba(139, 16, 28, 0.45);
+}
+
+.winter-hunt-story-content {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 35px;
+
+    background: rgba(0, 0, 0, 0.28);
+    border-left: 3px solid var(--crimson);
+
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.35);
+}
+
+.winter-hunt-story h2 {
+    margin-bottom: 28px;
+}
+
+.winter-hunt-construction {
+    padding: 35px 25px;
+    text-align: center;
+    background: rgba(25, 34, 44, 0.45);
+    border: 1px solid rgba(170, 195, 215, 0.25);
+}
+
+.winter-hunt-warning-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+
+    border: 2px solid var(--crimson);
+    border-radius: 50%;
+
+    color: var(--crimson);
+    font-family: "Montserrat", sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.winter-hunt-construction h3 {
+    color: #b8c8d5;
+    font-family: "Montserrat", sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.winter-hunt-construction p {
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.9;
+    white-space: pre-line;
+}
+
+.winter-hunt-classified {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--crimson);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+
+/* GALLERY */
+
+.winter-hunt-gallery {
+    padding-top: 75px;
+    padding-bottom: 65px;
+}
+
+.winter-hunt-gallery-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.winter-hunt-gallery-heading > p:last-child {
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.9rem;
+}
+
+.winter-hunt-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.winter-hunt-photo {
+    position: relative;
+    min-height: 260px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 20px;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(80, 100, 120, 0.2),
+            rgba(10, 12, 17, 0.95)
+        );
+
+    border: 1px solid rgba(170, 195, 215, 0.3);
+
+    transition:
+        transform 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.winter-hunt-photo span {
+    position: relative;
+    z-index: 1;
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.winter-hunt-photo:hover {
+    transform: translateY(-6px);
+    border-color: var(--crimson);
+    box-shadow: 0 0 18px rgba(139, 16, 28, 0.35);
+}
+
+
+/* COMING SOON */
+
+.winter-hunt-coming {
+    max-width: 900px;
+    padding: 55px 25px;
+    text-align: center;
+
+    background: rgba(17, 20, 27, 0.9);
+
+    border-top: 1px solid var(--crimson);
+    border-bottom: 1px solid var(--crimson);
+
+    animation: winter-hunt-glow 8s ease-in-out infinite;
+}
+
+.winter-hunt-coming > p:not(.winter-hunt-section-label) {
+    max-width: 650px;
+    margin: 0 auto 28px;
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.9;
+}
+
+@keyframes winter-hunt-glow {
+    0%, 100% {
+        box-shadow: 0 0 12px rgba(139, 16, 28, 0.15);
+    }
+
+    50% {
+        box-shadow: 0 0 25px rgba(139, 16, 28, 0.38);
+    }
+}
+
+@keyframes winter-hunt-atmosphere {
+    from {
+        opacity: 0.45;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+}
+
+
+/* RETURN LINK */
+
+.winter-hunt-return {
+    padding-top: 45px;
+    text-align: center;
+}
+
+.winter-hunt-return a {
+    display: inline-block;
+    padding: 13px 25px;
+
+    color: var(--silver);
+    border: 1px solid var(--crimson);
+
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-decoration: none;
+
+    transition:
+        color 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.winter-hunt-return a:hover {
+    color: #fff;
+    background: var(--crimson);
+    box-shadow: 0 0 15px rgba(139, 16, 28, 0.45);
+}
+
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 767px) {
+
+    .winter-hunt-hero {
+        min-height: 480px;
+    }
+
+    .winter-hunt-hero-content {
+        padding: 55px 18px;
+    }
+
+    .winter-hunt-eyebrow,
+    .winter-hunt-section-label {
+        letter-spacing: 2px;
+        font-size: 0.7rem;
+    }
+
+    .winter-hunt-hero h2 {
+        letter-spacing: 2px;
+    }
+
+    .winter-hunt-intro {
+        padding-top: 50px;
+        padding-bottom: 45px;
+    }
+
+    .winter-hunt-story {
+        padding: 45px 15px;
+    }
+
+    .winter-hunt-story-content {
+        padding: 22px 18px;
+    }
+
+    .winter-hunt-construction {
+        padding: 25px 15px;
+    }
+
+    .winter-hunt-gallery {
+        padding-top: 50px;
+        padding-bottom: 45px;
+    }
+
+    .winter-hunt-gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .winter-hunt-photo {
+        min-height: 220px;
+    }
+
+    .winter-hunt-coming {
+        padding: 40px 18px;
+    }
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .winter-hunt-coming,
+    .winter-hunt-hero::before {
+        animation: none;
+    }
+
+    .winter-hunt-photo,
+    .winter-hunt-return a {
+        transition: none;
+    }
+
+    .winter-hunt-photo:hover {
+        transform: none;
+    }
+}
