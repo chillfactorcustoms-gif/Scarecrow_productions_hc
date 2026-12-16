@@ -25,6 +25,74 @@
     <!-- CUSTOM CSS -->
     <link rel="stylesheet" href="css/style.css">
 
+    <!-- DARK CARNAVAL WARNING STYLING -->
+    <style>
+
+        .dark-carnaval-age-notice {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            min-height: 0;
+            padding: 16px 24px;
+            margin: 20px auto;
+            border: 2px solid #9e1b32;
+            border-radius: 3px;
+            background: rgba(10, 7, 9, 0.95);
+            box-shadow: 0 0 12px rgba(158, 27, 50, 0.2);
+        }
+
+        .dark-carnaval-age-notice > strong {
+            display: block;
+            text-align: center;
+            font-size: 30px;
+            line-height: 1.1;
+            margin-bottom: 3px;
+            color: #d52c45;
+        }
+
+        .dark-carnaval-age-notice .age-notice-label {
+            display: block;
+            text-align: center;
+        }
+
+        .dark-carnaval-age-notice .age-notice-description {
+            text-align: left;
+        }
+
+        .dark-carnaval-age-notice .age-notice-description h3 {
+            text-align: center;
+            margin-top: 3px;
+            margin-bottom: 8px;
+        }
+
+        .dark-carnaval-age-notice .age-notice-description ul {
+            padding-left: 22px;
+            margin: 0;
+        }
+
+        .dark-carnaval-age-notice .age-notice-description li {
+            margin-bottom: 5px;
+            line-height: 1.45;
+        }
+
+        .dark-carnaval-age-notice .age-notice-description li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* MOBILE LAYOUT */
+        @media (max-width: 767px) {
+            .dark-carnaval-age-notice {
+                width: 100%;
+                padding: 16px;
+            }
+
+            .dark-carnaval-age-notice > strong {
+                font-size: 26px;
+            }
+        }
+
+    </style>
+
 </head>
 
 <body class="age-gate-active">
@@ -210,10 +278,30 @@
 
                             <strong>18+ ADMISSION</strong>
 
-                            <span class="age-notice-description">
-                                This attraction is restricted to guests
-                                18 years of age and older.
-                            </span>
+                            <div class="age-notice-description">
+
+                                <h3>STRICTLY 18 AND OLDER</h3>
+
+                                <ul>
+                                    <li>
+                                        No exceptions for minors accompanied by
+                                        parents or guardians.
+                                    </li>
+
+                                    <li>
+                                        Government-issued photo ID may be required.
+                                    </li>
+
+                                    <li>
+                                        Adult themes and mature material.
+                                    </li>
+
+                                    <li>
+                                        No costumes or masks allowed.
+                                    </li>
+                                </ul>
+
+                            </div>
 
                         </div>
 
