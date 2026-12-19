@@ -1,74 +1,83 @@
-
 <!-- =========================================
      SCARECROW PRODUCTIONS
-     FEATURED EVENT POP-UP
-
-     CLIENT: Update the event information
-     in this file when promoting a new event.
+     FEATURED EVENT POPUP
 ========================================= -->
 
-<div class="modal fade" id="featuredEventModal"
+<div class="modal fade"
+     id="featuredEventModal"
      tabindex="-1"
-     aria-labelledby="featuredEventTitle"
+     aria-labelledby="featuredEventModalTitle"
      aria-hidden="true">
 
     <div class="modal-dialog modal-dialog-centered modal-lg">
 
         <div class="modal-content">
 
-            <!-- =====================================
-     CLIENT INSTRUCTIONS:
-     FEATURED EVENT INFORMATION
+            <!-- POPUP HEADER -->
+            <div class="modal-header">
 
-     Update the image, title, date, time,
-     location and ticket link for each event.
-===================================== -->
+                <h2 class="modal-title"
+                    id="featuredEventModalTitle">
+                    FEATURED EVENT
+                </h2>
 
-<div class="modal-header">
-    <h2 class="modal-title" id="featuredEventTitle">
-        FEATURED EVENT
-    </h2>
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close">
+                </button>
 
-    <button type="button"
-            class="btn-close"
-            data-bs-dismiss="modal"
-            aria-label="Close"></button>
-</div>
+            </div>
 
-<div class="modal-body text-center">
+            <!-- EVENT INFORMATION -->
+            <div class="modal-body text-center">
 
-    <!-- CLIENT: REPLACE WITH NEW EVENT FLYER -->
-   <img src="img/featured_event.png"
-     alt="Featured Halloween event"
-     class="img-fluid featured-event-image">
+                <!-- EVENT IMAGE -->
+                <img id="eventImage"
+                     src="img/featured_event.png"
+                     alt="Featured event"
+                     class="img-fluid featured-event-image">
 
-    <!-- CLIENT: CHANGE EVENT NAME -->
-    <h3>HALLOWEEN EVENT NAME</h3>
+                <!-- EVENT TITLE -->
+                <h3 id="eventTitle">
+                    HALLOWEEN EVENT NAME
+                </h3>
 
-    <!-- CLIENT: CHANGE EVENT DATE AND TIME -->
-    <p>EVENT DATE • EVENT TIME</p>
+                <!-- EVENT DESCRIPTION -->
+                <p id="eventDescription">
+                    EVENT DESCRIPTION
+                </p>
 
-    <!-- CLIENT: CHANGE EVENT LOCATION -->
-    <p>EVENT LOCATION</p>
+                <!-- EVENT DATE -->
+                <p id="eventDate">
+                    EVENT DATE • EVENT TIME
+                </p>
 
-    <!-- CLIENT: REPLACE WITH NEW TICKET SALES URL -->
-    <a href="https://app.hauntpay.com/"
-       class="btn btn-danger"
-       target="_blank"
-       rel="noopener">
-        BUY TICKETS
-    </a>
+                <!-- EVENT LOCATION -->
+                <p id="eventLocation">
+                    EVENT LOCATION
+                </p>
 
-    <!-- MORE EVENTS LINK -->
-    <p class="mt-4">
-        <a href="events.html">
-            CLICK HERE FOR MORE EVENTS
-        </a>
-    </p>
+                <!-- TICKET BUTTON -->
+                <a id="eventTicketButton"
+                   href="https://app.hauntpay.com/"
+                   class="btn btn-danger"
+                   target="_blank"
+                   rel="noopener">
+                    BUY TICKETS
+                </a>
 
-</div>
+                <!-- MORE EVENTS -->
+                <p class="mt-4">
+                    <a href="events.html">
+                        CLICK HERE FOR MORE EVENTS
+                    </a>
+                </p>
+
+            </div>
 
         </div>
 
     </div>
+
 </div>
