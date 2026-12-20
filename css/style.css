@@ -1,4 +1,3 @@
-
 /* FONTS */
 @font-face {
     font-family: 'Capture it';
@@ -108,11 +107,16 @@ h3 {
     text-decoration: none;
     text-transform: uppercase;
     white-space: nowrap;
-    transition: color 0.3s ease, background-color 0.3s ease;
+    transition: color 0.3s ease,
+            background-color 0.3s ease,
+            text-shadow 0.3s ease;
 }
 
 .nav-menu a:hover {
     color: var(--crimson);
+    text-shadow:
+        0 0 5px rgba(139, 16, 28, 0.7),
+        0 0 12px rgba(139, 16, 28, 0.5);
 }
 
 .nav-menu .booking-link {
@@ -297,53 +301,7 @@ h3 {
     text-align: center;
 }
 
-/* FOOTER */
-.site-footer {
-    padding: 20px 5%;
-    border: none;
-    border-top: none;
-    background-color: rgba(17, 16, 20, 0.72);
-    backdrop-filter: blur(3px);
-    -webkit-backdrop-filter: blur(3px);
-    color: var(--silver);
-    font-size: 12px;
-    line-height: 1.6;
-    text-align: center;
-}
 
-.site-footer h2 {
-    margin-bottom: 8px;
-    color: var(--crimson);
-    font-size: 26px;
-    letter-spacing: 2px;
-}
-
-.site-footer p {
-    margin-bottom: 8px;
-    color: var(--silver);
-}
-
-.site-footer a {
-    color: var(--silver);
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
-
-.site-footer a:hover {
-    color: var(--crimson);
-}
-
-.footer-links {
-    align-items: center;
-    justify-content: center;
-    margin-top: 12px;
-    margin-bottom: 12px;
-}
-
-.site-footer .copyright {
-    margin-bottom: 0;
-    font-size: 11px;
-}
 
 /* CREEPING FOG ANIMATION */
 .hero-section::after,
@@ -829,6 +787,37 @@ h3 {
     color: var(--crimson);
 }
 
+
+.footer-social {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.site-footer .footer-social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--silver);
+    border-radius: 3px;
+    color: var(--silver);
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.site-footer .footer-social a:hover {
+    border-color: var(--crimson);
+    background-color: var(--crimson);
+    color: var(--silver);
+}
+
+
 .footer-bottom {
     width: min(1200px, 100%);
     margin: 15px auto 0;
@@ -1223,105 +1212,6 @@ h3 {
     font-size: 15px;
     line-height: 1.9;
 }
-
-
-/* =========================================
-   ORIGINAL FOOTER LAYOUT
-========================================= */
-
-.site-footer {
-    padding: 25px 4%;
-    background-color: rgba(17, 16, 20, 0.92);
-    color: var(--silver);
-    text-align: left;
-}
-
-.footer-main {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-    width: min(1400px, 100%);
-    margin: 0 auto;
-}
-
-.footer-brand {
-    flex: 1.2;
-    text-align: center;
-}
-
-.footer-brand h2 {
-    margin-bottom: 6px;
-    color: var(--silver);
-    font-size: 23px;
-    letter-spacing: 1px;
-}
-
-.footer-brand p {
-    margin: 0;
-    color: var(--silver);
-    font-size: 14px;
-    font-style: italic;
-}
-
-.footer-divider {
-    width: 2px;
-    align-self: stretch;
-    min-height: 65px;
-    background-color: var(--silver);
-    opacity: 0.7;
-}
-
-.footer-center {
-    flex: 1.5;
-    text-align: center;
-}
-
-.site-footer .footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    margin: 0 0 12px;
-}
-
-.site-footer .footer-links a {
-    color: var(--silver);
-    font-size: 12px;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-.site-footer .footer-links a:hover {
-    color: var(--crimson);
-}
-
-.footer-bottom p {
-    margin: 0;
-    color: var(--silver);
-    font-size: 11px;
-}
-
-.footer-social {
-    display: flex;
-    flex: 0.6;
-    justify-content: center;
-    gap: 12px;
-}
-
-.footer-social span {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border: 2px solid var(--silver);
-    border-radius: 3px;
-    color: var(--silver);
-    font-size: 19px;
-    font-weight: bold;
-}
-
 
 /* =========================================
    TABLET LAYOUT
@@ -5400,17 +5290,22 @@ h3 {
 }
 
 
+
 /* =========================================
-   KRAMPUS: THE WINTER HUNT
+   DARK CHRISTMAS
+   DESKTOP / TABLET / MOBILE
 ========================================= */
 
-.winter-hunt-page {
+.dark-christmas-page {
     padding-bottom: 60px;
 }
 
-/* HERO SECTION */
 
-.winter-hunt-hero {
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.dark-christmas-hero {
     position: relative;
     min-height: 570px;
     display: flex;
@@ -5435,7 +5330,7 @@ h3 {
     border-bottom: 1px solid rgba(139, 16, 28, 0.65);
 }
 
-.winter-hunt-hero::before {
+.dark-christmas-hero::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -5452,10 +5347,10 @@ h3 {
             transparent 30%
         );
 
-    animation: winter-hunt-atmosphere 10s ease-in-out infinite alternate;
+    animation: dark-christmas-atmosphere 10s ease-in-out infinite alternate;
 }
 
-.winter-hunt-hero-overlay {
+.dark-christmas-hero-overlay {
     position: absolute;
     inset: 0;
 
@@ -5468,15 +5363,15 @@ h3 {
     pointer-events: none;
 }
 
-.winter-hunt-hero-content {
+.dark-christmas-hero-content {
     position: relative;
     z-index: 2;
     max-width: 900px;
     padding: 75px 20px;
 }
 
-.winter-hunt-eyebrow,
-.winter-hunt-section-label {
+.dark-christmas-eyebrow,
+.dark-christmas-section-label {
     color: var(--crimson);
     font-family: "Montserrat", sans-serif;
     font-size: 0.8rem;
@@ -5485,7 +5380,7 @@ h3 {
     margin-bottom: 18px;
 }
 
-.winter-hunt-hero h1 {
+.dark-christmas-hero h1 {
     color: var(--silver);
     font-family: "Capture it", sans-serif;
     font-size: clamp(3.5rem, 9vw, 7rem);
@@ -5496,7 +5391,7 @@ h3 {
         0 0 25px rgba(0, 0, 0, 0.9);
 }
 
-.winter-hunt-divider {
+.dark-christmas-divider {
     width: 140px;
     height: 2px;
     margin: 22px auto;
@@ -5504,7 +5399,7 @@ h3 {
     box-shadow: 0 0 12px rgba(220, 25, 45, 0.7);
 }
 
-.winter-hunt-hero h2 {
+.dark-christmas-hero h2 {
     color: #b8c8d5;
     font-family: "Montserrat", sans-serif;
     font-size: clamp(1rem, 3vw, 1.5rem);
@@ -5512,7 +5407,7 @@ h3 {
     letter-spacing: 5px;
 }
 
-.winter-hunt-hero-content > p:not(.winter-hunt-eyebrow) {
+.dark-christmas-hero-content > p:not(.dark-christmas-eyebrow) {
     max-width: 650px;
     margin: 24px auto;
     color: var(--silver);
@@ -5521,8 +5416,8 @@ h3 {
     line-height: 1.9;
 }
 
-.winter-hunt-status,
-.winter-hunt-coming-label {
+.dark-christmas-status,
+.dark-christmas-coming-label {
     display: inline-block;
     padding: 12px 28px;
     background: var(--crimson);
@@ -5535,26 +5430,28 @@ h3 {
 }
 
 
-/* INTRODUCTION */
+/* =========================================
+   INTRODUCTION
+========================================= */
 
-.winter-hunt-intro {
+.dark-christmas-intro {
     max-width: 900px;
     padding-top: 75px;
     padding-bottom: 65px;
     text-align: center;
 }
 
-.winter-hunt-intro h2,
-.winter-hunt-story h2,
-.winter-hunt-gallery h2,
-.winter-hunt-coming h2 {
+.dark-christmas-intro h2,
+.dark-christmas-story h2,
+.dark-christmas-gallery h2,
+.dark-christmas-coming h2 {
     color: var(--silver);
     font-family: "Capture it", sans-serif;
     font-size: clamp(1.8rem, 4vw, 2.7rem);
     margin-bottom: 22px;
 }
 
-.winter-hunt-intro > p:last-child {
+.dark-christmas-intro > p:last-child {
     color: var(--silver);
     font-family: "Montserrat", sans-serif;
     font-size: 0.95rem;
@@ -5563,9 +5460,11 @@ h3 {
 }
 
 
-/* STORY UNDER CONSTRUCTION */
+/* =========================================
+   STORY SECTION
+========================================= */
 
-.winter-hunt-story {
+.dark-christmas-story {
     padding: 75px 20px;
 
     background:
@@ -5578,7 +5477,7 @@ h3 {
     border-bottom: 1px solid rgba(139, 16, 28, 0.45);
 }
 
-.winter-hunt-story-content {
+.dark-christmas-story-content {
     max-width: 850px;
     margin: 0 auto;
     padding: 35px;
@@ -5589,18 +5488,18 @@ h3 {
     box-shadow: 0 0 25px rgba(0, 0, 0, 0.35);
 }
 
-.winter-hunt-story h2 {
+.dark-christmas-story h2 {
     margin-bottom: 28px;
 }
 
-.winter-hunt-construction {
+.dark-christmas-construction {
     padding: 35px 25px;
     text-align: center;
     background: rgba(25, 34, 44, 0.45);
     border: 1px solid rgba(170, 195, 215, 0.25);
 }
 
-.winter-hunt-warning-icon {
+.dark-christmas-warning-icon {
     width: 42px;
     height: 42px;
     display: flex;
@@ -5617,7 +5516,7 @@ h3 {
     font-weight: 800;
 }
 
-.winter-hunt-construction h3 {
+.dark-christmas-construction h3 {
     color: #b8c8d5;
     font-family: "Montserrat", sans-serif;
     font-size: 1rem;
@@ -5626,7 +5525,7 @@ h3 {
     margin-bottom: 20px;
 }
 
-.winter-hunt-construction p {
+.dark-christmas-construction p {
     color: var(--silver);
     font-family: "Montserrat", sans-serif;
     font-size: 0.9rem;
@@ -5634,7 +5533,7 @@ h3 {
     white-space: pre-line;
 }
 
-.winter-hunt-classified {
+.dark-christmas-classified {
     display: inline-block;
     margin-top: 15px;
     color: var(--crimson);
@@ -5645,31 +5544,33 @@ h3 {
 }
 
 
-/* GALLERY */
+/* =========================================
+   GALLERY
+========================================= */
 
-.winter-hunt-gallery {
+.dark-christmas-gallery {
     padding-top: 75px;
     padding-bottom: 65px;
 }
 
-.winter-hunt-gallery-heading {
+.dark-christmas-gallery-heading {
     text-align: center;
     margin-bottom: 35px;
 }
 
-.winter-hunt-gallery-heading > p:last-child {
+.dark-christmas-gallery-heading > p:last-child {
     color: var(--silver);
     font-family: "Montserrat", sans-serif;
     font-size: 0.9rem;
 }
 
-.winter-hunt-gallery-grid {
+.dark-christmas-gallery-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 22px;
 }
 
-.winter-hunt-photo {
+.dark-christmas-photo {
     position: relative;
     min-height: 260px;
     display: flex;
@@ -5693,7 +5594,7 @@ h3 {
         box-shadow 0.4s ease;
 }
 
-.winter-hunt-photo span {
+.dark-christmas-photo span {
     position: relative;
     z-index: 1;
     color: var(--silver);
@@ -5704,16 +5605,18 @@ h3 {
     text-align: center;
 }
 
-.winter-hunt-photo:hover {
+.dark-christmas-photo:hover {
     transform: translateY(-6px);
     border-color: var(--crimson);
     box-shadow: 0 0 18px rgba(139, 16, 28, 0.35);
 }
 
 
-/* COMING SOON */
+/* =========================================
+   COMING SOON
+========================================= */
 
-.winter-hunt-coming {
+.dark-christmas-coming {
     max-width: 900px;
     padding: 55px 25px;
     text-align: center;
@@ -5723,10 +5626,10 @@ h3 {
     border-top: 1px solid var(--crimson);
     border-bottom: 1px solid var(--crimson);
 
-    animation: winter-hunt-glow 8s ease-in-out infinite;
+    animation: dark-christmas-glow 8s ease-in-out infinite;
 }
 
-.winter-hunt-coming > p:not(.winter-hunt-section-label) {
+.dark-christmas-coming > p:not(.dark-christmas-section-label) {
     max-width: 650px;
     margin: 0 auto 28px;
     color: var(--silver);
@@ -5735,7 +5638,12 @@ h3 {
     line-height: 1.9;
 }
 
-@keyframes winter-hunt-glow {
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes dark-christmas-glow {
     0%, 100% {
         box-shadow: 0 0 12px rgba(139, 16, 28, 0.15);
     }
@@ -5745,7 +5653,7 @@ h3 {
     }
 }
 
-@keyframes winter-hunt-atmosphere {
+@keyframes dark-christmas-atmosphere {
     from {
         opacity: 0.45;
         transform: scale(1);
@@ -5758,14 +5666,16 @@ h3 {
 }
 
 
-/* RETURN LINK */
+/* =========================================
+   RETURN LINK
+========================================= */
 
-.winter-hunt-return {
+.dark-christmas-return {
     padding-top: 45px;
     text-align: center;
 }
 
-.winter-hunt-return a {
+.dark-christmas-return a {
     display: inline-block;
     padding: 13px 25px;
 
@@ -5784,87 +5694,91 @@ h3 {
         box-shadow 0.3s ease;
 }
 
-.winter-hunt-return a:hover {
+.dark-christmas-return a:hover {
     color: #fff;
     background: var(--crimson);
     box-shadow: 0 0 15px rgba(139, 16, 28, 0.45);
 }
 
 
-/* MOBILE LAYOUT */
+/* =========================================
+   MOBILE LAYOUT
+========================================= */
 
 @media (max-width: 767px) {
 
-    .winter-hunt-hero {
+    .dark-christmas-hero {
         min-height: 480px;
     }
 
-    .winter-hunt-hero-content {
+    .dark-christmas-hero-content {
         padding: 55px 18px;
     }
 
-    .winter-hunt-eyebrow,
-    .winter-hunt-section-label {
+    .dark-christmas-eyebrow,
+    .dark-christmas-section-label {
         letter-spacing: 2px;
         font-size: 0.7rem;
     }
 
-    .winter-hunt-hero h2 {
+    .dark-christmas-hero h2 {
         letter-spacing: 2px;
     }
 
-    .winter-hunt-intro {
+    .dark-christmas-intro {
         padding-top: 50px;
         padding-bottom: 45px;
     }
 
-    .winter-hunt-story {
+    .dark-christmas-story {
         padding: 45px 15px;
     }
 
-    .winter-hunt-story-content {
+    .dark-christmas-story-content {
         padding: 22px 18px;
     }
 
-    .winter-hunt-construction {
+    .dark-christmas-construction {
         padding: 25px 15px;
     }
 
-    .winter-hunt-gallery {
+    .dark-christmas-gallery {
         padding-top: 50px;
         padding-bottom: 45px;
     }
 
-    .winter-hunt-gallery-grid {
+    .dark-christmas-gallery-grid {
         grid-template-columns: 1fr;
         gap: 15px;
     }
 
-    .winter-hunt-photo {
+    .dark-christmas-photo {
         min-height: 220px;
     }
 
-    .winter-hunt-coming {
+    .dark-christmas-coming {
         padding: 40px 18px;
     }
 }
 
 
-/* REDUCED MOTION */
+/* =========================================
+   REDUCED MOTION
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
 
-    .winter-hunt-coming,
-    .winter-hunt-hero::before {
+    .dark-christmas-coming,
+    .dark-christmas-hero::before {
         animation: none;
     }
 
-    .winter-hunt-photo,
-    .winter-hunt-return a {
+    .dark-christmas-photo,
+    .dark-christmas-return a {
         transition: none;
     }
 
-    .winter-hunt-photo:hover {
+    .dark-christmas-photo:hover {
         transform: none;
     }
 }
@@ -6161,4 +6075,148 @@ body.age-gate-active > footer {
 .dark-carnaval-age-notice .age-notice-description h3 {
     margin-top: 3px;
     margin-bottom: 8px;
+}
+
+/* CLEAN RED FONT GLOW */
+
+@keyframes red-glow {
+    0%, 100% {
+        color: #8B101C;
+        text-shadow:
+            0 0 3px rgba(139, 16, 28, 0.45),
+            0 0 7px rgba(139, 16, 28, 0.25);
+    }
+
+    50% {
+        color: #F04452;
+        text-shadow:
+            0 0 4px rgba(240, 68, 82, 0.55),
+            0 0 9px rgba(139, 16, 28, 0.3);
+    }
+}
+
+
+/* =========================================
+   SCARECROW PRODUCTIONS FOOTER
+========================================= */
+
+.site-footer {
+    padding: 22px 5% 12px;
+    background-color: rgba(17, 16, 20, 0.92);
+    color: var(--silver);
+    text-align: left;
+}
+
+.footer-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    width: min(1200px, 100%);
+    margin: 0 auto;
+}
+
+.footer-brand {
+    flex: 1;
+    text-align: left;
+}
+
+.footer-brand h2 {
+    margin-bottom: 5px;
+    color: var(--silver);
+    font-size: 23px;
+    letter-spacing: 1px;
+}
+
+.footer-brand p {
+    margin: 0;
+    color: var(--silver);
+    font-size: 12px;
+}
+
+.site-footer .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    margin: 0;
+}
+
+.site-footer .footer-links a {
+    color: var(--silver);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+.site-footer .footer-links a:hover {
+    color: var(--crimson);
+}
+
+.footer-social {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.site-footer .footer-social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--silver);
+    border-radius: 3px;
+    color: var(--silver);
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.site-footer .footer-social a:hover {
+    border-color: var(--crimson);
+    background-color: var(--crimson);
+    color: var(--silver);
+}
+
+.footer-bottom {
+    width: min(1200px, 100%);
+    margin: 15px auto 0;
+    padding-top: 10px;
+    border-top: 1px solid rgba(208, 205, 208, 0.18);
+    text-align: center;
+}
+
+.footer-bottom p {
+    margin: 0;
+    color: rgba(208, 205, 208, 0.75);
+    font-size: 10px;
+}
+
+/* MOBILE FOOTER */
+@media (max-width: 767px) {
+
+    .footer-main {
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        text-align: center;
+    }
+
+    .footer-brand {
+        text-align: center;
+    }
+
+    .site-footer .footer-links {
+        justify-content: center;
+        gap: 12px 18px;
+    }
+
+    .footer-social {
+        justify-content: center;
+    }
+
 }
