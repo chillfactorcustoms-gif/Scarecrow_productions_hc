@@ -40,6 +40,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         .then(html => {
 
+            // ADD POP-UP TO THE PAGE
+
             document.body.insertAdjacentHTML("beforeend", html);
 
             // =====================================
@@ -84,5 +86,90 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
         });
+
+});
+
+// =============================================
+// SCARECROW PRODUCTIONS
+// FEATURED EVENT POPUP
+// =============================================
+
+const EVENT_DATA_URL =
+    "https://raw.githubusercontent.com/chillfactorcustoms-gif/scarecrow_event_content/main/data/event.json";
+
+document.addEventListener("DOMContentLoaded", async function () {
+
+    try {
+
+        // LOAD EVENT INFORMATION
+        const response = await fetch(EVENT_DATA_URL);
+
+        if (!response.ok) {
+            throw new Error("Event information could not be loaded.");
+        }
+
+        const event = await response.json();
+
+        // CHECK WHETHER POPUP IS ENABLED
+        if (event.popup_enabled !== true) {
+            return;
+        }
+
+        // LOAD POPUP HTML
+        const popupResponse = await fetch("event_popup.html");
+
+        if (!popupResponse.ok) {
+            throw new Error("Event popup could not be loaded.");
+        }
+
+        const popupHTML = await popupResponse.text();
+
+        document.body.insertAdjacentHTML("beforeend", popupHTML);
+
+        // GET POPUP ELEMENTS
+        const eventModal = document.getElementById("featuredEventModal");
+
+        const eventTitle = document.getElementById("eventTitle");
+        const eventDescription = document.getElementById("eventDescription");
+        const eventDate = document.getElementById("eventDate");
+        const eventLocation = document.getElementById("eventLocation");
+        const eventImage = document.getElementById("eventImage");
+        const ticketButton = document.getElementById("eventTicketButton");
+
+        // UPDATE EVENT INFORMATION
+        eventTitle.textContent = event.event_title || "";
+        eventDescription.textContent = event.event_description || "";
+        eventDate.textContent = event.event_date || "";
+        eventLocation.textContent = event.event_location || "";
+
+        // UPDATE EVENT IMAGE
+        if (event.event_image) {
+            eventImage.src = event.event_image;
+        }
+
+        // UPDATE TICKET BUTTON
+        ticketButton.textContent = event.button_text || "BUY TICKETS";
+
+        if (event.ticket_url) {
+            ticketButton.href = event.ticket_url;
+        } else {
+            ticketButton.hidden = true;
+        }
+
+        // SHOW POPUP ONCE PER BROWSER SESSION
+        if (!sessionStorage.getItem("featuredEventShown")) {
+
+            const modal = new bootstrap.Modal(eventModal);
+
+            modal.show();
+
+            sessionStorage.setItem("featuredEventShown", "true");
+        }
+
+    } catch (error) {
+
+        console.error("FEATURED EVENT ERROR:", error);
+
+    }
 
 });
