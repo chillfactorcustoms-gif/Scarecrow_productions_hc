@@ -7,7 +7,7 @@
 // CHANGE TO true TO TURN POP-UP ON
 // CHANGE TO false TO TURN POP-UP OFF
 
-const FEATURED_EVENT_POPUP_ENABLED = true;
+const FEATURED_EVENT_POPUP_ENABLED = false;
 
 
 // =============================================
