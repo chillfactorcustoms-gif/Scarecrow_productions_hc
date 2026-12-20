@@ -7,7 +7,7 @@
 // CHANGE TO true TO TURN POP-UP ON
 // CHANGE TO false TO TURN POP-UP OFF
 
-const FEATURED_EVENT_POPUP_ENABLED = false;
+const FEATURED_EVENT_POPUP_ENABLED = true;
 
 
 // =============================================
@@ -144,7 +144,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         // UPDATE EVENT IMAGE
         if (event.event_image) {
-            eventImage.src = event.event_image;
+            eventImage.src = "https://raw.githubusercontent.com/chillfactorcustoms-gif/scarecrow_event_content/main" + event.event_image;
         }
 
         // UPDATE TICKET BUTTON
