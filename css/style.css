@@ -1,3 +1,94 @@
+/*
+====================================================================
+SCARECROW PRODUCTIONS WEBSITE
+CSS ORGANIZATION GUIDE
+====================================================================
+
+HOW TO USE THIS FILE
+- Keep this file named style.css when placing it in the website.
+- Sections are grouped by shared site elements first, then by page.
+- Search for the section name in Koder to jump to that area.
+- Responsive/mobile rules are kept with the page or component they affect.
+- Later override sections are retained because they correct earlier styles.
+  When changing a style, check whether a later override also targets it.
+
+1. GLOBAL SETTINGS AND BRAND COLORS
+   FONT
+   - Capture it: display font used for headings and selected branding.
+   - Montserrat: body text.
+
+   BRAND COLOR KEY
+   - --charcoal: #111014   Main dark background.
+   - --smoky-purple: #272433   Secondary dark panels and navigation areas.
+   - --crimson: #8B101C   Buttons and deeper red accents.
+   - --silver: #D0CDD0   Body text, borders and secondary text.
+   - --burgundy: #713A55   Supporting accent color.
+   - --neon-red: #E60012   H1, H2 and H3 heading color.
+
+   COLOR CHANGE NOTE
+   - For a site-wide brand color change, edit the variables in :root.
+   - Some individual components use their own color values or later
+     overrides. Search the relevant page section before changing them.
+   - The shared H1/H2/H3 heading standard at the end forces neon red
+     and no text shadow on all pages.
+
+2. SHARED SITE ELEMENTS
+   - General page settings and background
+   - Top information bar
+   - Main navigation / header
+   - Shared buttons, cards and links
+   - Shared footer and footer social links
+   - Shared animations and accessibility / reduced-motion rules
+
+   HEADER NOTE
+   - The top information bar and main navigation are the shared header.
+   - Header background, logo, navigation links and spacing are controlled
+     in the TOP INFORMATION BAR and MAIN NAVIGATION sections.
+   - Page-specific hero banners are documented under their page below.
+
+   FOOTER NOTE
+   - The shared footer styles are in COMPACT HOMEPAGE FOOTER and later
+     FOOTER sections. Later footer rules are intentional refinements.
+   - Footer brand, links, social icons, bottom row and mobile layout are
+     controlled there. Check both footer sections before editing.
+
+3. PAGE SECTIONS
+   - HOME
+   - THE EXPERIENCE
+   - EVENTS
+   - RAVENSVILLE
+   - DARK CARNAVAL
+   - INSANE ASYLUM
+   - GALLERY
+   - BOOKING
+   - VOLUNTEER
+   - MERCH
+   - CONTACT
+   - THE FORGOTTEN WARD
+   - DARK CHRISTMAS
+   - DARK CARNAVAL 18+ AGE GATE
+   - PHOTO-OP
+
+   PAGE COLOR NOTE
+   - Page-specific color, background, border, button and hover settings
+     are kept with the corresponding page where possible.
+   - If a color appears unchanged after editing, search for the selector
+     again because a later override may take priority.
+
+4. SHARED HEADING STANDARD
+   - H1, H2 and H3 use Capture it.
+   - H1, H2 and H3 use --neon-red (#E60012).
+   - Each heading level keeps its own neon flicker timing.
+   - No silver heading text and no text-shadow / hazy glow.
+   - Existing font sizes, spacing, alignment and layout are preserved.
+   - Hover and focus do not change heading color.
+   - Reduced-motion settings disable the flicker animation.
+
+====================================================================
+END OF ORGANIZATION GUIDE
+====================================================================
+*/
+
 /* FONTS */
 @font-face {
     font-family: 'Capture it';
@@ -7,12 +98,14 @@
 }
 
 /* BRAND COLORS */
+
 :root {
     --charcoal: #111014;
     --smoky-purple: #272433;
     --crimson: #8B101C;
     --silver: #D0CDD0;
     --burgundy: #713A55;
+    --neon-red: #E60012;
 }
 
 /* GENERAL PAGE SETTINGS */
@@ -146,50 +239,6 @@ h3 {
     left: -60px;
 }
 
-/* HERO ACTION BUTTONS */
-.hero-section > .hero-button {
-    position: absolute;
-    bottom: 10%;
-    left: 50%;
-    z-index: 3;
-    display: flex;
-    justify-content: center;
-    gap: 50px;
-    transform: translateX(-50%);
-}
-
-.hero-section .hero-button a.btn {
-    border: 2px solid var(--silver);
-    border-radius: 4px;
-    background-color: var(--crimson);
-    color: var(--silver);
-    font-weight: bold;
-    letter-spacing: 1px;
-    text-decoration: none;
-    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-    padding: 14px 26px;
-    font-size: 16px;
-}
-
-.hero-section .hero-button a.btn:hover {
-    border-color: var(--crimson);
-    background-color: var(--smoky-purple);
-    color: var(--silver);
-}
-
-.hero-section .hero-button a.btn:focus,
-.hero-section .hero-button a.btn:active {
-    border-color: var(--crimson);
-    background-color: var(--smoky-purple);
-    color: var(--silver);
-    box-shadow: none;
-}
-
-.hero-section .hero-button .booking-button {
-    position: relative;
-    left: 75px;
-}
-
 /* QUICK-LINK CARDS */
 .quick-links-section {
     padding: 0;
@@ -217,18 +266,14 @@ h3 {
     background-color: rgba(17, 16, 20, 0.78);
 }
 
-.quick-link-card h2 {
-    margin-bottom: 3px;
-    color: var(--silver);
-    font-size: 18px;
-    letter-spacing: 1px;
+.quick-link-card:hover h2,
+.quick-link-card:focus-visible h2 {
+    color: var(--neon-red);
 }
 
-.quick-link-card p {
-    margin-bottom: 15px;
+.quick-link-card:hover p,
+.quick-link-card:focus-visible p {
     color: var(--silver);
-    font-size: 10px;
-    line-height: 1.6;
 }
 
 .quick-link-card:hover h2,
@@ -250,7 +295,6 @@ h3 {
 
 .homepage-main-panels h2 {
     margin-bottom: 15px;
-    color: var(--crimson);
     font-size: 24px;
     letter-spacing: 1px;
 }
@@ -277,7 +321,7 @@ h3 {
     font-weight: bold;
     letter-spacing: 1px;
     text-decoration: none;
-    transition: color 0.3s ease;
+    transition: color 0.3s1 ease;
 }
 
 .homepage-main-panels a:hover {
@@ -332,29 +376,6 @@ h3 {
 
     100% {
         background-position: 100% 50%;
-    }
-}
-
-/* MOBILE VIEW-SCREEN HERO BUTTONS */
-@media (max-width: 576px) {
-    .hero-section > .hero-button {
-        width: 100%;
-        left: 50%;
-        bottom: 8%;
-        gap: 6px;
-        justify-content: center;
-    }
-
-    .hero-section .hero-button a.btn {
-        padding: 4px 6px;
-        font-size: 8px;
-        letter-spacing: 0;
-        line-height: 1.2;
-        white-space: nowrap;
-    }
-
-    .hero-section .hero-button .booking-button {
-        left: 0;
     }
 }
 
@@ -435,8 +456,6 @@ h3 {
 }
 
 .events-header h1 {
-    color: #c0c0c0;
-    text-shadow: 0 0 10px rgba(139, 0, 0, 0.8);
     letter-spacing: 3px;
     font-weight: bold;
 }
@@ -474,10 +493,7 @@ h3 {
 }
 
 .ravensville-intro h1 {
-    color: var(--silver);
-    font-family: 'Capture it', serif;
     letter-spacing: 3px;
-    text-shadow: 0 0 10px var(--crimson);
     margin-bottom: 25px;
 }
 
@@ -519,14 +535,7 @@ h3 {
 }
 
 #featuredEventModal h3 {
-    color: var(--silver);
-    text-shadow: 0 0 10px var(--crimson);
     margin-bottom: 15px;
-}
-
-#featuredEventModal p {
-    color: var(--silver);
-    line-height: 1.7;
 }
 
 #featuredEventModal .btn-danger {
@@ -558,10 +567,7 @@ h3 {
 }
 
 .ravensville-story h2 {
-    color: var(--silver);
-    font-family: 'Capture it', serif;
     letter-spacing: 3px;
-    text-shadow: 0 0 10px var(--crimson);
     margin-bottom: 35px;
 }
 
@@ -593,7 +599,6 @@ h3 {
 .feature-links-section h2,
 .about-home-section h2 {
     margin-bottom: 25px;
-    color: var(--crimson);
     font-size: clamp(26px, 3vw, 38px);
     letter-spacing: 2px;
     text-align: center;
@@ -654,18 +659,10 @@ h3 {
     line-height: 1.7;
 }
 
-.event-card a {
-    display: inline-block;
-    padding: 10px 18px;
-    border: 1px solid var(--silver);
-    border-radius: 3px;
-    background-color: var(--crimson);
-    color: var(--silver);
-    font-size: 12px;
-    font-weight: 700;
+.event-card h3 {
+    margin-bottom: 12px;
+    font-size: 22px;
     letter-spacing: 1px;
-    text-decoration: none;
-    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .event-card a:hover,
@@ -705,7 +702,6 @@ h3 {
 
 .feature-card h3 {
     margin-bottom: 12px;
-    color: var(--crimson);
     font-size: 23px;
     letter-spacing: 1px;
 }
@@ -754,7 +750,6 @@ h3 {
 
 .footer-brand h2 {
     margin: 0 0 5px;
-    color: var(--silver);
     font-size: 23px;
     letter-spacing: 1px;
 }
@@ -832,34 +827,6 @@ h3 {
     font-size: 10px;
 }
 
-/* HOMEPAGE HERO BUTTON OVERRIDES */
-.hero-section .hero-button a.hero-ticket-button,
-.hero-section .hero-button a.hero-booking-button {
-    position: static;
-    display: inline-block;
-    min-width: 190px;
-    padding: 14px 22px;
-    border: 2px solid var(--silver);
-    border-radius: 4px;
-    background-color: var(--crimson);
-    color: var(--silver);
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-align: center;
-    text-decoration: none;
-    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-}
-
-.hero-section .hero-button a.hero-ticket-button:hover,
-.hero-section .hero-button a.hero-booking-button:hover,
-.hero-section .hero-button a.hero-ticket-button:focus-visible,
-.hero-section .hero-button a.hero-booking-button:focus-visible {
-    border-color: var(--crimson);
-    background-color: var(--smoky-purple);
-    color: var(--silver);
-}
-
 /* TABLET LAYOUT */
 @media (max-width: 991px) {
     .upcoming-events-section,
@@ -925,24 +892,7 @@ h3 {
     }
 }
 
-@media (max-width: 576px) {
-    .hero-section > .hero-button {
-        width: 100%;
-        bottom: 7%;
-        gap: 8px;
-        padding: 0 8px;
-    }
-
-    .hero-section .hero-button a.hero-ticket-button,
-    .hero-section .hero-button a.hero-booking-button {
-        min-width: 0;
-        padding: 8px 10px;
-        font-size: 9px;
-        letter-spacing: 0;
-        white-space: nowrap;
-    }
-
-    .footer-brand h2 {
+.footer-brand h2 {
         font-size: 20px;
     }
 }
@@ -974,42 +924,6 @@ h3 {
 
 
 /* =========================================
-   HERO BUTTONS
-========================================= */
-
-.hero-section .hero-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 35px;
-}
-
-.hero-section .hero-button a.hero-ticket-button,
-.hero-section .hero-button a.hero-booking-button {
-    display: inline-block;
-    min-width: 190px;
-    padding: 14px 22px;
-    border: 2px solid var(--silver);
-    border-radius: 4px;
-    background-color: var(--crimson);
-    color: var(--silver);
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-align: center;
-    text-decoration: none;
-    transition: all 0.3s ease;
-}
-
-.hero-section .hero-button a.hero-ticket-button:hover,
-.hero-section .hero-button a.hero-booking-button:hover {
-    border-color: var(--crimson);
-    background-color: var(--smoky-purple);
-    color: var(--silver);
-}
-
-
-/* =========================================
    MOBILE HAUNTED EXPERIENCE
 ========================================= */
 
@@ -1026,7 +940,6 @@ h3 {
 .feature-links-section h2,
 .about-home-section h2 {
     margin-bottom: 22px;
-    color: var(--crimson);
     font-size: clamp(25px, 3vw, 36px);
     letter-spacing: 2px;
     text-align: center;
@@ -1072,7 +985,6 @@ h3 {
 
 .event-card h3 {
     margin-bottom: 14px;
-    color: var(--silver);
     font-size: 23px;
     letter-spacing: 1px;
 }
@@ -1167,7 +1079,6 @@ h3 {
 
 .feature-card h3 {
     margin: 20px 12px 10px;
-    color: var(--crimson);
     font-size: 21px;
     letter-spacing: 1px;
 }
@@ -1306,22 +1217,6 @@ h3 {
 
 @media (max-width: 576px) {
 
-    .hero-section > .hero-button {
-        width: 100%;
-        bottom: 7%;
-        gap: 8px;
-        padding: 0 8px;
-    }
-
-    .hero-section .hero-button a.hero-ticket-button,
-    .hero-section .hero-button a.hero-booking-button {
-        min-width: 0;
-        padding: 8px 10px;
-        font-size: 9px;
-        letter-spacing: 0;
-        white-space: nowrap;
-    }
-
     .event-card h3 {
         font-size: 21px;
     }
@@ -1358,10 +1253,37 @@ h3 {
 
 .experience-hero-content h1 {
     margin-bottom: 12px;
-    color: var(--silver);
+    color: #F04452;
     font-size: clamp(34px, 5vw, 58px);
     letter-spacing: 3px;
-    text-shadow: 0 0 15px rgba(139, 16, 28, 0.8);
+    animation: experience-hero-flicker 7.1s infinite !important;
+}
+
+@keyframes experience-hero-flicker {
+    0%, 17%, 18%, 19%, 46%, 47%, 100% {
+        opacity: 1;
+        text-shadow:
+            0 0 5px #F04452,
+            0 0 14px #DC0019,
+            0 0 28px #B40014;
+    }
+
+    17.5%, 18.5%, 46.5% {
+        opacity: 0.2;
+        text-shadow: none;
+    }
+
+    63% {
+        opacity: 0.75;
+        text-shadow:
+            0 0 9px #FF6875,
+            0 0 22px #DC0019;
+    }
+
+    64%, 65% {
+        opacity: 0.4;
+        text-shadow: none;
+    }
 }
 
 .experience-hero-content p {
@@ -1383,10 +1305,8 @@ h3 {
 
 .experience-intro h2 {
     margin-bottom: 18px;
-    color: var(--silver);
     font-size: clamp(25px, 3vw, 36px);
     letter-spacing: 2px;
-    text-shadow: 0 0 12px var(--crimson);
 }
 
 .experience-intro p {
@@ -1408,7 +1328,6 @@ h3 {
 
 .haunt-themes-section > .container-fluid > h2 {
     margin-bottom: 30px;
-    color: var(--silver);
     font-size: clamp(25px, 3vw, 36px);
     letter-spacing: 2px;
     text-align: center;
@@ -1455,7 +1374,6 @@ h3 {
 
 .haunt-theme-content h3 {
     margin-bottom: 12px;
-    color: var(--silver);
     font-size: 23px;
     letter-spacing: 1px;
 }
@@ -1541,11 +1459,10 @@ h3 {
 
 .experience-callout h2 {
     margin-bottom: 25px;
-    color: var(--silver);
     font-size: clamp(24px, 3vw, 36px);
     letter-spacing: 2px;
-    text-shadow: 0 0 12px var(--crimson);
 }
+
 
 .experience-action-buttons {
     display: flex;
@@ -1555,7 +1472,10 @@ h3 {
 }
 
 .experience-action-button {
-    display: inline-block;
+    display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		text-align: center;
     min-width: 210px;
     padding: 14px 22px;
     border: 2px solid var(--silver);
@@ -1592,7 +1512,6 @@ h3 {
 
 .highlight-item h3 {
     margin-bottom: 8px;
-    color: var(--silver);
     font-size: 15px;
     letter-spacing: 1px;
 }
@@ -1685,10 +1604,8 @@ h3 {
 
 .ravensville-heading h1 {
     margin-bottom: 8px;
-    color: var(--silver);
     font-size: clamp(32px, 4vw, 48px);
     letter-spacing: 2px;
-    text-shadow: 0 0 12px var(--crimson);
 }
 
 .ravensville-heading p {
@@ -1716,10 +1633,8 @@ h3 {
 .ravensville-video-section h2,
 .ravensville-gallery h2 {
     margin-bottom: 20px;
-    color: var(--silver);
     font-size: clamp(25px, 3vw, 34px);
     letter-spacing: 2px;
-    text-shadow: 0 0 10px var(--crimson);
 }
 
 .ravensville-story p {
@@ -1809,10 +1724,8 @@ h3 {
 
 .ravensville-booking h2 {
     margin-bottom: 12px;
-    color: var(--silver);
     font-size: clamp(25px, 3vw, 35px);
     letter-spacing: 2px;
-    text-shadow: 0 0 12px var(--crimson);
 }
 
 .ravensville-booking > .container > p {
@@ -1920,10 +1833,8 @@ h3 {
 
 .dark-carnaval-heading h1 {
     margin-bottom: 8px;
-    color: var(--silver);
     font-size: clamp(32px, 4vw, 48px);
     letter-spacing: 2px;
-    text-shadow: 0 0 12px var(--crimson);
 }
 
 .dark-carnaval-heading p {
@@ -1951,10 +1862,8 @@ h3 {
 .dark-carnaval-video-section h2,
 .dark-carnaval-gallery h2 {
     margin-bottom: 20px;
-    color: var(--silver);
     font-size: clamp(25px, 3vw, 34px);
     letter-spacing: 2px;
-    text-shadow: 0 0 10px var(--crimson);
 }
 
 .dark-carnaval-story p {
@@ -2045,10 +1954,8 @@ h3 {
 
 .dark-carnaval-booking h2 {
     margin-bottom: 12px;
-    color: var(--silver);
     font-size: clamp(25px, 3vw, 35px);
     letter-spacing: 2px;
-    text-shadow: 0 0 12px var(--crimson);
 }
 
 .dark-carnaval-booking > .container > p {
@@ -2162,8 +2069,6 @@ h3 {
 }
 
 .insane-asylum-hero-content h1 {
-    color: var(--silver);
-    font-family: "Capture it", sans-serif;
     font-size: clamp(2rem, 4vw, 3.5rem);
     line-height: 1.1;
     margin-bottom: 10px;
@@ -2207,8 +2112,6 @@ h3 {
 }
 
 .insane-asylum-story h2 {
-    color: var(--silver);
-    font-family: "Capture it", sans-serif;
     font-size: 2rem;
     margin-bottom: 15px;
 }
@@ -2255,8 +2158,6 @@ h3 {
 }
 
 .insane-asylum-coming-section h2 {
-    color: var(--silver);
-    font-family: "Capture it", sans-serif;
     font-size: clamp(1.4rem, 3vw, 2rem);
     margin-bottom: 15px;
 }
@@ -2333,8 +2234,6 @@ h3 {
 }
 
 .events-hero h1 {
-    color: var(--silver);
-    font-family: "Capture it", sans-serif;
     font-size: clamp(2.5rem, 5vw, 4rem);
     margin-bottom: 10px;
 }
@@ -2355,8 +2254,6 @@ h3 {
 }
 
 .events-section-heading h2 {
-    color: var(--silver);
-    font-family: "Capture it", sans-serif;
     font-size: clamp(1.7rem, 3vw, 2.4rem);
     margin-bottom: 10px;
 }
@@ -2435,10 +2332,7 @@ h3 {
 }
 
 .behind-scenes-card h3 {
-    color: var(--silver);
-    font-family: "Montserrat", sans-serif;
     font-size: 0.95rem;
-    font-weight: 800;
     margin-top: 18px;
 }
 
@@ -2464,8 +2358,6 @@ h3 {
 }
 
 .past-events-empty h3 {
-    color: var(--silver);
-    font-family: "Capture it", sans-serif;
     font-size: 1.6rem;
     margin-bottom: 12px;
 }
@@ -2487,8 +2379,6 @@ h3 {
 }
 
 .events-booking-callout h2 {
-    color: var(--silver);
-    font-family: "Capture it", sans-serif;
     font-size: clamp(1.5rem, 3vw, 2.2rem);
     margin-bottom: 15px;
 }
@@ -2576,236 +2466,6 @@ h3 {
 
 
 /* ========================================
-   MOBILE PHOTO BOOTH PAGE
-======================================== */
-
-.photo-booth-page {
-    padding-bottom: 60px;
-}
-
-/* PAGE HEADING */
-
-.photo-booth-heading {
-    padding-top: 40px;
-    padding-bottom: 25px;
-    text-align: center;
-}
-
-.photo-booth-heading h1 {
-    color: var(--silver);
-    font-family: "Capture it", sans-serif;
-    font-size: clamp(2rem, 4vw, 3.3rem);
-    margin-bottom: 8px;
-}
-
-.photo-booth-heading p {
-    max-width: 550px;
-    margin: 0 auto;
-    color: var(--silver);
-    font-family: "Montserrat", sans-serif;
-    font-size: 0.95rem;
-    font-weight: 700;
-    line-height: 1.6;
-    text-transform: uppercase;
-}
-
-/* INTRODUCTION */
-
-.photo-booth-intro {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 35px;
-    padding-top: 15px;
-    padding-bottom: 35px;
-}
-
-.photo-booth-main-placeholder {
-    min-height: 280px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(17, 16, 20, 0.78);
-    border: 1px solid var(--silver);
-    color: var(--silver);
-    font-family: "Montserrat", sans-serif;
-    font-size: 0.85rem;
-    letter-spacing: 2px;
-    text-align: center;
-}
-
-.photo-booth-about h2 {
-    color: var(--silver);
-    font-family: "Capture it", sans-serif;
-    font-size: 1.8rem;
-    margin-bottom: 15px;
-}
-
-.photo-booth-about p {
-    color: var(--silver);
-    font-family: "Montserrat", sans-serif;
-    font-size: 0.9rem;
-    line-height: 1.8;
-}
-
-/* FEATURES AND PACKAGES */
-
-.photo-booth-options {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
-    padding-top: 25px;
-    padding-bottom: 35px;
-    border-top: 1px solid rgba(208, 205, 208, 0.4);
-}
-
-.photo-booth-features {
-    border-right: 1px solid rgba(208, 205, 208, 0.4);
-    padding-right: 25px;
-}
-
-.photo-booth-features h2,
-.photo-booth-packages h2 {
-    color: var(--silver);
-    font-family: "Capture it", sans-serif;
-    font-size: 1.6rem;
-    margin-bottom: 15px;
-}
-
-.photo-booth-features ul {
-    padding-left: 22px;
-    margin-bottom: 0;
-}
-
-.photo-booth-features li {
-    color: var(--silver);
-    font-family: "Montserrat", sans-serif;
-    font-size: 0.9rem;
-    line-height: 1.9;
-}
-
-.photo-booth-packages {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-}
-
-.photo-booth-packages h2 {
-    text-align: center;
-}
-
-/* PACKAGE BUTTONS */
-
-.photo-package-button {
-    display: block;
-    width: 100%;
-    max-width: 260px;
-    margin: 0 auto;
-    padding: 11px 15px;
-    background: var(--charcoal);
-    border: 1px solid var(--silver);
-    color: var(--silver);
-    font-family: "Montserrat", sans-serif;
-    font-size: 0.85rem;
-    font-weight: 700;
-    text-align: center;
-    text-decoration: none;
-    transition: background 0.3s ease, color 0.3s ease,
-                border-color 0.3s ease;
-}
-
-.photo-package-button:hover {
-    background: var(--crimson);
-    border-color: var(--crimson);
-    color: #fff;
-}
-
-/* BOOKING CALLOUT */
-
-.photo-booth-booking {
-    max-width: 850px;
-    margin-top: 15px;
-    padding: 35px 25px;
-    background: rgba(17, 16, 20, 0.82);
-    text-align: center;
-}
-
-.photo-booth-booking h2 {
-    color: var(--silver);
-    font-family: "Capture it", sans-serif;
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    margin-bottom: 12px;
-}
-
-.photo-booth-booking p {
-    color: var(--silver);
-    font-family: "Montserrat", sans-serif;
-    font-size: 0.9rem;
-    line-height: 1.7;
-    margin-bottom: 22px;
-}
-
-.photo-booth-book-button {
-    display: inline-block;
-    padding: 13px 30px;
-    background: var(--crimson);
-    border: 1px solid var(--crimson);
-    color: #fff;
-    font-family: "Montserrat", sans-serif;
-    font-size: 0.9rem;
-    font-weight: 800;
-    text-decoration: none;
-    transition: background 0.3s ease, color 0.3s ease;
-}
-
-.photo-booth-book-button:hover {
-    background: transparent;
-    color: var(--silver);
-}
-
-/* MOBILE RESPONSIVE */
-
-@media (max-width: 767px) {
-
-    .photo-booth-heading {
-        padding-top: 30px;
-    }
-
-    .photo-booth-intro {
-        grid-template-columns: 1fr;
-        gap: 22px;
-    }
-
-    .photo-booth-main-placeholder {
-        min-height: 230px;
-    }
-
-    .photo-booth-options {
-        grid-template-columns: 1fr;
-        gap: 25px;
-    }
-
-    .photo-booth-features {
-        border-right: none;
-        border-bottom: 1px solid rgba(208, 205, 208, 0.4);
-        padding-right: 0;
-        padding-bottom: 25px;
-    }
-
-    .photo-booth-packages {
-        padding-top: 5px;
-    }
-
-    .photo-booth-booking {
-        margin-left: 12px;
-        margin-right: 12px;
-        width: auto;
-    }
-}
-
-
-/* ========================================
    GALLERY PAGE
 ======================================== */
 
@@ -2822,8 +2482,6 @@ h3 {
 }
 
 .gallery-hero h1 {
-    color: var(--silver);
-    font-family: "Capture it", sans-serif;
     font-size: clamp(2.5rem, 5vw, 3.5rem);
     margin-bottom: 8px;
 }
@@ -2902,8 +2560,6 @@ h3 {
 }
 
 .gallery-content-heading h2 {
-    color: var(--silver);
-    font-family: "Capture it", sans-serif;
     font-size: 2rem;
     margin-bottom: 10px;
 }
@@ -2952,8 +2608,6 @@ h3 {
 }
 
 .gallery-coming-soon h3 {
-    color: var(--silver);
-    font-family: "Capture it", sans-serif;
     font-size: 1.8rem;
     margin-bottom: 15px;
 }
@@ -3451,10 +3105,8 @@ h3 {
 
 .contact-hero h1 {
     margin-bottom: 12px;
-    color: var(--silver);
     font-size: clamp(38px, 6vw, 64px);
     letter-spacing: 3px;
-    text-shadow: 0 0 18px rgba(139, 16, 28, 0.65);
 }
 
 .contact-hero-content > p:last-child {
@@ -3483,12 +3135,9 @@ h3 {
 
 .contact-section-heading h2 {
     margin-bottom: 0;
-    color: var(--silver);
     font-size: clamp(25px, 4vw, 36px);
     letter-spacing: 2px;
-    text-shadow: 0 0 12px rgba(139, 16, 28, 0.3);
 }
-
 
 /* ABOUT SECTION */
 
@@ -4076,47 +3725,6 @@ h3 {
     }
 }
 
-
-/* PHOTO BOOTH GALLERY PLACEHOLDERS */
-
-.photo-booth-character {
-    padding-top: 20px;
-    padding-bottom: 35px;
-    text-align: center;
-}
-
-.photo-booth-character h2 {
-    color: var(--silver);
-    font-family: "Capture it", sans-serif;
-    font-size: clamp(1.6rem, 3vw, 2.2rem);
-    margin-bottom: 25px;
-}
-
-.photo-booth-gallery-placeholders {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    max-width: 1000px;
-    margin: 0 auto;
-}
-
-.photo-booth-gallery-placeholder {
-    min-height: 240px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: rgba(17, 16, 20, 0.78);
-    border: 1px dashed var(--silver);
-    border-radius: 8px;
-    color: var(--silver);
-    font-family: "Montserrat", sans-serif;
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-align: center;
-}
-
 @media (max-width: 768px) {
 
     .photo-booth-gallery-placeholders {
@@ -4241,14 +3849,6 @@ body::before {
     }
 }
 
-/* DEFAULT HEADING GLOW */
-
-h1,
-h2,
-h3 {
-    animation: silver-glow 12s ease-in-out infinite;
-}
-
 /* RED HOME PAGE HEADINGS */
 
 .upcoming-events-section h2,
@@ -4345,260 +3945,12 @@ h3 {
 
 .age-notice-description {
     display: block;
-    color: #e0dada;
-    font-size: 12px;
-    line-height: 1.5;
-    margin-top: 7px;
-}
-
-
-/* =========================================
-   PHOTO BOOTH PAGE CINEMATIC EFFECTS
-========================================= */
-
-.photo-booth-page {
-    position: relative;
-    isolation: isolate;
-}
-
-/* PAGE HEADING */
-
-.photo-booth-heading h1 {
+    font-family: "Montserrat", sans-serif;
     color: var(--silver);
-    text-shadow:
-        0 0 8px rgba(139, 16, 28, 0.55),
-        0 0 18px rgba(139, 16, 28, 0.25);
-}
-
-.photo-booth-heading p {
-    text-shadow: 0 0 8px rgba(208, 205, 208, 0.22);
-}
-
-/* FEATURE IMAGE */
-
-.photo-booth-main-image {
-    position: relative;
-    overflow: hidden;
-    border: 1px solid var(--burgundy);
-    background: rgba(17, 16, 20, 0.88);
-    box-shadow: 0 0 22px rgba(139, 16, 28, 0.28);
-}
-
-.photo-booth-main-image img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border: 0;
-    transition: transform 0.6s ease, filter 0.6s ease;
-}
-
-.photo-booth-main-image:hover img {
-    transform: scale(1.025);
-    filter: brightness(1.08);
-}
-
-.photo-booth-main-image h2 {
-    margin: 0;
-    padding: 16px 12px;
-    color: var(--silver);
-    background: rgba(17, 16, 20, 0.92);
-    text-align: center;
-    text-shadow: 0 0 10px rgba(139, 16, 28, 0.55);
-}
-
-/* INTRODUCTION PANEL */
-
-.photo-booth-about {
-    padding: 26px;
-    background: rgba(17, 16, 20, 0.76);
-    border-left: 2px solid var(--crimson);
-    box-shadow: 0 0 18px rgba(0, 0, 0, 0.22);
-}
-
-.photo-booth-about h2,
-.photo-booth-character h2,
-.photo-booth-features h2,
-.photo-booth-packages h2 {
-    text-shadow: 0 0 10px rgba(139, 16, 28, 0.35);
-}
-
-/* GALLERY PLACEHOLDERS */
-
-.photo-booth-gallery-placeholder {
-    border-color: rgba(208, 205, 208, 0.65);
-    background:
-        linear-gradient(rgba(17, 16, 20, 0.78), rgba(17, 16, 20, 0.88)),
-        url("../img/corn_field_background.png") center / cover no-repeat;
-    box-shadow: 0 0 12px rgba(0, 0, 0, 0.25);
-    transition: transform 0.3s ease, border-color 0.3s ease,
-                box-shadow 0.3s ease;
-}
-
-.photo-booth-gallery-placeholder:hover {
-    transform: translateY(-4px);
-    border-color: var(--crimson);
-    box-shadow: 0 0 18px rgba(139, 16, 28, 0.4);
-}
-
-/* PACKAGE BUTTONS */
-
-.photo-package-button {
-    border-radius: 3px;
-    background: var(--crimson);
-    box-shadow: 0 0 10px rgba(139, 16, 28, 0.18);
-}
-
-.photo-package-button:hover,
-.photo-package-button:focus-visible {
-    background: var(--smoky-purple);
-    border-color: var(--crimson);
-    color: var(--silver);
-    box-shadow: 0 0 14px rgba(139, 16, 28, 0.4);
-}
-
-/* GUEST INFORMATION DROPDOWN */
-
-.photo-booth-guest-info {
-    max-width: 1000px;
-    margin-top: 10px;
-    margin-bottom: 25px;
-}
-
-.photo-booth-details {
-    overflow: hidden;
-    border: 1px solid rgba(139, 16, 28, 0.75);
-    border-radius: 4px;
-    background: rgba(17, 16, 20, 0.88);
-    box-shadow: 0 0 14px rgba(139, 16, 28, 0.16);
-}
-
-.photo-booth-details summary {
-    padding: 16px 20px;
-    color: var(--silver);
-    cursor: pointer;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    list-style-position: inside;
-    transition: color 0.3s ease, background-color 0.3s ease;
-}
-
-.photo-booth-details summary:hover {
-    color: #ffffff;
-    background: rgba(113, 58, 85, 0.22);
-}
-
-.photo-booth-details[open] summary {
-    border-bottom: 1px solid rgba(139, 16, 28, 0.55);
-}
-
-.photo-booth-details-content {
-    padding: 20px;
-}
-
-.photo-booth-details-content h3 {
-    margin: 15px 0 8px;
-    color: var(--crimson);
-    font-size: 16px;
-    letter-spacing: 1px;
-}
-
-.photo-booth-details-content h3:first-child {
-    margin-top: 0;
-}
-
-.photo-booth-details-content p {
-    margin: 0 0 14px;
-    color: var(--silver);
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1.8;
-}
-
-.photo-booth-details-content p:last-child {
-    margin-bottom: 0;
-}
-
-/* BOOKING CALLOUT */
-
-.photo-booth-booking {
-    position: relative;
-    overflow: hidden;
-    border-top: 1px solid var(--crimson);
-    border-bottom: 1px solid var(--burgundy);
-    background:
-        linear-gradient(rgba(17, 16, 20, 0.82), rgba(17, 16, 20, 0.9)),
-        url("../img/corn_field_background.png") center / cover no-repeat;
-    box-shadow: 0 0 20px rgba(139, 16, 28, 0.18);
-}
-
-.photo-booth-book-button {
-    display: inline-block;
-    padding: 13px 26px;
-    border: 2px solid var(--silver);
-    border-radius: 3px;
-    background: var(--crimson);
-    color: var(--silver);
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    text-decoration: none;
-    transition: background-color 0.3s ease, color 0.3s ease,
-                border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.photo-booth-book-button:hover,
-.photo-booth-book-button:focus-visible {
-    border-color: var(--crimson);
-    background: var(--smoky-purple);
-    color: var(--silver);
-    box-shadow: 0 0 15px rgba(139, 16, 28, 0.45);
-}
-
-/* PHOTO BOOTH MOBILE LAYOUT */
-
-@media (max-width: 767px) {
-    .photo-booth-intro,
-    .photo-booth-options {
-        grid-template-columns: 1fr;
-        gap: 22px;
-    }
-
-    .photo-booth-about {
-        padding: 22px 18px;
-    }
-
-    .photo-booth-features {
-        padding-right: 0;
-        padding-bottom: 20px;
-        border-right: 0;
-        border-bottom: 1px solid rgba(208, 205, 208, 0.4);
-    }
-
-    .photo-booth-main-image img {
-        max-height: 420px;
-        object-fit: cover;
-    }
-
-    .photo-booth-details summary {
-        padding: 14px;
-        font-size: 11px;
-    }
-}
-
-/* REDUCED MOTION ACCESSIBILITY */
-
-@media (prefers-reduced-motion: reduce) {
-    .photo-booth-main-image img,
-    .photo-booth-gallery-placeholder,
-    .photo-package-button,
-    .photo-booth-book-button {
-        transition: none;
-    }
-
-    .photo-booth-main-image:hover img,
-    .photo-booth-gallery-placeholder:hover {
-        transform: none;
-    }
+    margin-top: 10px;
+    text-align: center;
 }
 
 
@@ -4971,12 +4323,9 @@ h3 {
 }
 
 .forgotten-ward-hero h1 {
-    color: var(--silver);
-    font-family: "Capture it", sans-serif;
     font-size: clamp(2.8rem, 7vw, 5.5rem);
     line-height: 1.1;
     margin-bottom: 18px;
-    text-shadow: 0 0 18px rgba(0, 0, 0, 0.9);
 }
 
 .forgotten-ward-divider {
@@ -4988,8 +4337,6 @@ h3 {
 }
 
 .forgotten-ward-hero h2 {
-    color: var(--crimson);
-    font-family: "Montserrat", sans-serif;
     font-size: clamp(1rem, 3vw, 1.4rem);
     font-weight: 800;
     letter-spacing: 4px;
@@ -5381,14 +4728,9 @@ h3 {
 }
 
 .dark-christmas-hero h1 {
-    color: var(--silver);
-    font-family: "Capture it", sans-serif;
     font-size: clamp(3.5rem, 9vw, 7rem);
     line-height: 1.1;
     margin-bottom: 15px;
-    text-shadow:
-        0 0 12px rgba(180, 205, 225, 0.25),
-        0 0 25px rgba(0, 0, 0, 0.9);
 }
 
 .dark-christmas-divider {
@@ -5964,7 +5306,7 @@ body.age-gate-active > footer {
 /* DARK CARNAVAL ADMISSION RULES */
 
 .dark-carnaval-age-notice .age-notice-description {
-    text-align: left;
+    text-align: center;
 }
 
 .dark-carnaval-age-notice .age-notice-description h3 {
@@ -6219,4 +5561,1087 @@ body.age-gate-active > footer {
         justify-content: center;
     }
 
+}
+
+/* =========================================
+   PHOTO-OP PAGE
+========================================= */
+
+.photo-op-page {
+    padding-bottom: 60px;
+    position: relative;
+    isolation: isolate;
+}
+
+
+/* PAGE HEADING */
+
+.photo-op-heading {
+    padding-top: 40px;
+    padding-bottom: 25px;
+    text-align: center;
+}
+
+.photo-op-heading h1 {
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: clamp(2rem, 4vw, 3.3rem);
+    margin-bottom: 8px;
+    text-shadow:
+        0 0 8px rgba(139, 16, 28, 0.55),
+        0 0 18px rgba(139, 16, 28, 0.25);
+}
+
+.photo-op-heading p {
+    max-width: 550px;
+    margin: 0 auto;
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.6;
+    text-transform: uppercase;
+}
+
+
+/* INTRODUCTION */
+
+.photo-op-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 35px;
+    padding-top: 15px;
+    padding-bottom: 35px;
+}
+
+
+/* MAIN PHOTO */
+
+.photo-op-main-image {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--burgundy);
+    background: rgba(17, 16, 20, 0.88);
+    box-shadow: 0 0 22px rgba(139, 16, 28, 0.28);
+}
+
+.photo-op-main-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition:
+        transform 0.6s ease,
+        filter 0.6s ease;
+}
+
+.photo-op-main-image:hover img {
+    transform: scale(1.025);
+    filter: brightness(1.08);
+}
+
+.photo-op-main-image h2 {
+    margin: 0;
+    padding: 16px 12px;
+    color: var(--silver);
+    background: rgba(17, 16, 20, 0.92);
+    font-family: "Capture it", sans-serif;
+    font-size: 1.4rem;
+    text-align: center;
+    text-shadow: 0 0 10px rgba(139, 16, 28, 0.55);
+}
+
+
+/* ABOUT PHOTO-OP */
+
+.photo-op-about {
+    padding: 26px;
+    background: rgba(17, 16, 20, 0.76);
+    border-left: 2px solid var(--crimson);
+    box-shadow: 0 0 18px rgba(0, 0, 0, 0.22);
+}
+
+.photo-op-about h2 {
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px rgba(139, 16, 28, 0.35);
+}
+
+.photo-op-about p {
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+
+/* PHOTO-OP GALLERY */
+
+.photo-op-character {
+    padding-top: 25px;
+    padding-bottom: 35px;
+}
+
+.photo-op-character h2 {
+    margin-bottom: 22px;
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: 1.8rem;
+    text-align: center;
+    text-shadow: 0 0 10px rgba(139, 16, 28, 0.35);
+}
+
+.photo-op-gallery-placeholders {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.photo-op-gallery-placeholder {
+    min-height: 210px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    border: 1px solid rgba(208, 205, 208, 0.65);
+    background: rgba(17, 16, 20, 0.85);
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-align: center;
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.photo-op-gallery-placeholder:hover {
+    transform: translateY(-4px);
+    border-color: var(--crimson);
+    box-shadow: 0 0 18px rgba(139, 16, 28, 0.4);
+}
+
+
+/* FEATURES AND PACKAGES */
+
+.photo-op-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    padding-top: 25px;
+    padding-bottom: 35px;
+    border-top: 1px solid rgba(208, 205, 208, 0.4);
+}
+
+.photo-op-features {
+    border-right: 1px solid rgba(208, 205, 208, 0.4);
+    padding-right: 25px;
+}
+
+.photo-op-features h2,
+.photo-op-packages h2 {
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px rgba(139, 16, 28, 0.35);
+}
+
+.photo-op-features ul {
+    padding-left: 22px;
+    margin-bottom: 0;
+}
+
+.photo-op-features li {
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.9;
+}
+
+
+/* PACKAGE BUTTONS */
+
+.photo-op-packages {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+}
+
+.photo-op-packages h2 {
+    text-align: center;
+}
+
+.photo-package-button {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    margin: 0 auto;
+    padding: 11px 15px;
+    border: 1px solid var(--silver);
+    border-radius: 3px;
+    background: var(--crimson);
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 0 10px rgba(139, 16, 28, 0.18);
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.photo-package-button:hover,
+.photo-package-button:focus-visible {
+    background: var(--smoky-purple);
+    border-color: var(--crimson);
+    color: var(--silver);
+    box-shadow: 0 0 14px rgba(139, 16, 28, 0.4);
+}
+
+
+/* GUEST INFORMATION */
+
+.photo-op-guest-info {
+    max-width: 1000px;
+    margin-top: 10px;
+    margin-bottom: 25px;
+}
+
+.photo-op-details {
+    overflow: hidden;
+    border: 1px solid rgba(139, 16, 28, 0.75);
+    border-radius: 4px;
+    background: rgba(17, 16, 20, 0.88);
+    box-shadow: 0 0 14px rgba(139, 16, 28, 0.16);
+}
+
+.photo-op-details summary {
+    padding: 16px 20px;
+    color: var(--silver);
+    cursor: pointer;
+    font-family: "Montserrat", sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    list-style-position: inside;
+    transition:
+        color 0.3s ease,
+        background-color 0.3s ease;
+}
+
+.photo-op-details summary:hover {
+    color: #ffffff;
+    background: rgba(113, 58, 85, 0.22);
+}
+
+.photo-op-details[open] summary {
+    border-bottom: 1px solid rgba(139, 16, 28, 0.55);
+}
+
+.photo-op-details-content {
+    padding: 20px;
+}
+
+.photo-op-details-content h3 {
+    margin: 15px 0 8px;
+    color: var(--crimson);
+    font-family: "Montserrat", sans-serif;
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+.photo-op-details-content h3:first-child {
+    margin-top: 0;
+}
+
+.photo-op-details-content p {
+    margin: 0 0 14px;
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.photo-op-details-content p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* BOOKING CALLOUT */
+
+.photo-op-booking {
+    position: relative;
+    overflow: hidden;
+    max-width: 850px;
+    margin-top: 15px;
+    padding: 35px 25px;
+    border-top: 1px solid var(--crimson);
+    border-bottom: 1px solid var(--burgundy);
+    background: rgba(17, 16, 20, 0.88);
+    text-align: center;
+    box-shadow: 0 0 20px rgba(139, 16, 28, 0.18);
+}
+
+.photo-op-booking h2 {
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    margin-bottom: 12px;
+}
+
+.photo-op-booking p {
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.photo-op-book-button {
+    display: inline-block;
+    padding: 13px 26px;
+    border: 2px solid var(--silver);
+    border-radius: 3px;
+    background: var(--crimson);
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.photo-op-book-button:hover,
+.photo-op-book-button:focus-visible {
+    border-color: var(--crimson);
+    background: var(--smoky-purple);
+    color: var(--silver);
+    box-shadow: 0 0 15px rgba(139, 16, 28, 0.45);
+}
+
+
+/* FOOTER SOCIAL LINKS */
+
+.footer-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--silver);
+    font-size: 1.6rem;
+    text-decoration: none;
+    transition:
+        color 0.3s ease,
+        text-shadow 0.3s ease;
+}
+
+.footer-social a:hover {
+    color: var(--crimson);
+    text-shadow: 0 0 10px rgba(139, 16, 28, 0.65);
+}
+
+
+/* PHOTO-OP RESPONSIVE LAYOUT */
+
+@media (max-width: 767px) {
+
+    .photo-op-heading {
+        padding-top: 30px;
+    }
+
+    .photo-op-intro {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .photo-op-about {
+        padding: 22px 18px;
+    }
+
+    .photo-op-gallery-placeholders {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .photo-op-gallery-placeholder {
+        min-height: 190px;
+    }
+
+    .photo-op-options {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .photo-op-features {
+        border-right: none;
+        border-bottom: 1px solid rgba(208, 205, 208, 0.4);
+        padding-right: 0;
+        padding-bottom: 25px;
+    }
+
+    .photo-op-packages {
+        padding-top: 5px;
+    }
+
+    .photo-op-booking {
+        margin-left: 12px;
+        margin-right: 12px;
+        width: auto;
+    }
+
+    .photo-op-details summary {
+        padding: 14px;
+        font-size: 11px;
+    }
+
+}
+
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .photo-op-main-image img,
+    .photo-op-gallery-placeholder,
+    .photo-package-button,
+    .photo-op-book-button,
+    .footer-social a {
+        transition: none;
+    }
+
+    .photo-op-main-image:hover img,
+    .photo-op-gallery-placeholder:hover {
+        transform: none;
+    }
+
+}
+/* =========================================
+   HOMEPAGE HERO ACTION BANNER
+========================================= */
+
+.hero-action-strip {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 38px 20px;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 15% 50%,
+            rgba(150, 15, 30, 0.55),
+            transparent 48%
+        ),
+        radial-gradient(
+            ellipse at 85% 50%,
+            rgba(150, 15, 30, 0.50),
+            transparent 48%
+        ),
+        linear-gradient(
+            rgba(17, 16, 20, 0.65),
+            rgba(17, 16, 20, 0.75)
+        ),
+        url("../img/corn_field_background.png")
+        center 55% / cover no-repeat;
+
+    border-top: 1px solid rgba(208, 205, 208, 0.25);
+    border-bottom: 1px solid rgba(208, 205, 208, 0.25);
+    box-shadow: 0 0 20px rgba(139, 16, 28, 0.25);
+}
+
+.hero-action-strip .hero-button {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 35px;
+}
+
+.hero-action-strip .hero-button a.btn {
+    display: inline-block;
+    min-width: 220px;
+    padding: 15px 25px;
+    border: 2px solid var(--silver);
+    border-radius: 6px;
+    background-color: var(--crimson);
+    color: var(--silver);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-align: center;
+    text-decoration: none;
+
+    /* Glow is applied in the normal state, not only on hover. */
+    box-shadow:
+        0 0 6px rgba(255, 40, 55, 0.95),
+        0 0 14px rgba(220, 0, 25, 0.85),
+        0 0 25px rgba(180, 0, 20, 0.65),
+        0 0 38px rgba(150, 0, 20, 0.35);
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+.hero-action-strip .hero-button a.btn:hover,
+.hero-action-strip .hero-button a.btn:focus-visible {
+    border-color: var(--crimson);
+    background-color: var(--smoky-purple);
+    color: var(--silver);
+    box-shadow:
+        0 0 8px rgba(255, 55, 70, 1),
+        0 0 18px rgba(220, 0, 25, 0.95),
+        0 0 32px rgba(180, 0, 20, 0.75),
+        0 0 45px rgba(150, 0, 20, 0.45);
+    transform: translateY(-2px);
+}
+
+.hero-action-strip .hero-button a.btn:focus-visible {
+    outline: 2px solid var(--silver);
+    outline-offset: 4px;
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+    .hero-action-strip {
+        padding: 28px 15px;
+    }
+
+    .hero-action-strip .hero-button {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .hero-action-strip .hero-button a.btn {
+        width: 100%;
+        max-width: 320px;
+    }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-action-strip .hero-button a.btn {
+        transition: none;
+    }
+
+    .hero-action-strip .hero-button a.btn:hover,
+    .hero-action-strip .hero-button a.btn:focus-visible {
+        transform: none;
+    }
+}
+
+
+/* =========================================
+   HEADER WORDMARK FONT FIX
+========================================= */
+
+.main-nav a.nav-logo {
+    display: flex;
+    flex-direction: column;
+    font-family: 'Capture it', Arial, sans-serif !important;
+    font-size: 30px;
+    font-weight: normal;
+    line-height: 0.95;
+    letter-spacing: 1px;
+    color: var(--silver);
+    text-decoration: none;
+}
+
+/* =========================================
+   OLD NEON FLICKER ON HERO BUTTONS
+========================================= */
+
+.hero-action-strip .hero-button a.btn {
+    animation: old-neon-flicker 3s infinite;
+}
+
+.hero-action-strip .hero-button a.btn:nth-child(2) {
+    animation-delay: 1.3s;
+}
+
+@keyframes old-neon-flicker {
+    0%, 18%, 22%, 25%, 53%, 57%, 100% {
+        box-shadow:
+            0 0 6px rgba(255, 40, 55, 0.95),
+            0 0 14px rgba(220, 0, 25, 0.85),
+            0 0 25px rgba(180, 0, 20, 0.65),
+            0 0 38px rgba(150, 0, 20, 0.35);
+    }
+
+    20%, 24%, 55% {
+        box-shadow:
+            0 0 2px rgba(255, 40, 55, 0.3),
+            0 0 5px rgba(220, 0, 25, 0.2);
+    }
+
+    60%, 62% {
+        box-shadow:
+            0 0 10px rgba(255, 40, 55, 1),
+            0 0 22px rgba(220, 0, 25, 0.95),
+            0 0 38px rgba(180, 0, 20, 0.75);
+    }
+}
+
+/* INDEPENDENT NEON FLICKER FOR ALL HEADINGS */
+
+h1 {
+    font-family: 'Capture it', Arial, sans-serif;
+    color: var(--neon-red);
+    animation: h1-neon-flicker 6.3s infinite;
+}
+
+h2 {
+    font-family: 'Capture it', Arial, sans-serif;
+    color: var(--neon-red);
+    animation: h2-neon-flicker 4.7s infinite;
+}
+
+h3 {
+    font-family: 'Capture it', Arial, sans-serif;
+    color: var(--neon-red);
+    animation: h3-neon-flicker 3.9s infinite;
+}
+
+@keyframes h1-neon-flicker {
+    0%, 18%, 19%, 44%, 45%, 100% {
+        opacity: 1;
+        color: var(--neon-red);
+        text-shadow: none;
+    }
+
+    18.5%, 44.5% {
+        opacity: 0;
+        text-shadow: none;
+    }
+
+    72% {
+        opacity: 1;
+        color: var(--neon-red);
+        text-shadow: none;
+    }
+}
+
+
+@keyframes h2-neon-flicker {
+    0%, 9%, 10%, 36%, 37%, 61%, 62%, 100% {
+        opacity: 1;
+        color: var(--neon-red);
+        text-shadow: none;
+    }
+
+    9.5%, 36.5%, 61.5% {
+        opacity: 0;
+        text-shadow: none;
+    }
+
+    83% {
+        opacity: 1;
+        color: var(--neon-red);
+        text-shadow: none;
+    }
+}
+
+@keyframes h3-neon-flicker {
+    0%, 14%, 15%, 28%, 29%, 73%, 74%, 100% {
+        opacity: 1;
+        color: var(--neon-red);
+        text-shadow: none;
+    }
+
+    14.5%, 28.5%, 73.5% {
+        opacity: 0;
+        text-shadow: none;
+    }
+
+    51% {
+        opacity: 1;
+        color: var(--neon-red);
+        text-shadow: none;
+    }
+}
+
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    h1,
+    h2,
+    h3 {
+        animation: none !important;
+    }
+}
+
+
+/* =========================================
+   FEATURE CARD BUTTONS
+   CRIMSON FILL + SILVER OUTLINE
+========================================= */
+
+.feature-card span {
+    display: inline-block;
+    padding: 10px 20px;
+
+    background: var(--crimson);
+    color: var(--silver);
+
+    border: 1px solid rgba(208, 205, 208, 0.75);
+    border-radius: 3px;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    text-decoration: none;
+    box-shadow: none;
+
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        color 0.3s ease;
+}
+
+/* BUTTON HOVER */
+
+.feature-card:hover span {
+    background: #A91525;
+    border-color: var(--silver);
+    color: #FFFFFF;
+}
+
+/* =========================================
+   FOOTER HEADINGS: REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .feature-card h3,
+    .site-footer h2 {
+        animation: none !important;
+    }
+}
+/* KEEP HERO TICKET BUTTON CRIMSON */
+
+.hero-action-strip .hero-button a.hero-ticket-button,
+.hero-action-strip .hero-button a.hero-ticket-button:visited {
+    background-color: var(--crimson) !important;
+    color: var(--silver) !important;
+    border: 2px solid var(--silver) !important;
+}
+
+.hero-action-strip .hero-button a.hero-ticket-button:hover,
+.hero-action-strip .hero-button a.hero-ticket-button:focus {
+    background-color: var(--smoky-purple) !important;
+    color: var(--silver) !important;
+}
+
+/* EXPERIENCE PAGE WAIVER HEADING */
+
+.waiver-details summary {
+    padding: 16px 20px;
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    line-height: 1.6;
+    text-align: center;
+    list-style-position: inside;
+    cursor: pointer;
+}
+
+/*
+====================================================================
+FINAL SHARED HEADING STANDARD
+APPLIES TO EVERY PAGE: H1 / H2 / H3
+====================================================================
+COLOR: --neon-red (#E60012)
+FONT: Capture it
+EFFECT: Independent neon flicker, no text shadow or haze
+NOTE: Existing font sizes, spacing, alignment and layout are preserved.
+====================================================================
+*/
+
+body h1 {
+    color: var(--neon-red) !important;
+    font-family: 'Capture it', Arial, sans-serif !important;
+    text-shadow: none !important;
+    animation: h1-neon-flicker 6.3s infinite !important;
+}
+
+body h2 {
+    color: var(--neon-red) !important;
+    font-family: 'Capture it', Arial, sans-serif !important;
+    text-shadow: none !important;
+    animation: h2-neon-flicker 4.7s infinite !important;
+}
+
+body h3 {
+    color: var(--neon-red) !important;
+    font-family: 'Capture it', Arial, sans-serif !important;
+    text-shadow: none !important;
+    animation: h3-neon-flicker 3.9s infinite !important;
+}
+
+/* Heading hover/focus stays neon red with no shadow. */
+body h1:hover,
+body h1:focus,
+body h2:hover,
+body h2:focus,
+body h3:hover,
+body h3:focus {
+    color: var(--neon-red) !important;
+    text-shadow: none !important;
+}
+
+/* Respect the visitor's reduced-motion preference. */
+@media (prefers-reduced-motion: reduce) {
+    body h1,
+    body h2,
+    body h3 {
+        animation: none !important;
+    }
+}
+
+
+/*
+========================================
+THE EXPERIENCE PAGE BUTTONS
+MATCH INDEX PAGE HERO BUTTONS
+========================================
+*/
+
+.experience-callout .experience-action-buttons {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 35px;
+    margin: 28px auto 0;
+}
+
+.experience-callout .experience-action-button {
+    display: inline-block;
+    min-width: 220px;
+    padding: 15px 25px;
+    border: 2px solid var(--silver);
+    border-radius: 6px;
+    background-color: var(--crimson);
+    color: var(--silver);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-align: center;
+    text-decoration: none;
+
+    box-shadow:
+        0 0 6px rgba(255, 40, 55, 0.95),
+        0 0 14px rgba(220, 0, 25, 0.85),
+        0 0 25px rgba(180, 0, 20, 0.65),
+        0 0 38px rgba(150, 0, 20, 0.35);
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+.experience-callout .experience-action-button:hover,
+.experience-callout .experience-action-button:focus-visible {
+    border-color: var(--crimson);
+    background-color: var(--smoky-purple);
+    color: var(--silver);
+
+    box-shadow:
+        0 0 8px rgba(255, 55, 70, 1),
+        0 0 18px rgba(220, 0, 25, 0.95),
+        0 0 32px rgba(180, 0, 20, 0.75),
+        0 0 45px rgba(150, 0, 20, 0.45);
+
+    transform: translateY(-2px);
+}
+
+.experience-callout .experience-action-button:focus-visible {
+    outline: 2px solid var(--silver);
+    outline-offset: 4px;
+}
+
+/* MOBILE BUTTONS */
+
+@media (max-width: 767px) {
+
+    .experience-callout .experience-action-buttons {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .experience-callout .experience-action-button {
+        width: 100%;
+        max-width: 320px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .experience-callout .experience-action-button {
+        transition: none;
+    }
+
+    .experience-callout .experience-action-button:hover,
+    .experience-callout .experience-action-button:focus-visible {
+        transform: none;
+    }
+}
+
+@keyframes experienceButtonFlicker {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    5% {
+        opacity: 0.55;
+    }
+
+    7% {
+        opacity: 1;
+    }
+
+    12% {
+        opacity: 0.7;
+    }
+
+    14% {
+        opacity: 1;
+    }
+
+    31% {
+        opacity: 0.45;
+    }
+
+    33% {
+        opacity: 1;
+    }
+
+    35% {
+        opacity: 0.75;
+    }
+
+    37% {
+        opacity: 1;
+    }
+
+    68% {
+        opacity: 0.5;
+    }
+
+    70% {
+        opacity: 1;
+    }
+
+    82% {
+        opacity: 0.7;
+    }
+
+    84% {
+        opacity: 1;
+    }
+}
+
+/* OFFSET BUTTON FLICKER TIMING */
+
+/* EXPERIENCE BUTTON NEON FLICKER */
+/* MATCH HOMEPAGE BUTTON EFFECT */
+
+.experience-callout .experience-action-button {
+    animation: experience-neon-flicker 3s infinite;
+}
+
+/* SECOND BUTTON OFFSET */
+.experience-callout .experience-action-button:nth-child(2) {
+    animation-delay: 1.3s;
+}
+
+@keyframes experience-neon-flicker {
+    0%, 18%, 22%, 25%, 53%, 57%, 100% {
+        box-shadow:
+            0 0 6px rgba(255, 40, 55, 0.95),
+            0 0 14px rgba(220, 0, 25, 0.85),
+            0 0 25px rgba(180, 0, 20, 0.65),
+            0 0 38px rgba(150, 0, 20, 0.35);
+    }
+
+    20%, 24%, 55% {
+        box-shadow:
+            0 0 2px rgba(255, 40, 55, 0.3),
+            0 0 5px rgba(220, 0, 25, 0.2);
+    }
+
+    60%, 62% {
+        box-shadow:
+            0 0 10px rgba(255, 40, 55, 1),
+            0 0 22px rgba(220, 0, 25, 0.95),
+            0 0 38px rgba(180, 0, 20, 0.75);
+    }
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+    .experience-callout .experience-action-button {
+        animation: none;
+    }
+}
+
+.footer-social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--silver);
+    border-radius: 4px;
+    color: var(--silver);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.footer-social a svg {
+    width: 21px;
+    height: 21px;
+    display: block;
+}
+
+.footer-social a:hover {
+    background-color: var(--crimson);
+    border-color: var(--crimson);
+    color: var(--silver);
 }
