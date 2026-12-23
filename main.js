@@ -1,0 +1,330 @@
+
+// =============================================
+// SCARECROW PRODUCTIONS
+// FEATURED EVENT POP-UP SETTINGS
+// =============================================
+
+// CHANGE TO true TO TURN POP-UP ON
+// CHANGE TO false TO TURN POP-UP OFF
+
+const FEATURED_EVENT_POPUP_ENABLED = false;
+
+
+// =============================================
+// LOAD FEATURED EVENT WINDOW
+// =============================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // STOP HERE IF POP-UP IS TURNED OFF
+
+    if (!FEATURED_EVENT_POPUP_ENABLED) {
+        return;
+    }
+
+    // =========================================
+    // LOAD EVENT INFORMATION
+    // =========================================
+
+    fetch("event_popup.html")
+
+        .then(response => {
+
+            if (!response.ok) {
+                throw new Error("Event pop-up could not be loaded.");
+            }
+
+            return response.text();
+
+        })
+
+        .then(html => {
+
+            // ADD POP-UP TO THE PAGE
+
+            document.body.insertAdjacentHTML("beforeend", html);
+
+            // =====================================
+            // CHECK IF VISITOR HAS SEEN THE POP-UP
+            // =====================================
+
+            const eventModal = document.getElementById(
+                "featuredEventModal"
+            );
+
+            if (
+                eventModal &&
+                !sessionStorage.getItem("featuredEventShown")
+            ) {
+
+                // OPEN FEATURED EVENT WINDOW
+
+                const modal = new bootstrap.Modal(eventModal);
+
+                modal.show();
+
+                // REMEMBER THAT VISITOR HAS SEEN IT
+
+                sessionStorage.setItem(
+                    "featuredEventShown",
+                    "true"
+                );
+
+            }
+
+        })
+
+        // =====================================
+        // ERROR HANDLING
+        // =====================================
+
+        .catch(error => {
+
+            console.error(
+                "FEATURED EVENT ERROR:",
+                error
+            );
+
+        });
+
+});
+
+
+{
+  "popup_enabled": true,
+  "event_title": "Featured Event",
+  "event_description": "Enter your event description here.",
+  "event_date": "",
+  "event_location": "",
+  "master_ticket_url": "",
+  "ticket_url": "",
+  "button_text": "BUY TICKETS",
+  "event_image": ""
+}
+
+
+// =============================================
+// UPCOMING EVENTS
+// LOAD EVENTS FROM JSON
+// =============================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const eventsGrid = document.getElementById("upcomingEventsGrid");
+
+    if (!eventsGrid) {
+        return;
+    }
+
+    const emptyState = `
+        <div class="no-upcoming-events">
+            <h3>NO UPCOMING EVENTS SCHEDULED</h3>
+            <p>
+                We are currently preparing for our next appearances.
+                Check back soon for event announcements, dates,
+                and locations.
+            </p>
+        </div>
+    `;
+
+    function safeText(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function (char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[char];
+        });
+    }
+
+    function safeUrl(value) {
+        const raw = String(value ?? "").trim();
+
+        if (!raw) return "";
+
+        try {
+            const url = new URL(raw, window.location.href);
+
+            if (
+                url.protocol === "http:" ||
+                url.protocol === "https:"
+            ) {
+                return url.href;
+            }
+
+        } catch (error) {
+            return "";
+        }
+
+        return "";
+    }
+
+    function formatEventDate(dateValue, timeValue) {
+
+        if (!dateValue) {
+            return "DATE TO BE ANNOUNCED";
+        }
+
+        const date = new Date(dateValue + "T12:00:00");
+
+        if (Number.isNaN(date.getTime())) {
+            return safeText(dateValue);
+        }
+
+        const formatted = date.toLocaleDateString("en-US", {
+            month: "long",
+            day: "numeric",
+            year: "numeric"
+        });
+
+        return timeValue
+            ? formatted + " · " + safeText(timeValue)
+            : formatted;
+    }
+
+    function renderEvent(event) {
+
+        const title = safeText(event.title || "EVENT");
+
+        const description = safeText(
+            event.description || ""
+        );
+
+        const venue = safeText(event.venue || "");
+
+        const city = safeText(event.city || "");
+
+        const date = formatEventDate(
+            event.date,
+            event.time
+        );
+
+        const imageUrl = safeUrl(event.image);
+
+        const ticketUrl = safeUrl(event.ticket_url);
+
+        const featured = event.featured === true;
+
+        const locationText = [venue, city]
+            .filter(Boolean)
+            .join(" · ");
+
+        const imageMarkup = imageUrl
+            ? `<img class="upcoming-event-image"
+                    src="${imageUrl}"
+                    alt="${title}"
+                    loading="lazy">`
+            : "";
+
+        const featuredMarkup = featured
+            ? `<span class="upcoming-event-featured">
+                    FEATURED EVENT
+               </span>`
+            : "";
+
+        const ticketMarkup = ticketUrl
+            ? `<a class="upcoming-event-button"
+                  href="${ticketUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer">
+                    ${safeText(event.button_text || "VIEW EVENT DETAILS")}
+               </a>`
+            : `<span class="upcoming-event-button is-disabled">
+                    ${safeText(event.button_text || "DETAILS COMING SOON")}
+               </span>`;
+
+        return `
+            <article class="upcoming-event-card">
+
+                <div class="upcoming-event-image-wrap">
+
+                    ${imageMarkup}
+
+                    ${featuredMarkup}
+
+                </div>
+
+                <div class="upcoming-event-content">
+
+                    <h3>${title}</h3>
+
+                    <div class="upcoming-event-meta">
+
+                        <span>
+                            <i class="bi bi-calendar-event"
+                               aria-hidden="true"></i>
+                            ${date}
+                        </span>
+
+                        ${locationText ? `
+                            <span>
+                                <i class="bi bi-geo-alt"
+                                   aria-hidden="true"></i>
+                                ${locationText}
+                            </span>
+                        ` : ""}
+
+                    </div>
+
+                    ${description ? `
+                        <p class="upcoming-event-description">
+                            ${description}
+                        </p>
+                    ` : ""}
+
+                    <div class="upcoming-event-actions">
+                        ${ticketMarkup}
+                    </div>
+
+                </div>
+
+            </article>
+        `;
+    }
+
+    fetch("data/events.json", {
+        cache: "no-store"
+    })
+
+    .then(function (response) {
+
+        if (!response.ok) {
+            throw new Error("Events data could not be loaded.");
+        }
+
+        return response.json();
+
+    })
+
+    .then(function (data) {
+
+        const events = Array.isArray(data.events)
+            ? data.events
+            : [];
+
+        const publishedEvents = events.filter(function (event) {
+            return event && event.published === true;
+        });
+
+        if (publishedEvents.length === 0) {
+            eventsGrid.innerHTML = emptyState;
+            return;
+        }
+
+        eventsGrid.innerHTML = publishedEvents
+            .map(renderEvent)
+            .join("");
+
+    })
+
+    .catch(function (error) {
+
+        console.error("UPCOMING EVENTS ERROR:", error);
+
+        eventsGrid.innerHTML = emptyState;
+
+    });
+
+});
