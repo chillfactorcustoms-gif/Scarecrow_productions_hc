@@ -1,94 +1,3 @@
-/*
-====================================================================
-SCARECROW PRODUCTIONS WEBSITE
-CSS ORGANIZATION GUIDE
-====================================================================
-
-HOW TO USE THIS FILE
-- Keep this file named style.css when placing it in the website.
-- Sections are grouped by shared site elements first, then by page.
-- Search for the section name in Koder to jump to that area.
-- Responsive/mobile rules are kept with the page or component they affect.
-- Later override sections are retained because they correct earlier styles.
-  When changing a style, check whether a later override also targets it.
-
-1. GLOBAL SETTINGS AND BRAND COLORS
-   FONT
-   - Capture it: display font used for headings and selected branding.
-   - Montserrat: body text.
-
-   BRAND COLOR KEY
-   - --charcoal: #111014   Main dark background.
-   - --smoky-purple: #272433   Secondary dark panels and navigation areas.
-   - --crimson: #8B101C   Buttons and deeper red accents.
-   - --silver: #D0CDD0   Body text, borders and secondary text.
-   - --burgundy: #713A55   Supporting accent color.
-   - --neon-red: #E60012   H1, H2 and H3 heading color.
-
-   COLOR CHANGE NOTE
-   - For a site-wide brand color change, edit the variables in :root.
-   - Some individual components use their own color values or later
-     overrides. Search the relevant page section before changing them.
-   - The shared H1/H2/H3 heading standard at the end forces neon red
-     and no text shadow on all pages.
-
-2. SHARED SITE ELEMENTS
-   - General page settings and background
-   - Top information bar
-   - Main navigation / header
-   - Shared buttons, cards and links
-   - Shared footer and footer social links
-   - Shared animations and accessibility / reduced-motion rules
-
-   HEADER NOTE
-   - The top information bar and main navigation are the shared header.
-   - Header background, logo, navigation links and spacing are controlled
-     in the TOP INFORMATION BAR and MAIN NAVIGATION sections.
-   - Page-specific hero banners are documented under their page below.
-
-   FOOTER NOTE
-   - The shared footer styles are in COMPACT HOMEPAGE FOOTER and later
-     FOOTER sections. Later footer rules are intentional refinements.
-   - Footer brand, links, social icons, bottom row and mobile layout are
-     controlled there. Check both footer sections before editing.
-
-3. PAGE SECTIONS
-   - HOME
-   - THE EXPERIENCE
-   - EVENTS
-   - RAVENSVILLE
-   - DARK CARNAVAL
-   - INSANE ASYLUM
-   - GALLERY
-   - BOOKING
-   - VOLUNTEER
-   - MERCH
-   - CONTACT
-   - THE FORGOTTEN WARD
-   - DARK CHRISTMAS
-   - DARK CARNAVAL 18+ AGE GATE
-   - PHOTO-OP
-
-   PAGE COLOR NOTE
-   - Page-specific color, background, border, button and hover settings
-     are kept with the corresponding page where possible.
-   - If a color appears unchanged after editing, search for the selector
-     again because a later override may take priority.
-
-4. SHARED HEADING STANDARD
-   - H1, H2 and H3 use Capture it.
-   - H1, H2 and H3 use --neon-red (#E60012).
-   - Each heading level keeps its own neon flicker timing.
-   - No silver heading text and no text-shadow / hazy glow.
-   - Existing font sizes, spacing, alignment and layout are preserved.
-   - Hover and focus do not change heading color.
-   - Reduced-motion settings disable the flicker animation.
-
-====================================================================
-END OF ORGANIZATION GUIDE
-====================================================================
-*/
-
 /* FONTS */
 @font-face {
     font-family: 'Capture it';
@@ -733,7 +642,7 @@ h3 {
 }
 
 /* COMPACT HOMEPAGE FOOTER */
-.site-footer {
+.home-footer {
     padding: 22px 5% 12px;
     background-color: rgba(17, 16, 20, 0.88);
     text-align: left;
@@ -760,7 +669,7 @@ h3 {
     font-size: 12px;
 }
 
-.site-footer .footer-links {
+.home-footer .footer-links {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
@@ -768,7 +677,7 @@ h3 {
     margin: 0;
 }
 
-.site-footer .footer-links a {
+.home-footer .footer-links a {
     color: var(--silver);
     font-size: 11px;
     font-weight: 700;
@@ -777,8 +686,8 @@ h3 {
     text-transform: uppercase;
 }
 
-.site-footer .footer-links a:hover,
-.site-footer .footer-links a:focus-visible {
+.home-footer .footer-links a:hover,
+.home-footer .footer-links a:focus-visible {
     color: var(--crimson);
 }
 
@@ -806,7 +715,7 @@ h3 {
     transition: all 0.3s ease;
 }
 
-.site-footer .footer-social a:hover {
+.home-footer .footer-social a:hover {
     border-color: var(--crimson);
     background-color: var(--crimson);
     color: var(--silver);
@@ -879,7 +788,7 @@ h3 {
         padding: 22px 15px;
     }
 
-    .footer-main {
+    .home-footer .footer-main {
         flex-direction: column;
         align-items: center;
         gap: 15px;
@@ -895,7 +804,6 @@ h3 {
 .footer-brand h2 {
         font-size: 20px;
     }
-}
 
 /* =========================================
    NEW SCARECROW PRODUCTIONS HOMEPAGE
@@ -1149,7 +1057,7 @@ h3 {
         font-size: 19px;
     }
 
-    .site-footer .footer-links {
+    .home-footer .footer-links {
         gap: 8px;
     }
 
@@ -1188,7 +1096,7 @@ h3 {
         min-height: 0;
     }
 
-    .footer-main {
+    .home-footer .footer-main {
         flex-direction: column;
         gap: 18px;
     }
@@ -1199,12 +1107,12 @@ h3 {
         height: 1px;
     }
 
-    .footer-brand,
-    .footer-center {
-        width: 100%;
-    }
+    .home-footer .footer-brand,
+.home-footer .footer-center {
+    width: 100%;
+}
 
-    .footer-social {
+    .home-footer .footer-social {
         flex: none;
     }
 
@@ -1225,7 +1133,7 @@ h3 {
         font-size: 14px;
     }
 
-    .footer-brand h2 {
+    .home-footer .footer-brand h2 {
         font-size: 19px;
     }
 
@@ -6644,4 +6552,1487 @@ MATCH INDEX PAGE HERO BUTTONS
     background-color: var(--crimson);
     border-color: var(--crimson);
     color: var(--silver);
+}
+
+/* =========================================
+   EVENTS PAGE BUTTON NEON FLICKER
+========================================= */
+
+.events-booking-button {
+    animation: old-neon-flicker 3s infinite;
+}
+
+/* Stagger the second button */
+.events-booking-button:nth-of-type(2) {
+    animation-delay: 1.3s;
+}
+
+/* ========================================= */
+/* BOOKING HERO */
+/* ========================================= */
+
+.booking-hero {
+    width: 100%;
+    min-height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            rgba(10, 8, 14, 0.45),
+            rgba(10, 8, 14, 0.65)
+        ),
+        url("../img/booking_hero_banner.png") center/cover no-repeat;
+
+    border-bottom: 1px solid #8f1727;
+}
+
+.booking-hero-content {
+    position: relative;
+    z-index: 1;
+    padding: 35px 20px;
+}
+
+.booking-hero h1 {
+    color: #f2eeee;
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-shadow: 0 0 12px rgba(180, 0, 20, 0.8);
+}
+
+.booking-hero p {
+    color: #ffffff;
+    font-size: clamp(0.8rem, 2vw, 1.2rem);
+    letter-spacing: 3px;
+    margin-top: 12px;
+}
+
+/* =========================================
+   BOOKING PAGE HERO EFFECTS
+========================================= */
+
+.booking-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: 100%;
+    max-width: 100%;
+    min-height: 260px;
+    padding: 55px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* DARK CINEMATIC OVERLAY */
+
+.booking-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(10, 8, 14, 0.30),
+            rgba(10, 8, 14, 0.65)
+        ),
+        radial-gradient(
+            ellipse at center,
+            rgba(115, 35, 55, 0.20),
+            transparent 70%
+        );
+
+    pointer-events: none;
+}
+
+/* HERO CONTENT */
+
+.booking-hero-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+}
+
+/* MAIN HEADING */
+
+.booking-hero h1 {
+    color: var(--silver);
+    font-family: "Capture it", sans-serif;
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+
+    animation: silver-glow 12s ease-in-out infinite;
+}
+
+/* RED DIVIDER */
+
+.booking-hero-divider {
+    width: min(75%, 520px);
+    height: 2px;
+    margin: 0 auto 15px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--crimson),
+        #ff3549,
+        var(--crimson),
+        transparent
+    );
+
+    box-shadow:
+        0 0 6px rgba(220, 25, 45, 0.65),
+        0 0 14px rgba(220, 25, 45, 0.25);
+}
+
+/* SUBTITLE */
+
+.booking-hero p {
+    color: var(--crimson);
+    font-family: "Montserrat", sans-serif;
+    font-size: clamp(0.8rem, 2vw, 1.1rem);
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin: 0;
+
+    animation: red-glow 12s ease-in-out infinite;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 767px) {
+
+    .booking-hero {
+        min-height: 190px;
+        padding: 40px 15px;
+    }
+
+    .booking-hero h1 {
+        font-size: clamp(2rem, 8vw, 3rem);
+        letter-spacing: 1px;
+    }
+
+    .booking-hero p {
+        font-size: 0.75rem;
+        letter-spacing: 2px;
+    }
+
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .booking-hero h1,
+    .booking-hero p {
+        animation: none;
+    }
+
+}
+
+/* =========================================
+   BOOKING PAGE - INQUIRY SECTION
+========================================= */
+
+.booking-inquiry-section {
+    position: relative;
+    overflow: hidden;
+    padding: 65px 4%;
+    background:
+        radial-gradient(
+            ellipse at 20% 50%,
+            rgba(95, 24, 45, 0.20),
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            rgba(12, 10, 17, 0.98),
+            rgba(28, 15, 25, 0.96),
+            rgba(10, 9, 14, 0.98)
+        );
+    border-top: 1px solid rgba(180, 25, 45, 0.45);
+    border-bottom: 1px solid rgba(180, 25, 45, 0.45);
+}
+
+/* SUBTLE RED ATMOSPHERIC GLOW */
+
+.booking-inquiry-section::before {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    top: 10%;
+    left: -220px;
+    border-radius: 50%;
+    background: rgba(130, 20, 40, 0.12);
+    filter: blur(85px);
+    pointer-events: none;
+}
+
+/* LEFT INTRODUCTION */
+
+.booking-inquiry-intro {
+    position: relative;
+    z-index: 1;
+    padding: 30px;
+}
+
+.booking-inquiry-intro h2 {
+    color: #e5e0e0;
+    font-family: "Capture it", sans-serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    letter-spacing: 2px;
+    text-shadow:
+        0 0 8px rgba(190, 20, 40, 0.65),
+        0 0 20px rgba(150, 15, 35, 0.3);
+    margin-bottom: 25px;
+}
+
+.booking-inquiry-intro p {
+    color: #d2caca;
+    font-family: "Montserrat", sans-serif;
+    font-size: 1rem;
+    line-height: 1.9;
+    max-width: 480px;
+}
+
+/* FORM CONTAINER */
+
+.booking-inquiry-form {
+    position: relative;
+    z-index: 1;
+    padding: 30px;
+    background: rgba(8, 8, 12, 0.88);
+    border: 1px solid rgba(190, 30, 50, 0.75);
+    border-radius: 8px;
+    box-shadow:
+        0 0 10px rgba(190, 20, 40, 0.25),
+        0 0 25px rgba(120, 10, 30, 0.16),
+        inset 0 0 18px rgba(120, 10, 30, 0.08);
+}
+
+/* FORM LABELS */
+
+.booking-inquiry-form label {
+    display: block;
+    color: #e8e1e1;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.booking-inquiry-form label span {
+    color: #e5394f;
+}
+
+/* INPUTS AND SELECTS */
+
+.booking-inquiry-form input:not([type="checkbox"]),
+.booking-inquiry-form select,
+.booking-inquiry-form textarea {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    color: #f1eeee;
+    background: rgba(24, 21, 27, 0.95);
+    border: 1px solid rgba(145, 45, 60, 0.65);
+    border-radius: 4px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.85rem;
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+.booking-inquiry-form input::placeholder,
+.booking-inquiry-form textarea::placeholder {
+    color: #969097;
+    opacity: 1;
+}
+
+/* INPUT FOCUS EFFECT */
+
+.booking-inquiry-form input:focus,
+.booking-inquiry-form select:focus,
+.booking-inquiry-form textarea:focus {
+    outline: none;
+    border-color: #d52c43;
+    background: #171219;
+    box-shadow:
+        0 0 6px rgba(210, 35, 60, 0.55),
+        0 0 13px rgba(170, 20, 40, 0.2);
+}
+
+/* DROPDOWN OPTIONS */
+
+.booking-inquiry-form select option {
+    color: #ffffff;
+    background: #171219;
+}
+
+/* SERVICE CHECKBOXES */
+
+.booking-service-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+    padding: 14px;
+    background: rgba(24, 21, 27, 0.75);
+    border: 1px solid rgba(145, 45, 60, 0.5);
+    border-radius: 4px;
+}
+
+.booking-service-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 0.78rem;
+    cursor: pointer;
+}
+
+.booking-service-options input[type="checkbox"] {
+    accent-color: #c9253c;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+/* SUBMIT BUTTON */
+
+.booking-submit-button {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 14px 28px;
+    color: #ffffff;
+    background: linear-gradient(
+        135deg,
+        #741222,
+        #c5253c,
+        #741222
+    );
+    border: 1px solid #d83a50;
+    border-radius: 4px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    cursor: pointer;
+    box-shadow:
+        0 0 8px rgba(190, 20, 40, 0.45),
+        0 0 18px rgba(150, 15, 35, 0.2);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+.booking-submit-button:hover {
+    color: #ffffff;
+    background: linear-gradient(
+        135deg,
+        #a51b32,
+        #e3344e,
+        #a51b32
+    );
+    box-shadow:
+        0 0 10px rgba(230, 40, 65, 0.75),
+        0 0 24px rgba(190, 20, 45, 0.4);
+    transform: translateY(-2px);
+}
+
+.booking-submit-button:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 991px) {
+
+    .booking-inquiry-section {
+        padding: 45px 18px;
+    }
+
+    .booking-inquiry-intro {
+        padding: 15px 10px;
+        text-align: center;
+    }
+
+    .booking-inquiry-intro p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+}
+
+@media (max-width: 575px) {
+
+    .booking-inquiry-section {
+        padding: 35px 12px;
+    }
+
+    .booking-inquiry-form {
+        padding: 20px 15px;
+    }
+
+    .booking-service-options {
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .booking-submit-button {
+        width: 100%;
+        padding: 13px 10px;
+        font-size: 0.75rem;
+    }
+
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .booking-inquiry-form input,
+    .booking-inquiry-form select,
+    .booking-inquiry-form textarea,
+    .booking-submit-button {
+        transition: none;
+    }
+
+}
+
+
+/* ==========================================
+   SCARECROW PRODUCTIONS
+   HOMEPAGE FOOTER ONLY
+========================================== */
+
+.home-footer {
+    /* Keep homepage footer styling separate */
+}
+
+
+/* ==========================================
+   MASTER FOOTER
+   ALL OTHER WEBSITE PAGES
+========================================== */
+
+.site-footer:not(.home-footer) {
+    padding: 22px 5% 12px;
+    background-color: rgba(17, 16, 20, 0.92);
+    color: var(--silver);
+    text-align: left;
+}
+
+.site-footer:not(.home-footer) .footer-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    width: min(1200px, 100%);
+    margin: 0 auto;
+}
+
+.site-footer:not(.home-footer) .footer-brand {
+    flex: 1;
+    text-align: left;
+}
+
+.site-footer:not(.home-footer) .footer-brand h2 {
+    margin-bottom: 5px;
+    color: var(--silver);
+    font-size: 23px;
+    letter-spacing: 1px;
+}
+
+.site-footer:not(.home-footer) .footer-brand p {
+    margin: 0;
+    color: var(--silver);
+    font-size: 12px;
+}
+
+.site-footer:not(.home-footer) .footer-center {
+    flex: 2;
+    text-align: center;
+}
+
+.site-footer:not(.home-footer) .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    margin: 0;
+}
+
+.site-footer:not(.home-footer) .footer-links a {
+    color: var(--silver);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+.site-footer:not(.home-footer) .footer-links a:hover {
+    color: var(--crimson);
+}
+
+.site-footer:not(.home-footer) .footer-divider {
+    width: 1px;
+    min-height: 65px;
+    background-color: rgba(208, 205, 208, 0.5);
+}
+
+.site-footer:not(.home-footer) .footer-bottom {
+    width: 100%;
+    margin: 15px auto 0;
+    padding-top: 10px;
+    border-top: 1px solid rgba(208, 205, 208, 0.18);
+    text-align: center;
+}
+
+.site-footer:not(.home-footer) .footer-bottom p {
+    margin: 0;
+    color: rgba(208, 205, 208, 0.75);
+    font-size: 10px;
+}
+
+.site-footer:not(.home-footer) .footer-social {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.site-footer:not(.home-footer) .footer-social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--silver);
+    border-radius: 4px;
+    color: var(--silver);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.site-footer:not(.home-footer) .footer-social a svg {
+    width: 21px;
+    height: 21px;
+    display: block;
+}
+
+.site-footer:not(.home-footer) .footer-social a:hover {
+    background-color: var(--crimson);
+    border-color: var(--crimson);
+    color: var(--silver);
+}
+
+
+/* MASTER FOOTER RESPONSIVE */
+
+@media (max-width: 991px) {
+
+    .site-footer:not(.home-footer) .footer-main {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .site-footer:not(.home-footer) .footer-brand,
+    .site-footer:not(.home-footer) .footer-center,
+    .site-footer:not(.home-footer) .footer-social {
+        flex: 1 1 100%;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .site-footer:not(.home-footer) .footer-divider {
+        display: none;
+    }
+
+}
+
+@media (max-width: 767px) {
+
+    .site-footer:not(.home-footer) .footer-main {
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        text-align: center;
+    }
+
+    .site-footer:not(.home-footer) .footer-brand,
+    .site-footer:not(.home-footer) .footer-center,
+    .site-footer:not(.home-footer) .footer-social {
+        width: 100%;
+    }
+
+    .site-footer:not(.home-footer) .footer-links {
+        justify-content: center;
+        gap: 12px 18px;
+    }
+
+    .site-footer:not(.home-footer) .footer-social {
+        justify-content: center;
+    }
+
+}
+
+
+/* =========================================
+   MASTER BOTTOM SECTION
+   ALL PAGES EXCEPT HOMEPAGE
+========================================= */
+
+.master-cta,
+.master-features {
+    width: 100%;
+    color: var(--silver);
+}
+
+/* CALL TO ACTION */
+
+.master-cta {
+    padding: 55px 5%;
+    background:
+        linear-gradient(rgba(17, 16, 20, 0.94), rgba(17, 16, 20, 0.96));
+    border-top: 1px solid rgba(139, 16, 28, 0.65);
+    text-align: center;
+}
+
+.master-cta-content {
+    width: min(1100px, 100%);
+    margin: 0 auto;
+}
+
+.master-cta-content h2 {
+    margin-bottom: 25px;
+    color: var(--silver);
+    font-size: clamp(24px, 3.5vw, 38px);
+    letter-spacing: 2px;
+    line-height: 1.3;
+}
+
+.master-cta-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.master-cta-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 180px;
+    padding: 14px 22px;
+    border: 1px solid var(--crimson);
+    background-color: var(--crimson);
+    color: var(--silver);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease,
+                color 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.master-cta-button:hover,
+.master-cta-button:focus-visible {
+    border-color: var(--silver);
+    background-color: transparent;
+    color: var(--silver);
+}
+
+/* FEATURE STRIP */
+
+.master-features {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    padding: 30px 5%;
+    background-color: rgba(17, 16, 20, 0.98);
+    border-top: 1px solid rgba(208, 205, 208, 0.18);
+    border-bottom: 1px solid rgba(208, 205, 208, 0.18);
+}
+
+.master-feature {
+    padding: 12px 18px;
+    text-align: center;
+}
+
+.master-feature + .master-feature {
+    border-left: 1px solid rgba(208, 205, 208, 0.25);
+}
+
+.master-feature h3 {
+    margin-bottom: 8px;
+    color: var(--silver);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.master-feature p {
+    margin: 0;
+    color: rgba(208, 205, 208, 0.72);
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    line-height: 1.6;
+}
+
+/* TABLET */
+
+@media (max-width: 991px) {
+    .master-features {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 20px;
+    }
+
+    .master-feature:nth-child(3) {
+        border-left: none;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .master-cta {
+        padding: 42px 18px;
+    }
+
+    .master-cta-content h2 {
+        margin-bottom: 22px;
+        font-size: 25px;
+    }
+
+    .master-cta-buttons {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .master-cta-button {
+        width: min(100%, 300px);
+    }
+
+    .master-features {
+        grid-template-columns: 1fr;
+        padding: 20px 18px;
+        row-gap: 0;
+    }
+
+    .master-feature {
+        padding: 20px 10px;
+    }
+
+    .master-feature + .master-feature {
+        border-top: 1px solid rgba(208, 205, 208, 0.18);
+        border-left: none;
+    }
+}
+
+/* =========================================
+   EXPERIENCE PAGE AGE AND LIABILITY NOTICE
+========================================= */
+
+.experience-age-policy {
+    padding: 34px 20px;
+    background-color: rgba(17, 16, 20, 0.90);
+    border-top: 1px solid var(--burgundy);
+    border-bottom: 1px solid var(--burgundy);
+}
+
+.age-policy-heading {
+    margin-bottom: 14px;
+    color: var(--silver);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.age-policy-description {
+    max-width: 900px;
+    margin: 0 auto 14px;
+    color: var(--silver);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* DARK CARNAVAL NOTICE */
+
+.experience-age-policy .dark-carnaval-age-notice {
+    max-width: 900px;
+    margin: 22px auto 0;
+    padding: 18px 20px;
+    border: 2px solid var(--crimson);
+    background-color: rgba(139, 16, 28, 0.16);
+    text-align: center;
+}
+
+.experience-age-policy .age-notice-label {
+    margin-bottom: 8px;
+    color: var(--silver);
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.experience-age-policy .age-notice-description {
+    margin: 0;
+    color: var(--silver);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* GUEST SAFETY AND LIABILITY */
+
+.experience-waiver {
+    padding: 28px 20px 34px;
+    background-color: rgba(17, 16, 20, 0.82);
+}
+
+.waiver-details {
+    max-width: 1000px;
+    margin: 0 auto;
+    border: 1px solid var(--burgundy);
+    background-color: rgba(39, 36, 51, 0.55);
+}
+
+.waiver-details summary {
+    padding: 16px 20px;
+    color: var(--silver);
+    font-family: "Montserrat", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.6;
+    text-align: center;
+    cursor: pointer;
+}
+
+.waiver-details summary:hover,
+.waiver-details summary:focus-visible {
+    color: var(--silver);
+    background-color: rgba(139, 16, 28, 0.20);
+}
+
+.waiver-content {
+    padding: 8px 24px 22px;
+    border-top: 1px solid rgba(208, 205, 208, 0.20);
+}
+
+.waiver-content h3 {
+    margin: 18px 0 8px;
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+.waiver-content p {
+    margin: 0 0 12px;
+    color: var(--silver);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+    .experience-age-policy {
+        padding: 28px 16px;
+    }
+
+    .age-policy-description,
+    .experience-age-policy .age-notice-description,
+    .waiver-content p {
+        font-size: 13px;
+    }
+
+    .experience-age-policy .dark-carnaval-age-notice {
+        padding: 15px 12px;
+    }
+
+    .experience-waiver {
+        padding: 22px 14px 28px;
+    }
+
+    .waiver-content {
+        padding: 8px 15px 18px;
+    }
+}
+
+/* =========================================
+   EVENTS PAGE
+   MATCH EXPERIENCE PAGE AGE / LIABILITY SPACING
+========================================= */
+
+.events-page {
+    padding-bottom: 0;
+}
+
+/* GUEST SAFETY IS A SEPARATE SECTION */
+.events-page > .experience-waiver {
+    margin-top: 55px;
+}
+
+/* MOBILE */
+@media (max-width: 767px) {
+
+    .events-page > .experience-waiver {
+        margin-top: 35px;
+    }
+
+}
+
+/* EVENTS AGE RECOMMENDATION FULL WIDTH */
+
+.events-page > .experience-age-policy {
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+    box-sizing: border-box;
+}
+
+/* KEEP THE CONTENT CENTERED */
+
+.events-page > .experience-age-policy > * {
+    max-width: 1160px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+    .events-page > .experience-age-policy {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   EVENTS HERO TRANSITION
+========================================= */
+
+.events-transition {
+    position: relative;
+    width: 100%;
+    padding: 35px 20px;
+    text-align: center;
+    background: rgba(17, 16, 20, 0.88);
+    overflow: hidden;
+}
+
+.events-transition-line {
+    width: 85%;
+    max-width: 1100px;
+    height: 1px;
+    margin: 0 auto;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--crimson),
+        var(--neon-red),
+        var(--crimson),
+        transparent
+    );
+    box-shadow: 0 0 8px rgba(230, 0, 18, 0.45);
+}
+
+.events-transition h2 {
+    margin: 22px 0 10px;
+    color: var(--neon-red);
+    font-size: clamp(22px, 3vw, 34px);
+    letter-spacing: 3px;
+}
+
+.events-transition p {
+    margin: 0 0 22px;
+    color: var(--silver);
+    font-size: 12px;
+    letter-spacing: 2px;
+    line-height: 1.7;
+}
+
+@media (max-width: 767px) {
+    .events-transition {
+        padding: 28px 15px;
+    }
+
+    .events-transition p {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+}
+
+/* =========================================
+   EVENTS PAGE REDESIGN: HERO + WEATHER
+========================================= */
+
+.events-hero {
+    position: relative;
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 75px 20px 65px;
+
+    background:
+        linear-gradient(
+            rgba(17,16,20,.45),
+            rgba(17,16,20,.88)
+        ),
+        url("../img/corn_field_background.png")
+        center center / cover no-repeat;
+}
+
+.events-hero-inner {
+    position: relative;
+    z-index: 1;
+}
+
+.events-hero-eyebrow {
+    color: var(--silver);
+    font: 700 .72rem 'Montserrat', sans-serif;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+.events-hero h1 {
+    font-size: clamp(3.2rem, 8vw, 6.2rem);
+    line-height: 1;
+    margin: 0 0 12px;
+    letter-spacing: 4px;
+}
+
+.events-hero .events-hero-subtitle {
+    color: var(--silver);
+    font: 800 clamp(.78rem,1.5vw,1rem)
+          'Montserrat', sans-serif;
+    letter-spacing: 4px;
+    margin: 0;
+}
+
+.events-hero-divider {
+    width: min(390px,70%);
+    height: 1px;
+    margin: 30px auto 23px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(230,0,18,.95),
+            transparent
+        );
+
+    box-shadow: 0 0 14px rgba(230,0,18,.65);
+}
+
+.events-hero h2 {
+    color: #eee9ec;
+    font-size: clamp(1.5rem,3.2vw,2.5rem);
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 16px rgba(139,16,28,.45);
+}
+
+.events-hero .events-hero-tagline {
+    color: #c9c3c8;
+    font: 700 .72rem/1.8 'Montserrat', sans-serif;
+    letter-spacing: 2px;
+    margin: 0 auto;
+    max-width: 760px;
+}
+
+
+/* WEATHER */
+
+.events-weather-section {
+    padding-top: 55px;
+    padding-bottom: 42px;
+}
+
+.events-weather-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 20px;
+}
+
+.events-weather-card {
+    min-height: 160px;
+    padding: 25px 22px;
+    text-align: center;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(39,36,51,.94),
+            rgba(17,16,20,.96)
+        );
+
+    border: 1px solid rgba(208,205,208,.28);
+
+    box-shadow:
+        inset 0 0 24px rgba(0,0,0,.22),
+        0 10px 25px rgba(0,0,0,.2);
+}
+
+.events-weather-card h3 {
+    color: var(--silver);
+    font: 800 1.25rem 'Montserrat', sans-serif;
+    letter-spacing: 1.5px;
+    margin: 12px 0;
+}
+
+.events-weather-card .weather-pending {
+    color: #c66a76;
+    font: 700 .68rem 'Montserrat', sans-serif;
+    letter-spacing: 1.4px;
+    margin: 0;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+
+    .events-hero {
+        min-height: 390px;
+        padding: 55px 14px 45px;
+        background-position: center;
+    }
+
+    .events-hero-eyebrow {
+        letter-spacing: 2.5px;
+        font-size: .62rem;
+    }
+
+    .events-hero .events-hero-subtitle {
+        letter-spacing: 2px;
+    }
+
+    .events-hero .events-hero-tagline {
+        font-size: .62rem;
+        letter-spacing: 1.2px;
+    }
+
+    .events-weather-section {
+        padding-top: 38px;
+    }
+
+    .events-weather-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .events-weather-card {
+        min-height: 135px;
+    }
+
+}
+
+
+/* ========================================
+   EXPERIENCE PAGE HERO
+   MATCHES THE EVENTS PAGE CINEMATIC HERO
+======================================== */
+
+.experience-page-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 440px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 72px 18px 58px;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(12,10,16,.52),
+            rgba(12,10,16,.78) 72%,
+            #111014
+        ),
+        url('../img/corn_field_background.png')
+        center 48% / cover no-repeat;
+
+    border-bottom: 1px solid rgba(139,16,28,.55);
+    box-shadow: 0 18px 38px rgba(0,0,0,.42);
+}
+
+.experience-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.experience-hero-eyebrow {
+    color: var(--silver);
+    font: 700 .72rem 'Montserrat', sans-serif;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+.experience-hero-content h1 {
+    color: #F04452;
+    font-size: clamp(3.2rem, 8vw, 6.2rem);
+    line-height: 1;
+    letter-spacing: 4px;
+    margin: 0 0 12px;
+    animation: none !important;
+
+    text-shadow:
+        0 0 5px #F04452,
+        0 0 14px #DC0019,
+        0 0 28px #B40014;
+}
+
+.experience-hero-content .experience-hero-subtitle {
+    color: var(--silver);
+    font: 800 clamp(.78rem, 1.5vw, 1rem)
+          'Montserrat', sans-serif;
+    letter-spacing: 4px;
+    margin: 0;
+}
+
+.experience-hero-divider {
+    width: min(390px, 70%);
+    height: 1px;
+    margin: 30px auto 23px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(230,0,18,.95),
+            transparent
+        );
+
+    box-shadow: 0 0 14px rgba(230,0,18,.65);
+}
+
+.experience-hero-content h2 {
+    color: #eee9ec;
+    font-size: clamp(1.35rem, 3vw, 2.3rem);
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 16px rgba(139,16,28,.45);
+}
+
+.experience-hero-content .experience-hero-tagline {
+    color: #c9c3c8;
+    font: 700 .72rem/1.8 'Montserrat', sans-serif;
+    letter-spacing: 2px;
+    margin: 0 auto;
+    max-width: 760px;
+}
+
+
+/* ========================================
+   EXPERIENCE HERO MOBILE
+======================================== */
+
+@media (max-width: 767px) {
+
+    .experience-page-hero {
+        min-height: 390px;
+        padding: 55px 14px 45px;
+        background-position: center;
+    }
+
+    .experience-hero-eyebrow {
+        letter-spacing: 2.5px;
+        font-size: .62rem;
+    }
+
+    .experience-hero-content .experience-hero-subtitle {
+        letter-spacing: 2px;
+    }
+
+    .experience-hero-content h2 {
+        letter-spacing: 1.3px;
+    }
+
+    .experience-hero-content .experience-hero-tagline {
+        font-size: .62rem;
+        letter-spacing: 1.2px;
+    }
+
+}
+
+
+/* =========================================
+   UPCOMING EVENTS: EVENT CARDS
+========================================= */
+
+.upcoming-events-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 28px;
+}
+
+.upcoming-event-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: linear-gradient(
+        145deg,
+        rgba(39,36,51,.97),
+        rgba(17,16,20,.98)
+    );
+    border: 1px solid rgba(208,205,208,.24);
+    box-shadow: 0 12px 28px rgba(0,0,0,.32);
+    transition: .25s ease;
+}
+
+.upcoming-event-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(230,0,18,.72);
+    box-shadow: 0 0 18px rgba(139,16,28,.25);
+}
+
+.upcoming-event-image-wrap {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #17131b;
+}
+
+.upcoming-event-image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform .45s ease;
+}
+
+.upcoming-event-card:hover .upcoming-event-image {
+    transform: scale(1.045);
+}
+
+.upcoming-event-featured {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 7px 11px;
+    color: #fff;
+    background: #8b101c;
+    font: 800 .65rem 'Montserrat', sans-serif;
+    letter-spacing: 1.4px;
+}
+
+.upcoming-event-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 21px 20px 22px;
+}
+
+.upcoming-event-content h3 {
+    color: var(--silver);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.12rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin: 0 0 13px;
+}
+
+.upcoming-event-meta {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 15px;
+    color: #c9c3c8;
+    font: 600 .75rem/1.55 'Montserrat', sans-serif;
+}
+
+.upcoming-event-meta span {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+}
+
+.upcoming-event-meta i {
+    color: #e04452;
+}
+
+.upcoming-event-description {
+    color: #c9c3c8;
+    font: 400 .82rem/1.75 'Montserrat', sans-serif;
+    margin-bottom: 20px;
+}
+
+.upcoming-event-actions {
+    margin-top: auto;
+}
+
+.upcoming-event-button {
+    display: flex;
+    width: 100%;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 15px;
+    color: #fff !important;
+    background: linear-gradient(135deg, #8b101c, #570b14);
+    border: 1px solid rgba(230,0,18,.65);
+    text-decoration: none;
+    font: 800 .7rem 'Montserrat', sans-serif;
+    letter-spacing: 1.5px;
+    text-align: center;
+}
+
+.upcoming-event-button:hover {
+    background: #b51224;
+    box-shadow: 0 0 16px rgba(230,0,18,.35);
+}
+
+.upcoming-event-button.is-disabled {
+    opacity: .55;
+    pointer-events: none;
+}
+
+.upcoming-events-grid .no-upcoming-events {
+    grid-column: 1 / -1;
+    width: 100%;
+}
+
+/* TABLET */
+
+@media (max-width: 991px) {
+    .upcoming-events-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 575px) {
+    .upcoming-events-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .upcoming-event-content {
+        padding: 18px 16px 20px;
+    }
 }
