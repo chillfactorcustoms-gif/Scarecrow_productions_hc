@@ -230,7 +230,7 @@ h3 {
     font-weight: bold;
     letter-spacing: 1px;
     text-decoration: none;
-    transition: color 0.3s1 ease;
+    transition: color 0.3s ease;
 }
 
 .homepage-main-panels a:hover {
@@ -1151,7 +1151,7 @@ h3 {
     align-items: center;
     justify-content: center;
     min-height: 190px;
-    padding: 40px 20px;
+    padding: 32px 20px;
     background:
         linear-gradient(rgba(17, 16, 20, 0.48), rgba(17, 16, 20, 0.75)),
         url("../img/corn_field_background.png") center 45% / cover no-repeat;
@@ -4547,122 +4547,72 @@ body::before {
 
 
 /* =========================================
-   DARK CHRISTMAS
-   DESKTOP / TABLET / MOBILE
+   DARK CHRISTMAS PAGE
+   MATCH RAVENSVILLE PAGE LAYOUT
 ========================================= */
 
-.dark-christmas-page {
-    padding-bottom: 60px;
-}
-
-
-/* =========================================
-   HERO SECTION
-========================================= */
+/* DARK CHRISTMAS HERO */
 
 .dark-christmas-hero {
-    position: relative;
-    min-height: 570px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    text-align: center;
-
-    background:
-        radial-gradient(
-            ellipse at center,
-            rgba(90, 110, 130, 0.18),
-            transparent 65%
-        ),
-        linear-gradient(
-            180deg,
-            #111923 0%,
-            #17151b 55%,
-            #09090c 100%
-        );
-
-    border-bottom: 1px solid rgba(139, 16, 28, 0.65);
+    padding: 40px 5%;
+    background-color: rgba(17, 16, 20, 0.88);
+    border-bottom: 1px solid rgba(139, 16, 28, 0.55);
 }
 
-.dark-christmas-hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-
-    background:
-        radial-gradient(
-            circle at 20% 20%,
-            rgba(190, 210, 225, 0.12),
-            transparent 25%
-        ),
-        radial-gradient(
-            circle at 80% 70%,
-            rgba(139, 16, 28, 0.12),
-            transparent 30%
-        );
-
-    animation: dark-christmas-atmosphere 10s ease-in-out infinite alternate;
-}
-
-.dark-christmas-hero-overlay {
-    position: absolute;
-    inset: 0;
-
-    background:
-        linear-gradient(
-            rgba(0, 0, 0, 0.12),
-            rgba(0, 0, 0, 0.65)
-        );
-
-    pointer-events: none;
+.dark-christmas-main-image {
+    display: block;
+    width: 100%;
+    max-height: 340px;
+    object-fit: cover;
+    border: 1px solid rgba(170, 195, 215, 0.3);
+    box-shadow: 0 0 18px rgba(139, 16, 28, 0.25);
 }
 
 .dark-christmas-hero-content {
-    position: relative;
-    z-index: 2;
-    max-width: 900px;
-    padding: 75px 20px;
+    text-align: center;
 }
 
 .dark-christmas-eyebrow,
 .dark-christmas-section-label {
+    margin-bottom: 18px;
     color: var(--crimson);
     font-family: "Montserrat", sans-serif;
     font-size: 0.8rem;
     font-weight: 800;
-    letter-spacing: 4px;
-    margin-bottom: 18px;
+    letter-spacing: 3px;
 }
 
-.dark-christmas-hero h1 {
-    font-size: clamp(3.5rem, 9vw, 7rem);
-    line-height: 1.1;
-    margin-bottom: 15px;
+.dark-christmas-hero-content h1 {
+    margin-bottom: 8px;
+    color: var(--silver);
+    font-size: clamp(32px, 4vw, 48px);
+    letter-spacing: 2px;
+}
+
+.dark-christmas-hero-content h2 {
+    margin-bottom: 18px;
+    color: #b8c8d5;
+    font-family: "Montserrat", sans-serif;
+    font-size: clamp(15px, 2vw, 19px);
+    font-weight: 700;
+    letter-spacing: 3px;
 }
 
 .dark-christmas-divider {
-    width: 140px;
+    width: 100%;
+    max-width: 400px;
     height: 2px;
-    margin: 22px auto;
-    background: var(--crimson);
-    box-shadow: 0 0 12px rgba(220, 25, 45, 0.7);
+    margin: 18px auto;
+    background-color: var(--crimson);
+    box-shadow: 0 0 12px rgba(220, 25, 45, 0.5);
 }
 
-.dark-christmas-hero h2 {
-    color: #b8c8d5;
-    font-family: "Montserrat", sans-serif;
-    font-size: clamp(1rem, 3vw, 1.5rem);
-    font-weight: 800;
-    letter-spacing: 5px;
-}
-
-.dark-christmas-hero-content > p:not(.dark-christmas-eyebrow) {
+.dark-christmas-hero-description {
     max-width: 650px;
-    margin: 24px auto;
+    margin: 0 auto 22px;
     color: var(--silver);
     font-family: "Montserrat", sans-serif;
-    font-size: 1rem;
+    font-size: 15px;
     line-height: 1.9;
 }
 
@@ -4670,96 +4620,88 @@ body::before {
 .dark-christmas-coming-label {
     display: inline-block;
     padding: 12px 28px;
-    background: var(--crimson);
+    background-color: var(--crimson);
     color: #fff;
     font-family: "Montserrat", sans-serif;
-    font-size: 0.85rem;
+    font-size: 12px;
     font-weight: 800;
-    letter-spacing: 3px;
+    letter-spacing: 2px;
     box-shadow: 0 0 18px rgba(139, 16, 28, 0.35);
 }
 
 
-/* =========================================
-   INTRODUCTION
-========================================= */
+/* INTRODUCTION */
 
 .dark-christmas-intro {
-    max-width: 900px;
-    padding-top: 75px;
-    padding-bottom: 65px;
+    padding: 50px 20px;
+    background-color: rgba(17, 16, 20, 0.85);
+    border-top: 1px solid rgba(170, 195, 215, 0.16);
     text-align: center;
+}
+
+.dark-christmas-intro .container {
+    max-width: 1100px;
 }
 
 .dark-christmas-intro h2,
 .dark-christmas-story h2,
 .dark-christmas-gallery h2,
 .dark-christmas-coming h2 {
+    margin-bottom: 20px;
     color: var(--silver);
     font-family: "Capture it", sans-serif;
-    font-size: clamp(1.8rem, 4vw, 2.7rem);
-    margin-bottom: 22px;
+    font-size: clamp(25px, 3vw, 34px);
+    letter-spacing: 2px;
 }
 
-.dark-christmas-intro > p:last-child {
+.dark-christmas-intro > .container > p:last-child {
+    max-width: 850px;
+    margin: 0 auto;
     color: var(--silver);
     font-family: "Montserrat", sans-serif;
-    font-size: 0.95rem;
-    line-height: 2;
+    font-size: 16px;
+    line-height: 1.9;
     white-space: pre-line;
 }
 
 
-/* =========================================
-   STORY SECTION
-========================================= */
+/* THE STORY */
 
 .dark-christmas-story {
-    padding: 75px 20px;
-
-    background:
-        linear-gradient(
-            rgba(10, 13, 18, 0.96),
-            rgba(17, 16, 20, 0.96)
-        );
-
-    border-top: 1px solid rgba(139, 16, 28, 0.45);
-    border-bottom: 1px solid rgba(139, 16, 28, 0.45);
+    padding: 35px 5%;
+    background-color: rgba(17, 16, 20, 0.92);
+    border-top: 1px solid rgba(139, 16, 28, 0.35);
 }
 
 .dark-christmas-story-content {
-    max-width: 850px;
+    max-width: 1100px;
     margin: 0 auto;
-    padding: 35px;
-
-    background: rgba(0, 0, 0, 0.28);
+    padding: 30px;
+    background-color: rgba(10, 13, 18, 0.72);
+    border: 1px solid rgba(170, 195, 215, 0.2);
     border-left: 3px solid var(--crimson);
-
-    box-shadow: 0 0 25px rgba(0, 0, 0, 0.35);
 }
 
 .dark-christmas-story h2 {
-    margin-bottom: 28px;
+    margin-bottom: 20px;
 }
 
 .dark-christmas-construction {
-    padding: 35px 25px;
-    text-align: center;
-    background: rgba(25, 34, 44, 0.45);
+    padding: 30px 25px;
+    background-color: rgba(25, 34, 44, 0.45);
     border: 1px solid rgba(170, 195, 215, 0.25);
+    text-align: center;
 }
 
 .dark-christmas-warning-icon {
-    width: 42px;
-    height: 42px;
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 42px;
+    height: 42px;
     margin: 0 auto 20px;
-
     border: 2px solid var(--crimson);
     border-radius: 50%;
-
     color: var(--crimson);
     font-family: "Montserrat", sans-serif;
     font-size: 1.5rem;
@@ -4767,18 +4709,20 @@ body::before {
 }
 
 .dark-christmas-construction h3 {
+    margin-bottom: 20px;
     color: #b8c8d5;
     font-family: "Montserrat", sans-serif;
     font-size: 1rem;
     font-weight: 800;
-    letter-spacing: 3px;
-    margin-bottom: 20px;
+    letter-spacing: 2px;
 }
 
 .dark-christmas-construction p {
+    max-width: 850px;
+    margin: 0 auto;
     color: var(--silver);
     font-family: "Montserrat", sans-serif;
-    font-size: 0.9rem;
+    font-size: 14px;
     line-height: 1.9;
     white-space: pre-line;
 }
@@ -4788,60 +4732,58 @@ body::before {
     margin-top: 15px;
     color: var(--crimson);
     font-family: "Montserrat", sans-serif;
-    font-size: 0.75rem;
+    font-size: 11px;
     font-weight: 800;
     letter-spacing: 2px;
 }
 
 
-/* =========================================
-   GALLERY
-========================================= */
+/* THREE-PHOTO GALLERY */
 
 .dark-christmas-gallery {
-    padding-top: 75px;
-    padding-bottom: 65px;
+    padding: 40px 5%;
+    background-color: rgba(17, 16, 20, 0.88);
+    text-align: center;
 }
 
 .dark-christmas-gallery-heading {
+    margin-bottom: 30px;
     text-align: center;
-    margin-bottom: 35px;
 }
 
 .dark-christmas-gallery-heading > p:last-child {
     color: var(--silver);
     font-family: "Montserrat", sans-serif;
-    font-size: 0.9rem;
+    font-size: 14px;
 }
 
 .dark-christmas-gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 22px;
+}
+
+.dark-christmas-gallery-grid > div {
+    min-width: 0;
 }
 
 .dark-christmas-photo {
     position: relative;
-    min-height: 260px;
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: center;
+    width: 100%;
+    min-height: 260px;
     padding: 20px;
     overflow: hidden;
-
     background:
         linear-gradient(
             145deg,
             rgba(80, 100, 120, 0.2),
             rgba(10, 12, 17, 0.95)
         );
-
     border: 1px solid rgba(170, 195, 215, 0.3);
-
-    transition:
-        transform 0.4s ease,
-        border-color 0.4s ease,
-        box-shadow 0.4s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .dark-christmas-photo span {
@@ -4849,49 +4791,45 @@ body::before {
     z-index: 1;
     color: var(--silver);
     font-family: "Montserrat", sans-serif;
-    font-size: 0.8rem;
+    font-size: 12px;
     font-weight: 800;
     letter-spacing: 2px;
     text-align: center;
 }
 
 .dark-christmas-photo:hover {
-    transform: translateY(-6px);
+    transform: scale(1.02);
     border-color: var(--crimson);
-    box-shadow: 0 0 18px rgba(139, 16, 28, 0.35);
+    box-shadow: 0 0 16px rgba(139, 16, 28, 0.5);
 }
 
 
-/* =========================================
-   COMING SOON
-========================================= */
+/* COMING SOON */
 
 .dark-christmas-coming {
-    max-width: 900px;
-    padding: 55px 25px;
-    text-align: center;
-
-    background: rgba(17, 20, 27, 0.9);
-
+    padding: 45px 20px;
+    background-color: rgba(17, 16, 20, 0.92);
     border-top: 1px solid var(--crimson);
     border-bottom: 1px solid var(--crimson);
-
+    text-align: center;
     animation: dark-christmas-glow 8s ease-in-out infinite;
 }
 
-.dark-christmas-coming > p:not(.dark-christmas-section-label) {
-    max-width: 650px;
-    margin: 0 auto 28px;
+.dark-christmas-coming h2 {
+    margin-bottom: 12px;
+}
+
+.dark-christmas-coming > .container > p:not(.dark-christmas-section-label) {
+    max-width: 750px;
+    margin: 0 auto 22px;
     color: var(--silver);
     font-family: "Montserrat", sans-serif;
-    font-size: 0.9rem;
-    line-height: 1.9;
+    font-size: 14px;
+    line-height: 1.8;
 }
 
 
-/* =========================================
-   ANIMATIONS
-========================================= */
+/* ANIMATIONS */
 
 @keyframes dark-christmas-glow {
     0%, 100% {
@@ -4903,85 +4841,72 @@ body::before {
     }
 }
 
-@keyframes dark-christmas-atmosphere {
-    from {
-        opacity: 0.45;
-        transform: scale(1);
-    }
 
-    to {
-        opacity: 1;
-        transform: scale(1.05);
-    }
-}
-
-
-/* =========================================
-   RETURN LINK
-========================================= */
+/* RETURN LINK */
 
 .dark-christmas-return {
-    padding-top: 45px;
+    padding: 40px 20px;
+    background-color: rgba(17, 16, 20, 0.88);
     text-align: center;
 }
 
 .dark-christmas-return a {
     display: inline-block;
     padding: 13px 25px;
-
     color: var(--silver);
     border: 1px solid var(--crimson);
-
     font-family: "Montserrat", sans-serif;
-    font-size: 0.8rem;
+    font-size: 12px;
     font-weight: 800;
     letter-spacing: 2px;
     text-decoration: none;
-
-    transition:
-        color 0.3s ease,
-        background 0.3s ease,
-        box-shadow 0.3s ease;
+    transition: color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
 }
 
-.dark-christmas-return a:hover {
+.dark-christmas-return a:hover,
+.dark-christmas-return a:focus-visible {
     color: #fff;
-    background: var(--crimson);
+    background-color: var(--crimson);
     box-shadow: 0 0 15px rgba(139, 16, 28, 0.45);
 }
 
 
-/* =========================================
-   MOBILE LAYOUT
-========================================= */
+/* DARK CHRISTMAS MOBILE LAYOUT */
 
 @media (max-width: 767px) {
 
     .dark-christmas-hero {
-        min-height: 480px;
+        padding: 25px 5%;
+        text-align: center;
+    }
+
+    .dark-christmas-main-image {
+        max-height: 260px;
+        object-fit: contain;
     }
 
     .dark-christmas-hero-content {
-        padding: 55px 18px;
+        padding-top: 10px;
+    }
+
+    .dark-christmas-hero-content h1 {
+        font-size: clamp(30px, 8vw, 42px);
+    }
+
+    .dark-christmas-hero-content h2 {
+        letter-spacing: 2px;
     }
 
     .dark-christmas-eyebrow,
     .dark-christmas-section-label {
-        letter-spacing: 2px;
-        font-size: 0.7rem;
-    }
-
-    .dark-christmas-hero h2 {
+        font-size: 11px;
         letter-spacing: 2px;
     }
 
-    .dark-christmas-intro {
-        padding-top: 50px;
-        padding-bottom: 45px;
-    }
-
-    .dark-christmas-story {
-        padding: 45px 15px;
+    .dark-christmas-intro,
+    .dark-christmas-story,
+    .dark-christmas-gallery {
+        padding: 30px 5%;
     }
 
     .dark-christmas-story-content {
@@ -4992,34 +4917,36 @@ body::before {
         padding: 25px 15px;
     }
 
-    .dark-christmas-gallery {
-        padding-top: 50px;
-        padding-bottom: 45px;
+    .dark-christmas-intro > .container > p:last-child,
+    .dark-christmas-construction p {
+        font-size: 14px;
     }
 
     .dark-christmas-gallery-grid {
-        grid-template-columns: 1fr;
-        gap: 15px;
+        row-gap: 15px;
     }
 
     .dark-christmas-photo {
         min-height: 220px;
+        aspect-ratio: 16 / 9;
     }
 
     .dark-christmas-coming {
-        padding: 40px 18px;
+        padding: 35px 18px;
     }
+
+    .dark-christmas-return {
+        padding: 30px 18px;
+    }
+
 }
 
 
-/* =========================================
-   REDUCED MOTION
-========================================= */
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
 
-    .dark-christmas-coming,
-    .dark-christmas-hero::before {
+    .dark-christmas-coming {
         animation: none;
     }
 
@@ -5031,6 +4958,7 @@ body::before {
     .dark-christmas-photo:hover {
         transform: none;
     }
+
 }
 
 /* ========================================= */
@@ -7758,12 +7686,12 @@ MATCH INDEX PAGE HERO BUTTONS
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    min-height: 440px;
+    min-height: 360px;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 72px 18px 58px;
+    padding: 48px 18px 42px;
 
     background:
         linear-gradient(
@@ -8036,3 +7964,371 @@ MATCH INDEX PAGE HERO BUTTONS
         padding: 18px 16px 20px;
     }
 }
+
+/* ================================= */
+/* CONTACT PAGE HERO WIDTH */
+/* ================================= */
+
+.contact-page-hero {
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   CONTACT PAGE FULL-WIDTH HERO FIX
+========================================= */
+
+.contact-page .experience-page-hero {
+    display: flex;
+    width: 100vw;
+    max-width: none;
+    min-height: 370px;
+
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+
+    margin: 0;
+    padding: 60px 20px;
+
+    box-sizing: border-box;
+}
+
+/* ========================================= */
+/* RAVENSVILLE LIABILITY AND SAFETY */
+/* ========================================= */
+
+.ravensville-liability {
+    padding: 65px 0;
+    background: rgba(10, 8, 12, 0.94);
+    border-top: 1px solid rgba(150, 35, 45, 0.45);
+}
+
+.ravensville-liability .container {
+    max-width: 1100px;
+}
+
+.ravensville-liability h2 {
+    margin-bottom: 35px;
+    color: #c7c1c5;
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+.ravensville-liability-content {
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+.ravensville-liability-content h3 {
+    margin: 28px 0 12px;
+    color: #a83b48;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.ravensville-liability-content p {
+    margin-bottom: 16px;
+    color: #c8c3c6;
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+.ravensville-liability-note {
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(150, 35, 45, 0.35);
+    font-weight: 700;
+}
+
+/* MOBILE FORMATTING */
+
+@media (max-width: 767px) {
+
+    .ravensville-liability {
+        padding: 45px 18px;
+    }
+
+    .ravensville-liability h2 {
+        font-size: 1.35rem;
+        line-height: 1.4;
+    }
+
+    .ravensville-liability-content h3 {
+        font-size: 0.9rem;
+    }
+
+    .ravensville-liability-content p {
+        font-size: 0.85rem;
+        line-height: 1.7;
+    }
+
+}
+
+
+/* =========================================
+   RAVENSVILLE PAGE FORMATTING
+========================================= */
+
+
+/* =========================================
+   RAVENSVILLE BOOKING BUTTONS
+========================================= */
+
+.ravensville-booking .experience-action-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 25px auto 18px;
+}
+
+.ravensville-booking .experience-ticket-button,
+.ravensville-booking .ravensville-book-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 180px;
+    min-height: 48px;
+    margin: 0;
+    padding: 14px 22px;
+    border: 1px solid var(--crimson);
+    border-radius: 3px;
+    background-color: var(--crimson);
+    color: var(--silver);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.ravensville-booking .experience-ticket-button:hover,
+.ravensville-booking .experience-ticket-button:focus-visible,
+.ravensville-booking .ravensville-book-button:hover,
+.ravensville-booking .ravensville-book-button:focus-visible {
+    border-color: var(--silver);
+    background-color: transparent;
+    color: var(--silver);
+    outline: none;
+}
+
+
+/* =========================================
+   RAVENSVILLE FEATURE STRIP
+========================================= */
+
+.ravensville-page .experience-features {
+    width: 100%;
+    padding: 30px 5%;
+    background-color: rgba(17, 16, 20, 0.98);
+    border-top: 1px solid rgba(208, 205, 208, 0.18);
+    border-bottom: 1px solid rgba(208, 205, 208, 0.18);
+}
+
+.ravensville-page .experience-features .container {
+    width: 100%;
+    max-width: 1200px;
+    padding: 0;
+}
+
+.ravensville-page .experience-features .row {
+    align-items: center;
+}
+
+.ravensville-page .experience-features h3 {
+    margin-bottom: 8px;
+    color: var(--silver);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.ravensville-page .experience-features p {
+    margin: 0;
+    color: rgba(208, 205, 208, 0.72);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   RAVENSVILLE SHARED FEATURE STRIP
+   MATCH EVENTS PAGE
+========================================= */
+
+.ravensville-page + .experience-features {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 30px 5%;
+    background-color: #111014;
+    background-image: none;
+    border-top: 1px solid rgba(208, 205, 208, 0.15);
+    border-bottom: 1px solid rgba(208, 205, 208, 0.15);
+}
+
+.ravensville-page + .experience-features .container {
+    width: 100%;
+    max-width: 1200px;
+    padding: 0;
+}
+
+.ravensville-page + .experience-features .row {
+    align-items: center;
+    row-gap: 20px;
+}
+
+.ravensville-page + .experience-features .col-6 {
+    padding: 12px 18px;
+}
+
+.ravensville-page + .experience-features .col-lg-3:not(:last-child) {
+    border-right: 1px solid rgba(208, 205, 208, 0.18);
+}
+
+.ravensville-page + .experience-features h3 {
+    margin: 0 0 8px;
+    color: var(--crimson);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.ravensville-page + .experience-features p {
+    margin: 0;
+    color: rgba(208, 205, 208, 0.65);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* TABLET */
+
+@media (max-width: 991px) {
+
+    .ravensville-page + .experience-features .col-lg-3:nth-child(2) {
+        border-right: none;
+    }
+
+    .ravensville-page + .experience-features .col-lg-3:nth-child(1),
+    .ravensville-page + .experience-features .col-lg-3:nth-child(2) {
+        border-bottom: 1px solid rgba(208, 205, 208, 0.18);
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 575px) {
+
+    .ravensville-page + .experience-features {
+        padding: 20px 18px;
+    }
+
+    .ravensville-page + .experience-features .col-6 {
+        border-right: none;
+        border-bottom: 1px solid rgba(208, 205, 208, 0.18);
+    }
+
+    .ravensville-page + .experience-features .col-6:nth-child(3),
+    .ravensville-page + .experience-features .col-6:nth-child(4) {
+        border-bottom: none;
+    }
+
+}
+
+/* =========================================
+   DARK CHRISTMAS SHARED FEATURE STRIP
+   MATCH RAVENSVILLE PAGE
+========================================= */
+
+.dark-christmas-page + .experience-features {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 30px 5%;
+    background-color: #111014;
+    background-image: none;
+    border-top: 1px solid rgba(208, 205, 208, 0.15);
+    border-bottom: 1px solid rgba(208, 205, 208, 0.15);
+}
+
+.dark-christmas-page + .experience-features .container {
+    width: 100%;
+    max-width: 1200px;
+    padding: 0;
+}
+
+.dark-christmas-page + .experience-features .row {
+    align-items: center;
+    row-gap: 20px;
+}
+
+.dark-christmas-page + .experience-features .col-6 {
+    padding: 12px 18px;
+}
+
+.dark-christmas-page + .experience-features .col-lg-3:not(:last-child) {
+    border-right: 1px solid rgba(208, 205, 208, 0.18);
+}
+
+.dark-christmas-page + .experience-features h3 {
+    margin: 0 0 8px;
+    color: var(--crimson);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.dark-christmas-page + .experience-features p {
+    margin: 0;
+    color: rgba(208, 205, 208, 0.65);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+@media (max-width: 991px) {
+
+    .dark-christmas-page + .experience-features .col-lg-3:nth-child(2) {
+        border-right: none;
+    }
+
+    .dark-christmas-page + .experience-features .col-lg-3:nth-child(1),
+    .dark-christmas-page + .experience-features .col-lg-3:nth-child(2) {
+        border-bottom: 1px solid rgba(208, 205, 208, 0.18);
+    }
+
+}
+
+@media (max-width: 575px) {
+
+    .dark-christmas-page + .experience-features {
+        padding: 20px 18px;
+    }
+
+    .dark-christmas-page + .experience-features .col-6 {
+        border-right: none;
+        border-bottom: 1px solid rgba(208, 205, 208, 0.18);
+    }
+
+    .dark-christmas-page + .experience-features .col-6:nth-child(3),
+    .dark-christmas-page + .experience-features .col-6:nth-child(4) {
+        border-bottom: none;
+    }
+
+}
+
