@@ -22,6 +22,18 @@
     <!-- CUSTOM CSS -->
     <link rel="stylesheet" href="css/style.css">
 
+    <!-- CONTACT PAGE HEADER WIDTH -->
+    <style>
+        .contact-page-header,
+        .contact-page-header .main-nav {
+            display: block;
+            width: 100%;
+            max-width: none;
+            margin-left: 0;
+            margin-right: 0;
+        }
+    </style>
+
 </head>
 
 <body>
@@ -30,7 +42,7 @@
     <!-- HEADER AND NAVIGATION -->
     <!-- ================================= -->
 
-    <header>
+    <header class="contact-page-header">
 
         <nav class="navbar navbar-expand-xl navbar-dark main-nav">
 
@@ -79,7 +91,7 @@
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="photography.html">PHOTO BOOTH</a>
+                            <a class="nav-link" href="photo_op.html">PHOTO BOOTH</a>
                         </li>
 
                         <li class="nav-item">
@@ -116,23 +128,20 @@
     <main class="contact-page">
 
         <!-- ================================= -->
-        <!-- PAGE HERO -->
-        <!-- ================================= -->
+<!-- PAGE HERO -->
+<!-- ================================= -->
 
-        <section class="contact-hero">
+<section class="experience-page-hero contact-page-hero">
 
-            <div class="contact-hero-content">
+    <div class="experience-hero-content">
 
-                <p class="contact-eyebrow">SCARECROW PRODUCTIONS</p>
+        <h1>CONTACT US</h1>
 
-                <h1>CONTACT US</h1>
+        <p>HAVE QUESTIONS? WE'D LOVE TO HEAR FROM YOU.</p>
 
-                <p>HAVE QUESTIONS? WE'D LOVE TO HEAR FROM YOU.</p>
+    </div>
 
-            </div>
-
-        </section>
-
+</section>
 
         <!-- ================================= -->
         <!-- ABOUT SCARECROW PRODUCTIONS -->
@@ -332,17 +341,25 @@
 
                         <div class="contact-information-list">
 
+                            <!-- EMAIL -->
                             <div class="contact-information-item">
 
                                 <i class="bi bi-envelope-fill"></i>
 
                                 <div>
                                     <h3>EMAIL</h3>
-                                    <p>CONTACT INFORMATION COMING SOON</p>
+
+                                    <p>
+                                        <a href="mailto:scarecrowproductionshc@gmail.com">
+                                            ScarecrowProductionshc@gmail.com
+                                        </a>
+                                    </p>
+
                                 </div>
 
                             </div>
 
+                            <!-- PHONE -->
                             <div class="contact-information-item">
 
                                 <i class="bi bi-telephone-fill"></i>
@@ -356,6 +373,8 @@
 
                         </div>
 
+
+                        <!-- SOCIAL MEDIA -->
                         <div class="contact-social-section">
 
                             <h3>FOLLOW US</h3>
@@ -367,21 +386,38 @@
 
                             <div class="contact-social-icons">
 
-                                <!-- ADD OFFICIAL SOCIAL LINKS LATER -->
-                                <span class="contact-social-icon"
+                                <!-- FACEBOOK -->
+                                <a class="contact-social-icon"
+                                    href="https://www.facebook.com/profile.php?id=61589249794019"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
                                     aria-label="Facebook">
-                                    <i class="bi bi-facebook"></i>
-                                </span>
 
-                                <span class="contact-social-icon"
-                                    aria-label="Instagram">
-                                    <i class="bi bi-instagram"></i>
-                                </span>
+                                    <i class="bi bi-facebook" aria-hidden="true"></i>
 
-                                <span class="contact-social-icon"
+                                </a>
+
+                                <!-- TIKTOK -->
+                                <a class="contact-social-icon"
+                                    href="https://www.tiktok.com/@halloween.creations?_r=1&amp;_t=ZP-9CNeq0A0bWQ"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="TikTok">
+
+                                    <i class="bi bi-tiktok" aria-hidden="true"></i>
+
+                                </a>
+
+                                <!-- YOUTUBE -->
+                                <a class="contact-social-icon"
+                                    href="https://youtube.com/@scarecrow_productions_hc?si=bdni8QhNyUyqiCbg"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
                                     aria-label="YouTube">
-                                    <i class="bi bi-youtube"></i>
-                                </span>
+
+                                    <i class="bi bi-youtube" aria-hidden="true"></i>
+
+                                </a>
 
                             </div>
 
@@ -578,45 +614,50 @@
     </main>
 
 
-    <!-- ================================= -->
-    <!-- WEBSITE FOOTER -->
-    <!-- ================================= -->
+    <!-- ========================================= -->
+    <!-- ORIGINAL SITE-WIDE FOOTER LAYOUT -->
+    <!-- ========================================= -->
 
     <footer class="site-footer">
 
         <div class="footer-main">
 
-            <!-- BUSINESS NAME AND TAGLINE -->
+            <!-- LEFT: BUSINESS BRANDING -->
             <div class="footer-brand">
 
                 <h2>SCARECROW PRODUCTIONS</h2>
 
-                <p>BRINGING THE FEAR TO YOUR EVENTS</p>
+                <p>
+                    Bringing the Fear to Your Events
+                </p>
 
             </div>
 
 
-            <!-- FOOTER DIVIDER -->
+            <!-- VERTICAL DIVIDER -->
             <div class="footer-divider"></div>
 
 
-            <!-- FOOTER LINKS AND COPYRIGHT -->
+            <!-- CENTER: FOOTER LINKS AND COPYRIGHT -->
             <div class="footer-center">
 
-                <div class="footer-links">
+                <nav class="footer-links">
 
                     <a href="index.html">HOME</a>
+
                     <a href="events.html">EVENTS</a>
+
                     <a href="booking.html">BOOKING</a>
+
                     <a href="contact.html">CONTACT</a>
 
-                </div>
+                </nav>
 
                 <div class="footer-bottom">
 
                     <p>
-                        2026 SCARECROW PRODUCTIONS.
-                        ALL RIGHTS RESERVED.
+                        &copy; 2026 Scarecrow Productions.
+                        All Rights Reserved.
                     </p>
 
                 </div>
@@ -624,24 +665,50 @@
             </div>
 
 
-            <!-- FOOTER DIVIDER -->
+            <!-- VERTICAL DIVIDER -->
             <div class="footer-divider"></div>
 
 
-            <!-- FOOTER SOCIAL ICONS -->
+            <!-- RIGHT: SOCIAL MEDIA AND EMAIL -->
             <div class="footer-social">
 
-                <span class="social-icon" aria-label="Facebook">
-                    <i class="bi bi-facebook"></i>
-                </span>
+                <!-- FACEBOOK -->
+                <a href="https://www.facebook.com/profile.php?id=61589249794019"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Facebook">
 
-                <span class="social-icon" aria-label="Instagram">
-                    <i class="bi bi-instagram"></i>
-                </span>
+                    <i class="bi bi-facebook" aria-hidden="true"></i>
 
-                <span class="social-icon" aria-label="YouTube">
-                    <i class="bi bi-youtube"></i>
-                </span>
+                </a>
+
+                <!-- TIKTOK -->
+                <a href="https://www.tiktok.com/@halloween.creations?_r=1&amp;_t=ZP-9CNeq0A0bWQ"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="TikTok">
+
+                    <i class="bi bi-tiktok" aria-hidden="true"></i>
+
+                </a>
+
+                <!-- YOUTUBE -->
+                <a href="https://youtube.com/@scarecrow_productions_hc?si=bdni8QhNyUyqiCbg"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="YouTube">
+
+                    <i class="bi bi-youtube" aria-hidden="true"></i>
+
+                </a>
+
+                <!-- EMAIL -->
+                <a href="mailto:scarecrowproductionshc@gmail.com"
+                   aria-label="Email">
+
+                    <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+
+                </a>
 
             </div>
 
