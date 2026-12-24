@@ -1,330 +1,488 @@
 
-// =============================================
-// SCARECROW PRODUCTIONS
-// FEATURED EVENT POP-UP SETTINGS
-// =============================================
+ // =============================================
+ // SCARECROW PRODUCTIONS
+ // FEATURED EVENT POP-UP SETTINGS
+ // =============================================
 
-// CHANGE TO true TO TURN POP-UP ON
-// CHANGE TO false TO TURN POP-UP OFF
+ // CHANGE TO true TO TURN POP-UP ON
+ // CHANGE TO false TO TURN POP-UP OFF
 
-const FEATURED_EVENT_POPUP_ENABLED = false;
+ const FEATURED_EVENT_POPUP_ENABLED = false;
 
 
-// =============================================
-// LOAD FEATURED EVENT WINDOW
-// =============================================
+ // =============================================
+ // LOAD FEATURED EVENT WINDOW
+ // =============================================
 
-document.addEventListener("DOMContentLoaded", function () {
+ document.addEventListener("DOMContentLoaded", function () {
 
-    // STOP HERE IF POP-UP IS TURNED OFF
+     // STOP HERE IF POP-UP IS TURNED OFF
 
-    if (!FEATURED_EVENT_POPUP_ENABLED) {
-        return;
-    }
+     if (!FEATURED_EVENT_POPUP_ENABLED) {
+         return;
+     }
 
-    // =========================================
-    // LOAD EVENT INFORMATION
-    // =========================================
+     // =========================================
+     // LOAD EVENT INFORMATION
+     // =========================================
 
-    fetch("event_popup.html")
+     fetch("event_popup.html")
 
-        .then(response => {
+         .then(response => {
 
-            if (!response.ok) {
-                throw new Error("Event pop-up could not be loaded.");
-            }
+             if (!response.ok) {
+                 throw new Error("Event pop-up could not be loaded.");
+             }
 
-            return response.text();
+             return response.text();
 
-        })
+         })
 
-        .then(html => {
+         .then(html => {
 
-            // ADD POP-UP TO THE PAGE
+             // ADD POP-UP TO THE PAGE
 
-            document.body.insertAdjacentHTML("beforeend", html);
+             document.body.insertAdjacentHTML("beforeend", html);
 
-            // =====================================
-            // CHECK IF VISITOR HAS SEEN THE POP-UP
-            // =====================================
+             // =====================================
+             // CHECK IF VISITOR HAS SEEN THE POP-UP
+             // =====================================
 
-            const eventModal = document.getElementById(
-                "featuredEventModal"
-            );
+             const eventModal = document.getElementById(
+                 "featuredEventModal"
+             );
 
-            if (
-                eventModal &&
-                !sessionStorage.getItem("featuredEventShown")
-            ) {
+             if (
+                 eventModal &&
+                 !sessionStorage.getItem("featuredEventShown")
+             ) {
 
-                // OPEN FEATURED EVENT WINDOW
+                 // OPEN FEATURED EVENT WINDOW
 
-                const modal = new bootstrap.Modal(eventModal);
+                 const modal = new bootstrap.Modal(eventModal);
 
-                modal.show();
+                 modal.show();
 
-                // REMEMBER THAT VISITOR HAS SEEN IT
+                 // REMEMBER THAT VISITOR HAS SEEN IT
 
-                sessionStorage.setItem(
-                    "featuredEventShown",
-                    "true"
-                );
+                 sessionStorage.setItem(
+                     "featuredEventShown",
+                     "true"
+                 );
 
-            }
+             }
 
-        })
+         })
 
-        // =====================================
-        // ERROR HANDLING
-        // =====================================
+         // =====================================
+         // ERROR HANDLING
+         // =====================================
 
-        .catch(error => {
+         .catch(error => {
 
-            console.error(
-                "FEATURED EVENT ERROR:",
-                error
-            );
+             console.error(
+                 "FEATURED EVENT ERROR:",
+                 error
+             );
 
-        });
+         });
 
-});
+ });
 
 
-{
-  "popup_enabled": true,
-  "event_title": "Featured Event",
-  "event_description": "Enter your event description here.",
-  "event_date": "",
-  "event_location": "",
-  "master_ticket_url": "",
-  "ticket_url": "",
-  "button_text": "BUY TICKETS",
-  "event_image": ""
-}
+ // =============================================
+ // UPCOMING EVENTS
+ // LOAD EVENTS FROM CMS REPOSITORY
+ // =============================================
 
+ document.addEventListener("DOMContentLoaded", function () {
 
-// =============================================
-// UPCOMING EVENTS
-// LOAD EVENTS FROM JSON
-// =============================================
+     const eventsGrid = document.getElementById("upcomingEventsGrid");
 
-document.addEventListener("DOMContentLoaded", function () {
+     if (!eventsGrid) {
+         return;
+     }
 
-    const eventsGrid = document.getElementById("upcomingEventsGrid");
+     // CMS CONTENT REPOSITORY
 
-    if (!eventsGrid) {
-        return;
-    }
+     const CONTENT_BASE_URL =
+         "https://raw.githubusercontent.com/chillfactorcustoms-gif/scarecrow_event_content/main";
 
-    const emptyState = `
-        <div class="no-upcoming-events">
-            <h3>NO UPCOMING EVENTS SCHEDULED</h3>
-            <p>
-                We are currently preparing for our next appearances.
-                Check back soon for event announcements, dates,
-                and locations.
-            </p>
-        </div>
-    `;
+     const EVENTS_JSON_URL =
+         CONTENT_BASE_URL + "/data/events.json";
 
-    function safeText(value) {
-        return String(value ?? "").replace(/[&<>"']/g, function (char) {
-            return {
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#39;"
-            }[char];
-        });
-    }
-
-    function safeUrl(value) {
-        const raw = String(value ?? "").trim();
-
-        if (!raw) return "";
 
-        try {
-            const url = new URL(raw, window.location.href);
+     // =========================================
+     // EMPTY EVENTS MESSAGE
+     // =========================================
 
-            if (
-                url.protocol === "http:" ||
-                url.protocol === "https:"
-            ) {
-                return url.href;
-            }
+     const emptyState = `
+         <div class="no-upcoming-events">
 
-        } catch (error) {
-            return "";
-        }
+             <h3>NO UPCOMING EVENTS SCHEDULED</h3>
 
-        return "";
-    }
+             <p>
+                 We are currently preparing for our next appearances.
+                 Check back soon for event announcements, dates,
+                 and locations.
+             </p>
 
-    function formatEventDate(dateValue, timeValue) {
+         </div>
+     `;
 
-        if (!dateValue) {
-            return "DATE TO BE ANNOUNCED";
-        }
 
-        const date = new Date(dateValue + "T12:00:00");
+     // =========================================
+     // SAFE TEXT
+     // =========================================
 
-        if (Number.isNaN(date.getTime())) {
-            return safeText(dateValue);
-        }
+     function safeText(value) {
 
-        const formatted = date.toLocaleDateString("en-US", {
-            month: "long",
-            day: "numeric",
-            year: "numeric"
-        });
+         return String(value ?? "").replace(/[&<>"']/g, function (char) {
 
-        return timeValue
-            ? formatted + " · " + safeText(timeValue)
-            : formatted;
-    }
+             return {
+                 "&": "&amp;",
+                 "<": "&lt;",
+                 ">": "&gt;",
+                 '"': "&quot;",
+                 "'": "&#39;"
+             }[char];
 
-    function renderEvent(event) {
+         });
 
-        const title = safeText(event.title || "EVENT");
+     }
 
-        const description = safeText(
-            event.description || ""
-        );
 
-        const venue = safeText(event.venue || "");
+     // =========================================
+     // SAFE URL
+     // =========================================
 
-        const city = safeText(event.city || "");
+     function safeUrl(value) {
 
-        const date = formatEventDate(
-            event.date,
-            event.time
-        );
+         const raw = String(value ?? "").trim();
 
-        const imageUrl = safeUrl(event.image);
+         if (!raw) {
+             return "";
+         }
 
-        const ticketUrl = safeUrl(event.ticket_url);
+         try {
 
-        const featured = event.featured === true;
+             const url = new URL(raw, window.location.href);
 
-        const locationText = [venue, city]
-            .filter(Boolean)
-            .join(" · ");
+             if (
+                 url.protocol === "http:" ||
+                 url.protocol === "https:"
+             ) {
+                 return url.href;
+             }
 
-        const imageMarkup = imageUrl
-            ? `<img class="upcoming-event-image"
-                    src="${imageUrl}"
-                    alt="${title}"
-                    loading="lazy">`
-            : "";
+         } catch (error) {
 
-        const featuredMarkup = featured
-            ? `<span class="upcoming-event-featured">
-                    FEATURED EVENT
-               </span>`
-            : "";
+             return "";
 
-        const ticketMarkup = ticketUrl
-            ? `<a class="upcoming-event-button"
-                  href="${ticketUrl}"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    ${safeText(event.button_text || "VIEW EVENT DETAILS")}
-               </a>`
-            : `<span class="upcoming-event-button is-disabled">
-                    ${safeText(event.button_text || "DETAILS COMING SOON")}
-               </span>`;
+         }
 
-        return `
-            <article class="upcoming-event-card">
+         return "";
 
-                <div class="upcoming-event-image-wrap">
+     }
 
-                    ${imageMarkup}
 
-                    ${featuredMarkup}
+     // =========================================
+     // CMS IMAGE URL
+     // =========================================
 
-                </div>
+     function getEventImageUrl(value) {
 
-                <div class="upcoming-event-content">
+         const raw = String(value ?? "").trim();
 
-                    <h3>${title}</h3>
+         if (!raw) {
+             return "";
+         }
 
-                    <div class="upcoming-event-meta">
+         // IMAGE PATH FROM CMS
 
-                        <span>
-                            <i class="bi bi-calendar-event"
-                               aria-hidden="true"></i>
-                            ${date}
-                        </span>
+         if (raw.startsWith("/images/")) {
 
-                        ${locationText ? `
-                            <span>
-                                <i class="bi bi-geo-alt"
-                                   aria-hidden="true"></i>
-                                ${locationText}
-                            </span>
-                        ` : ""}
+             return safeUrl(
+                 CONTENT_BASE_URL + raw
+             );
 
-                    </div>
+         }
 
-                    ${description ? `
-                        <p class="upcoming-event-description">
-                            ${description}
-                        </p>
-                    ` : ""}
+         if (raw.startsWith("images/")) {
 
-                    <div class="upcoming-event-actions">
-                        ${ticketMarkup}
-                    </div>
+             return safeUrl(
+                 CONTENT_BASE_URL + "/" + raw
+             );
 
-                </div>
+         }
 
-            </article>
-        `;
-    }
+         // ALREADY A FULL IMAGE URL
 
-    fetch("data/events.json", {
-        cache: "no-store"
-    })
+         return safeUrl(raw);
 
-    .then(function (response) {
+     }
 
-        if (!response.ok) {
-            throw new Error("Events data could not be loaded.");
-        }
 
-        return response.json();
+     // =========================================
+     // FORMAT EVENT DATE
+     // =========================================
 
-    })
+     function formatEventDate(dateValue, timeValue) {
 
-    .then(function (data) {
+         if (!dateValue) {
+             return "DATE TO BE ANNOUNCED";
+         }
 
-        const events = Array.isArray(data.events)
-            ? data.events
-            : [];
+         const date = new Date(dateValue + "T12:00:00");
 
-        const publishedEvents = events.filter(function (event) {
-            return event && event.published === true;
-        });
+         if (Number.isNaN(date.getTime())) {
+             return safeText(dateValue);
+         }
 
-        if (publishedEvents.length === 0) {
-            eventsGrid.innerHTML = emptyState;
-            return;
-        }
+         const formatted = date.toLocaleDateString("en-US", {
 
-        eventsGrid.innerHTML = publishedEvents
-            .map(renderEvent)
-            .join("");
+             month: "long",
+             day: "numeric",
+             year: "numeric"
 
-    })
+         });
 
-    .catch(function (error) {
+         return timeValue
+             ? formatted + " · " + safeText(timeValue)
+             : formatted;
 
-        console.error("UPCOMING EVENTS ERROR:", error);
+     }
 
-        eventsGrid.innerHTML = emptyState;
 
-    });
+     // =========================================
+     // BUILD EVENT CARD
+     // =========================================
 
-});
+     function renderEvent(event) {
+
+         const title = safeText(
+             event.title || "EVENT"
+         );
+
+         const description = safeText(
+             event.description || ""
+         );
+
+         const venue = safeText(
+             event.venue || ""
+         );
+
+         const city = safeText(
+             event.city || ""
+         );
+
+         const date = formatEventDate(
+             event.date,
+             event.time
+         );
+
+         const imageUrl = getEventImageUrl(
+             event.image
+         );
+
+         const ticketUrl = safeUrl(
+             event.ticket_url
+         );
+
+         const featured = event.featured === true;
+
+         const locationText = [venue, city]
+             .filter(Boolean)
+             .join(" · ");
+
+
+         // EVENT IMAGE
+
+         const imageMarkup = imageUrl
+             ? `<img
+                     class="upcoming-event-image"
+                     src="${imageUrl}"
+                     alt="${title}"
+                     loading="lazy">`
+             : "";
+
+
+         // FEATURED LABEL
+
+         const featuredMarkup = featured
+             ? `<span class="upcoming-event-featured">
+                     FEATURED EVENT
+                </span>`
+             : "";
+
+
+         // TICKET BUTTON
+
+         const ticketMarkup = ticketUrl
+
+             ? `<a
+                     class="upcoming-event-button"
+                     href="${ticketUrl}"
+                     target="_blank"
+                     rel="noopener noreferrer">
+
+                     ${safeText(event.button_text || "VIEW EVENT DETAILS")}
+
+                </a>`
+
+             : `<span class="upcoming-event-button is-disabled">
+
+                     ${safeText(event.button_text || "DETAILS COMING SOON")}
+
+                </span>`;
+
+
+         // COMPLETE EVENT CARD
+
+         return `
+
+             <article class="upcoming-event-card">
+
+                 <div class="upcoming-event-image-wrap">
+
+                     ${imageMarkup}
+
+                     ${featuredMarkup}
+
+                 </div>
+
+
+                 <div class="upcoming-event-content">
+
+                     <h3>${title}</h3>
+
+
+                     <div class="upcoming-event-meta">
+
+                         <span>
+
+                             <i class="bi bi-calendar-event"
+                                aria-hidden="true"></i>
+
+                             ${date}
+
+                         </span>
+
+
+                         ${locationText ? `
+
+                             <span>
+
+                                 <i class="bi bi-geo-alt"
+                                    aria-hidden="true"></i>
+
+                                 ${locationText}
+
+                             </span>
+
+                         ` : ""}
+
+                     </div>
+
+
+                     ${description ? `
+
+                         <p class="upcoming-event-description">
+
+                             ${description}
+
+                         </p>
+
+                     ` : ""}
+
+
+                     <div class="upcoming-event-actions">
+
+                         ${ticketMarkup}
+
+                     </div>
+
+                 </div>
+
+             </article>
+
+         `;
+
+     }
+
+
+     // =========================================
+     // LOAD EVENTS FROM CMS
+     // =========================================
+
+     fetch(EVENTS_JSON_URL, {
+
+         cache: "no-store"
+
+     })
+
+     .then(function (response) {
+
+         if (!response.ok) {
+
+             throw new Error(
+                 "CMS events data could not be loaded."
+             );
+
+         }
+
+         return response.json();
+
+     })
+
+
+     // =========================================
+     // DISPLAY PUBLISHED EVENTS
+     // =========================================
+
+     .then(function (data) {
+
+         const events = Array.isArray(data.events)
+             ? data.events
+             : [];
+
+
+         const publishedEvents = events.filter(function (event) {
+
+             return event && event.published === true;
+
+         });
+
+
+         if (publishedEvents.length === 0) {
+
+             eventsGrid.innerHTML = emptyState;
+
+             return;
+
+         }
+
+
+         eventsGrid.innerHTML = publishedEvents
+             .map(renderEvent)
+             .join("");
+
+     })
+
+
+     // =========================================
+     // ERROR HANDLING
+     // =========================================
+
+     .catch(function (error) {
+
+         console.error(
+             "UPCOMING EVENTS ERROR:",
+             error
+         );
+
+         eventsGrid.innerHTML = emptyState;
+
+     });
+
+ });
