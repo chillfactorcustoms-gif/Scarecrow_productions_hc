@@ -1,0 +1,681 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dark Carnival | Scarecrow Productions</title>
+
+    <meta name="description" content="Explore Dark Carnival, a sinister carnival theme from Scarecrow Productions' mobile haunted experience.">
+
+    <!-- BOOTSTRAP CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- GOOGLE FONT: MONTSERRAT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap"
+        rel="stylesheet">
+
+    <!-- CUSTOM CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- DARK CARNIVAL WARNING STYLING -->
+    <style>
+
+        .dark-carnival-age-notice {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            min-height: 0;
+            padding: 16px 24px;
+            margin: 20px auto;
+            border: 2px solid #9e1b32;
+            border-radius: 3px;
+            background: rgba(10, 7, 9, 0.95);
+            box-shadow: 0 0 12px rgba(158, 27, 50, 0.2);
+        }
+
+        .dark-carnival-age-notice > strong {
+            display: block;
+            text-align: center;
+            font-size: 30px;
+            line-height: 1.1;
+            margin-bottom: 3px;
+            color: #d52c45;
+        }
+
+        .dark-carnival-age-notice .age-notice-label {
+            display: block;
+            text-align: center;
+        }
+
+        .dark-carnival-age-notice .age-notice-description {
+            text-align: left;
+        }
+
+        .dark-carnival-age-notice .age-notice-description h3 {
+            text-align: center;
+            margin-top: 3px;
+            margin-bottom: 8px;
+        }
+
+        .dark-carnival-age-notice .age-notice-description ul {
+            padding-left: 22px;
+            margin: 0;
+        }
+
+        .dark-carnival-age-notice .age-notice-description li {
+            margin-bottom: 5px;
+            line-height: 1.45;
+        }
+
+        .dark-carnival-age-notice .age-notice-description li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* MOBILE LAYOUT */
+
+        @media (max-width: 767px) {
+
+            .dark-carnival-age-notice {
+                width: 100%;
+                padding: 16px;
+            }
+
+            .dark-carnival-age-notice > strong {
+                font-size: 26px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body class="age-gate-active">
+
+
+<!-- ========================================= -->
+<!-- DARK CARNIVAL 18+ AGE GATE -->
+<!-- ========================================= -->
+
+<div id="ageGate"
+     class="age-gate"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="ageGateTitle">
+
+    <div class="age-gate-content">
+
+        <span class="age-gate-warning">STRICTLY 18+</span>
+
+        <h1 id="ageGateTitle">DARK CARNIVAL</h1>
+
+        <div class="age-gate-line"></div>
+
+        <h2>YOU MUST BE 18 OR OLDER TO ENTER</h2>
+
+        <p class="age-gate-message">
+            This attraction is strictly for adults age 18 and older.
+            No guests under 18 will be admitted, even when accompanied
+            by a parent or guardian.
+        </p>
+
+        <p class="age-gate-id">
+            VALID PHOTO IDENTIFICATION MAY BE REQUIRED.
+        </p>
+
+        <div class="age-gate-buttons">
+
+            <button
+                type="button"
+                id="ageConfirm"
+                class="age-gate-enter">
+
+                I AM 18 OR OLDER
+
+            </button>
+
+            <a
+                href="./experience.html"
+                class="age-gate-leave">
+
+                I AM UNDER 18 / LEAVE PAGE
+
+            </a>
+
+        </div>
+
+        <p class="age-gate-disclaimer">
+            By continuing, you confirm that you are at least 18 years old.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================= -->
+<!-- HEADER AND MAIN NAVIGATION -->
+<!-- ========================================= -->
+
+<header>
+
+    <nav class="navbar navbar-expand-xl navbar-dark main-nav">
+
+        <!-- FLYING RAVEN -->
+        <img
+            src="img/raven_flight.gif"
+            alt="Flying Raven"
+            class="flying-raven">
+
+        <div class="container-fluid">
+
+            <!-- BUSINESS LOGO -->
+            <a class="navbar-brand nav-logo" href="index.html">
+
+                <span>SCARECROW</span>
+                <span>PRODUCTIONS</span>
+
+            </a>
+
+            <!-- MOBILE MENU BUTTON -->
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#scarecrowNavigation"
+                aria-controls="scarecrowNavigation"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <!-- NAVIGATION LINKS -->
+            <div
+                class="collapse navbar-collapse"
+                id="scarecrowNavigation">
+
+                <div class="navbar-nav nav-menu ms-auto">
+
+                    <a class="nav-link" href="index.html">HOME</a>
+
+                    <a class="nav-link" href="experience.html">
+                        THE EXPERIENCE
+                    </a>
+
+                    <a class="nav-link" href="events.html">EVENTS</a>
+
+                    <a class="nav-link booking-link"
+                       href="booking.html">BOOKING</a>
+
+                    <a class="nav-link"
+                       href="photography.html">PHOTO BOOTH</a>
+
+                    <a class="nav-link" href="gallery.html">GALLERY</a>
+
+                    <a class="nav-link" href="volunteer.html">VOLUNTEER</a>
+
+                    <a class="nav-link" href="merch.html">MERCH</a>
+
+                    <a class="nav-link" href="contact.html">CONTACT</a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+<!-- ========================================= -->
+<!-- MAIN DARK CARNIVAL CONTENT -->
+<!-- ========================================= -->
+
+<main class="dark-carnival-page">
+
+
+    <!-- ========================================= -->
+    <!-- DARK CARNIVAL LOGO AND INTRODUCTION -->
+    <!-- ========================================= -->
+
+    <section class="dark-carnival-hero">
+
+        <div class="container">
+
+            <div class="row align-items-center g-4">
+
+                <!-- ONE DARK CARNIVAL LOGO -->
+                <div class="col-12 col-md-5">
+
+                    <div class="dark-carnival-main-placeholder">
+
+                        <img
+                            src="img/dark_carnival_x.jpeg"
+                            alt="Dark Carnival logo"
+                            class="img-fluid">
+
+                    </div>
+
+                </div>
+
+                <!-- TITLE AND AGE REQUIREMENTS -->
+                <div class="col-12 col-md-7">
+
+                    <div class="dark-carnival-heading">
+
+                        <h1>DARK CARNIVAL</h1>
+
+                        <p>WHERE NIGHTMARES TAKE CENTER STAGE</p>
+
+                        <div class="dark-carnival-heading-line"></div>
+
+                        <!-- 18+ ADMISSION NOTICE -->
+                        <div class="dark-carnival-age-notice">
+
+                            <span class="age-notice-label">
+                                ADULTS ONLY
+                            </span>
+
+                            <strong>18+ ADMISSION</strong>
+
+                            <div class="age-notice-description">
+
+                                <h3>STRICTLY 18 AND OLDER</h3>
+
+                                <ul>
+
+                                    <li>
+                                        No exceptions for minors accompanied by
+                                        parents or guardians.
+                                    </li>
+
+                                    <li>
+                                        Government-issued photo ID may be required.
+                                    </li>
+
+                                    <li>
+                                        Adult themes and mature material.
+                                    </li>
+
+                                    <li>
+                                        No costumes or masks allowed.
+                                    </li>
+
+                                </ul>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================= -->
+    <!-- THE STORY -->
+    <!-- ========================================= -->
+
+    <section class="dark-carnival-story">
+
+        <div class="container">
+
+            <h2>THE STORY</h2>
+
+            <p>
+                Step beyond the lights and enter a carnival
+                where nothing is quite what it seems.
+
+                Strange sights, unsettling characters, and
+                sinister surprises wait around every corner.
+
+                The midway is calling. Are you brave enough
+                to answer?
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================= -->
+    <!-- DARK CARNIVAL YOUTUBE LINK -->
+    <!-- ========================================= -->
+
+    <section class="dark-carnival-video-section">
+
+        <div class="container text-center">
+
+            <h2>STEP INTO THE DARK CARNIVAL</h2>
+
+            <p>
+                Take a closer look at the Scarecrow Productions
+                mobile haunted experience.
+            </p>
+
+            <a
+                href="https://youtube.com/@scarecrow_productions_hc?si=Z2MCZxGhD5WJdblF"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="dark-carnival-book-button">
+
+                WATCH ON YOUTUBE
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================= -->
+    <!-- THREE-PHOTO DARK CARNIVAL GALLERY -->
+    <!-- ========================================= -->
+
+    <section class="dark-carnival-gallery">
+
+        <div class="container">
+
+            <h2>EXPLORE THE CARNIVAL</h2>
+
+            <div class="row g-3">
+
+                <!-- PHOTO 1: RINGMASTER -->
+                <div class="col-12 col-md-4">
+
+                    <div class="dark-carnival-gallery-placeholder">
+
+                        <img
+                            src="img/dark_carnival_ringmaster.jpeg"
+                            alt="Dark Carnival ringmaster"
+                            class="img-fluid"
+                            loading="lazy">
+
+                    </div>
+
+                </div>
+
+
+                <!-- PHOTO 2: CARNIVAL CHARACTERS -->
+                <div class="col-12 col-md-4">
+
+                    <div class="dark-carnival-gallery-placeholder">
+
+                        <img
+                            src="img/dark_carnival_characters.jpeg"
+                            alt="Dark Carnival characters"
+                            class="img-fluid"
+                            loading="lazy">
+
+                    </div>
+
+                </div>
+
+
+                <!-- PHOTO 3: FULL CAST -->
+                <div class="col-12 col-md-4">
+
+                    <div class="dark-carnival-gallery-placeholder">
+
+                        <img
+                            src="img/dark_carnival_cast.png"
+                            alt="Dark Carnival cast group"
+                            class="img-fluid"
+                            loading="lazy">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================= -->
+    <!-- BOOK DARK CARNIVAL -->
+    <!-- ========================================= -->
+
+    <section class="dark-carnival-booking">
+
+        <div class="container text-center">
+
+            <h2>READY TO ENTER THE DARK CARNIVAL?</h2>
+
+            <p>
+                Bring the thrills and terror of Dark Carnival
+                to your next event.
+            </p>
+
+            <a
+                href="booking.html"
+                class="dark-carnival-book-button">
+
+                BOOK DARK CARNIVAL
+
+            </a>
+
+            <p class="dark-carnival-booking-note">
+                Theme availability depends on the selected
+                booking package and event date. Experiences,
+                features, and details may vary depending on
+                the package selected.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- ==========================================
+     MASTER FOOTER
+=========================================== -->
+
+<footer class="site-footer">
+
+    <div class="footer-main">
+
+        <!-- BUSINESS BRANDING -->
+        <div class="footer-brand">
+
+            <h2>SCARECROW PRODUCTIONS</h2>
+
+            <p>Bringing the Fear to Your Events</p>
+
+        </div>
+
+        <!-- LEFT DIVIDER -->
+        <div class="footer-divider"></div>
+
+        <!-- FOOTER NAVIGATION AND COPYRIGHT -->
+        <div class="footer-center">
+
+            <nav class="footer-links"
+                 aria-label="Footer navigation">
+
+                <a href="index.html">HOME</a>
+                <a href="events.html">EVENTS</a>
+                <a href="booking.html">BOOKING</a>
+                <a href="contact.html">CONTACT</a>
+
+            </nav>
+
+            <div class="footer-bottom">
+
+                <p>
+                    © 2026 Scarecrow Productions.
+                    All Rights Reserved.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT DIVIDER -->
+        <div class="footer-divider"></div>
+
+        <!-- SOCIAL MEDIA AND EMAIL -->
+        <div class="footer-social">
+
+            <!-- FACEBOOK -->
+            <a
+                href="https://www.facebook.com/profile.php?id=61589249794019"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                    <path
+                        fill="currentColor"
+                        d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.6V3.7c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.2V13H10v8z"/>
+
+                </svg>
+
+            </a>
+
+
+            <!-- TIKTOK -->
+            <a
+                href="https://www.tiktok.com/@halloween.creations?_r=1&_t=ZP-9CNeq0A0bWQ"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TikTok">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                    <path
+                        fill="currentColor"
+                        d="M19.6 7.2a6.1 6.1 0 0 1-4.2-1.7v8.1a5.3 5.3 0 1 1-5.3-5.3c.4 0 .8 0 1.1.1v3a2.4 2.4 0 1 0 1.4 2.2V2.5h2.8a6.1 6.1 0 0 0 4.2 4.2z"/>
+
+                </svg>
+
+            </a>
+
+
+            <!-- YOUTUBE -->
+            <a
+                href="https://youtube.com/@scarecrow_productions_hc?si=Z2MCZxGhD5WJdblF"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                    <path
+                        fill="currentColor"
+                        d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8ZM9.8 15.4V8.6l6 3.4z"/>
+
+                </svg>
+
+            </a>
+
+
+            <!-- EMAIL -->
+            <a
+                href="mailto:scarecrowproductionshc@gmail.com"
+                aria-label="Email Scarecrow Productions">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                    <rect
+                        x="3"
+                        y="5"
+                        width="18"
+                        height="14"
+                        rx="2"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"/>
+
+                    <path
+                        d="m3 7 9 7 9-7"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"/>
+
+                </svg>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- ==========================================
+     END MASTER FOOTER
+=========================================== -->
+
+
+<!-- ========================================= -->
+<!-- BOOTSTRAP JAVASCRIPT -->
+<!-- ========================================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<!-- ========================================= -->
+<!-- CUSTOM JAVASCRIPT -->
+<!-- ========================================= -->
+
+<script src="js/main.js"></script>
+
+
+<!-- ========================================= -->
+<!-- DARK CARNIVAL AGE GATE BUTTONS -->
+<!-- ========================================= -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const ageGate = document.getElementById("ageGate");
+    const ageConfirm = document.getElementById("ageConfirm");
+
+    if (ageGate && ageConfirm) {
+
+        ageConfirm.addEventListener("click", function () {
+
+            ageGate.hidden = true;
+
+            document.body.classList.remove("age-gate-active");
+
+        });
+
+    }
+
+});
+
+</script>
+
+</body>
+
+</html>
