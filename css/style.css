@@ -8926,3 +8926,161 @@ MATCH INDEX PAGE HERO BUTTONS
     object-fit: contain;
     background-color: #111014;
 }
+
+
+/* ==========================================
+   FORGOTTEN WARD NAVIGATION ALIGNMENT
+========================================== */
+
+@media (min-width: 1200px) {
+
+    .forgotten-ward-nav .navbar-collapse {
+        margin-left: 28px;
+    }
+
+    .forgotten-ward-nav .nav-menu {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 16px;
+        margin-left: 0;
+    }
+
+}
+
+@media (max-width: 1199.98px) {
+
+    .forgotten-ward-nav .navbar-collapse {
+        margin-left: 0;
+    }
+
+    .forgotten-ward-nav .nav-menu {
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+}
+
+
+/* =========================================
+   LIVE WEATHER CONTENT
+========================================= */
+
+.events-weather-card[hidden] {
+    display: none;
+}
+
+.weather-live-content {
+    margin-top: 18px;
+    color: #d8d3d8;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.weather-current {
+    display: grid;
+    gap: 6px;
+    justify-items: center;
+}
+
+.weather-current-label,
+.weather-forecast h4,
+.weather-alerts h4 {
+    color: #c66a76;
+    font-size: .65rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.weather-temperature {
+    color: var(--silver);
+    font-size: 2.4rem;
+    font-weight: 800;
+}
+
+.weather-condition {
+    margin: 0 0 12px;
+    color: #eee;
+    font-size: .85rem;
+}
+
+.weather-details {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 20px;
+    margin: 10px 0 18px;
+    font-size: .7rem;
+    font-weight: 700;
+}
+
+.weather-forecast {
+    border-top: 1px solid rgba(208,205,208,.2);
+    padding-top: 14px;
+}
+
+.weather-forecast h4,
+.weather-alerts h4 {
+    margin-bottom: 10px;
+}
+
+.weather-forecast-period {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr auto;
+    gap: 10px;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(208,205,208,.12);
+    text-align: left;
+    font-size: .7rem;
+}
+
+.weather-forecast-period span {
+    color: #c9c3c8;
+}
+
+.weather-forecast-period b {
+    color: #fff;
+}
+
+.weather-updated,
+.weather-no-alerts {
+    margin: 14px 0 0;
+    color: #aaa;
+    font-size: .62rem;
+}
+
+.weather-alerts {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(208,205,208,.2);
+    text-align: left;
+}
+
+.weather-alert-item {
+    margin: 8px 0;
+    padding: 10px;
+    background: rgba(139,16,28,.16);
+    border-left: 3px solid #b51224;
+    font-size: .72rem;
+}
+
+.weather-alert-item span {
+    margin-left: 8px;
+    color: #e7a0a7;
+    font-size: .62rem;
+}
+
+.weather-alert-item p {
+    margin: 5px 0 0;
+    color: #c9c3c8;
+}
+
+@media (max-width: 575px) {
+    .weather-forecast-period {
+        grid-template-columns: 1fr auto;
+    }
+    .weather-forecast-period span {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+}
