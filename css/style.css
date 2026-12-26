@@ -9084,3 +9084,68 @@ MATCH INDEX PAGE HERO BUTTONS
         grid-row: 2;
     }
 }
+
+/* =========================================
+   UPCOMING EVENTS EMPTY STATE
+   MATCH FEATURED EVENT POPUP
+========================================= */
+
+.upcoming-events .no-upcoming-events {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 40px 25px;
+    background: var(--charcoal);
+    color: var(--silver);
+    border: 2px solid var(--burgundy);
+    border-radius: 5px;
+    box-shadow: 0 0 25px rgba(139, 16, 28, 0.7);
+    text-align: center;
+}
+
+.upcoming-events .no-upcoming-events h3 {
+    margin-bottom: 18px;
+    color: var(--silver);
+    font-family: 'Capture it', Arial, sans-serif;
+    font-size: clamp(22px, 3vw, 30px);
+    letter-spacing: 2px;
+    text-shadow: 0 0 12px rgba(139, 16, 28, 0.7);
+}
+
+.upcoming-events .no-upcoming-events p {
+    max-width: 600px;
+    margin: 0 auto;
+    color: var(--silver);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+@media (max-width: 767px) {
+    .upcoming-events .no-upcoming-events {
+        padding: 30px 18px;
+    }
+}
+
+/* =========================================
+   EVENTS PAGE WEATHER GRID FIX
+   ALLOWS ONE OR TWO WEATHER LOCATIONS
+========================================= */
+
+.events-weather-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.events-weather-card {
+    width: 100%;
+    min-width: 0;
+}
+
+@media (max-width: 767px) {
+    .events-weather-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+}
