@@ -1,4 +1,3 @@
-
 /* =============================================
    SCARECROW PRODUCTIONS
    MAIN JAVASCRIPT
