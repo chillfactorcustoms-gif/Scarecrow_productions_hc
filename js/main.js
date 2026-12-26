@@ -1,3 +1,4 @@
+
 /* =============================================
    SCARECROW PRODUCTIONS
    MAIN JAVASCRIPT
@@ -5,39 +6,169 @@
 
 
 /* =============================================
-   FEATURED EVENT POPUP
-   LOAD EVENT INFORMATION
+   CONTENT REPOSITORY
 ============================================= */
 
-const EVENT_DATA_URL =
-    "https://raw.githubusercontent.com/chillfactorcustoms-gif/scarecrow_event_content/main/data/event.json";
+const CONTENT_BASE_URL =
+    "https://raw.githubusercontent.com/chillfactorcustoms-gif/scarecrow_event_content/main";
 
+const EVENT_DATA_URL =
+    CONTENT_BASE_URL + "/data/event.json";
+
+const UPCOMING_EVENTS_URL =
+    CONTENT_BASE_URL + "/data/events.json";
+
+const WEATHER_SETTINGS_URL =
+    CONTENT_BASE_URL + "/data/weather.json";
+
+
+/* =============================================
+   SHARED HELPERS
+============================================= */
+
+function safeText(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, function (char) {
+
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[char];
+
+    });
+
+}
+
+
+function safeUrl(value) {
+
+    const raw = String(value ?? "").trim();
+
+    if (!raw) {
+        return "";
+    }
+
+    try {
+
+        const url = new URL(raw, window.location.href);
+
+        if (
+            url.protocol === "http:" ||
+            url.protocol === "https:"
+        ) {
+            return url.href;
+        }
+
+    } catch (error) {
+
+        return "";
+
+    }
+
+    return "";
+
+}
+
+
+function resolveContentImage(value) {
+
+    const raw = String(value ?? "").trim();
+
+    if (!raw) {
+        return "";
+    }
+
+    if (/^https?:\/\//i.test(raw)) {
+        return safeUrl(raw);
+    }
+
+    return safeUrl(
+        CONTENT_BASE_URL + "/" + raw.replace(/^\/+/, "")
+    );
+
+}
+
+
+async function loadJson(url) {
+
+    const response = await fetch(url, {
+        cache: "no-store"
+    });
+
+    if (!response.ok) {
+        throw new Error("Could not load: " + url);
+    }
+
+    return response.json();
+
+}
+
+
+/* =============================================
+   FEATURED EVENT POPUP
+   MASTER TICKET BUTTON
+============================================= */
 
 document.addEventListener("DOMContentLoaded", async function () {
 
     try {
 
-        // LOAD EVENT INFORMATION
+        const event = await loadJson(EVENT_DATA_URL);
 
-        const response = await fetch(EVENT_DATA_URL, {
-            cache: "no-store"
+
+        // =============================================
+        // MASTER TICKET BUTTON
+        // =============================================
+
+        const masterTicketUrl = safeUrl(
+            event.master_ticket_url || ""
+        );
+
+        const masterButtonText = String(
+            event.master_button_text || "BUY TICKETS"
+        ).trim();
+
+        const masterTicketButtons = document.querySelectorAll(
+            "[data-master-ticket-button], [data-ticket-link='master']"
+        );
+
+        masterTicketButtons.forEach(function (button) {
+
+            if (masterTicketUrl) {
+
+                button.href = masterTicketUrl;
+                button.target = "_blank";
+                button.rel = "noopener noreferrer";
+
+                button.removeAttribute("aria-disabled");
+                button.classList.remove("is-disabled");
+
+            } else {
+
+                button.removeAttribute("href");
+                button.setAttribute("aria-disabled", "true");
+                button.classList.add("is-disabled");
+
+            }
+
+            if (button.tagName === "A" && masterButtonText) {
+                button.textContent = masterButtonText;
+            }
+
         });
 
-        if (!response.ok) {
-            throw new Error("Event information could not be loaded.");
-        }
 
-        const event = await response.json();
-
-
+        // =============================================
         // CHECK WHETHER POPUP IS ENABLED
+        // =============================================
 
         if (event.popup_enabled !== true) {
             return;
         }
 
-
-        // CHECK WHETHER VISITOR HAS ALREADY SEEN POPUP
 
         if (sessionStorage.getItem("featuredEventShown")) {
             return;
@@ -46,16 +177,15 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         // LOAD POPUP HTML
 
-        const popupResponse = await fetch("event_popup.html");
+        const popupResponse = await fetch("event_popup.html", {
+            cache: "no-store"
+        });
 
         if (!popupResponse.ok) {
             throw new Error("Event popup could not be loaded.");
         }
 
         const popupHTML = await popupResponse.text();
-
-
-        // ADD POPUP TO THE PAGE
 
         document.body.insertAdjacentHTML("beforeend", popupHTML);
 
@@ -83,8 +213,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         const ticketButton =
             document.getElementById("eventTicketButton");
 
-
-        // VERIFY REQUIRED ELEMENTS
 
         if (
             !eventModal ||
@@ -120,11 +248,8 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         if (event.event_image) {
 
-            const imagePath = event.event_image;
-
-            eventImage.src = imagePath.startsWith("http")
-                ? imagePath
-                : "https://raw.githubusercontent.com/chillfactorcustoms-gif/scarecrow_event_content/main" + imagePath;
+            eventImage.src =
+                resolveContentImage(event.event_image);
 
         } else {
 
@@ -133,14 +258,21 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
 
 
-        // UPDATE TICKET BUTTON
+        // POPUP TICKET OVERRIDE, THEN MASTER LINK
+
+        const popupTicketUrl = safeUrl(
+            event.ticket_url || event.master_ticket_url || ""
+        );
 
         ticketButton.textContent =
             event.button_text || "BUY TICKETS";
 
-        if (event.ticket_url) {
+        if (popupTicketUrl) {
 
-            ticketButton.href = event.ticket_url;
+            ticketButton.href = popupTicketUrl;
+            ticketButton.hidden = false;
+            ticketButton.target = "_blank";
+            ticketButton.rel = "noopener noreferrer";
 
         } else {
 
@@ -151,8 +283,13 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         // CHECK BOOTSTRAP
 
-        if (typeof bootstrap === "undefined" || !bootstrap.Modal) {
-            throw new Error("Bootstrap modal JavaScript is not loaded.");
+        if (
+            typeof bootstrap === "undefined" ||
+            !bootstrap.Modal
+        ) {
+            throw new Error(
+                "Bootstrap modal JavaScript is not loaded."
+            );
         }
 
 
@@ -182,10 +319,10 @@ document.addEventListener("DOMContentLoaded", async function () {
 
 /* =============================================
    UPCOMING EVENTS
-   LOAD EVENTS FROM JSON
+   LOAD EVENTS FROM CMS REPOSITORY
 ============================================= */
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", async function () {
 
     const eventsGrid =
         document.getElementById("upcomingEventsGrid");
@@ -194,8 +331,6 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
-
-    // EMPTY STATE
 
     const emptyState = `
         <div class="no-upcoming-events">
@@ -207,57 +342,6 @@ document.addEventListener("DOMContentLoaded", function () {
             </p>
         </div>
     `;
-
-
-    // PROTECT TEXT
-
-    function safeText(value) {
-
-        return String(value ?? "").replace(/[&<>"']/g, function (char) {
-
-            return {
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#39;"
-            }[char];
-
-        });
-
-    }
-
-
-    // VALIDATE URLS
-
-    function safeUrl(value) {
-
-        const raw = String(value ?? "").trim();
-
-        if (!raw) {
-            return "";
-        }
-
-        try {
-
-            const url = new URL(raw, window.location.href);
-
-            if (
-                url.protocol === "http:" ||
-                url.protocol === "https:"
-            ) {
-                return url.href;
-            }
-
-        } catch (error) {
-
-            return "";
-
-        }
-
-        return "";
-
-    }
 
 
     // FORMAT EVENT DATE
@@ -291,32 +375,27 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function renderEvent(event) {
 
-        const title = safeText(
-            event.title || "EVENT"
-        );
+        const title = safeText(event.title || "EVENT");
 
-        const description = safeText(
-            event.description || ""
-        );
+        const description = safeText(event.description || "");
 
-        const venue = safeText(
-            event.venue || ""
-        );
+        const venue = safeText(event.venue || "");
 
-        const city = safeText(
-            event.city || ""
-        );
+        const city = safeText(event.city || "");
 
         const date = formatEventDate(
             event.date,
             event.time
         );
 
-        const imageUrl = safeUrl(event.image);
+        const imageUrl =
+            resolveContentImage(event.image);
 
-        const ticketUrl = safeUrl(event.ticket_url);
+        const ticketUrl =
+            safeUrl(event.ticket_url);
 
-        const featured = event.featured === true;
+        const featured =
+            event.featured === true;
 
 
         const locationText = [venue, city]
@@ -338,6 +417,8 @@ document.addEventListener("DOMContentLoaded", function () {
                </span>`
             : "";
 
+
+        // EACH EVENT KEEPS ITS OWN TICKET URL
 
         const ticketMarkup = ticketUrl
             ? `<a class="upcoming-event-button"
@@ -404,25 +485,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // LOAD UPCOMING EVENTS
 
-    fetch("data/events.json", {
-        cache: "no-store"
-    })
+    try {
 
-    .then(function (response) {
+        const data = await loadJson(UPCOMING_EVENTS_URL);
 
-        if (!response.ok) {
-            throw new Error("Events data could not be loaded.");
-        }
-
-        return response.json();
-
-    })
-
-    .then(function (data) {
-
-        const events = Array.isArray(data.events)
-            ? data.events
-            : [];
+        const events = Array.isArray(data)
+            ? data
+            : Array.isArray(data.events)
+                ? data.events
+                : [];
 
 
         const publishedEvents = events.filter(function (event) {
@@ -445,9 +516,8 @@ document.addEventListener("DOMContentLoaded", function () {
             .map(renderEvent)
             .join("");
 
-    })
 
-    .catch(function (error) {
+    } catch (error) {
 
         console.error(
             "UPCOMING EVENTS ERROR:",
@@ -456,6 +526,716 @@ document.addEventListener("DOMContentLoaded", function () {
 
         eventsGrid.innerHTML = emptyState;
 
-    });
+    }
 
 });
+
+
+/* =============================================
+   LIVE WEATHER
+   NATIONAL WEATHER SERVICE
+============================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const primaryCard = document.querySelector(
+        ".events-weather-primary"
+    );
+
+    const secondaryCard = document.querySelector(
+        ".events-weather-secondary"
+    );
+
+    if (!primaryCard && !secondaryCard) {
+        return;
+    }
+
+
+    const NWS_BASE_URL = "https://api.weather.gov";
+
+
+    // =============================================
+    // WEATHER DISPLAY HELPERS
+    // =============================================
+
+    function weatherMessage(card, message) {
+
+        if (!card) {
+            return;
+        }
+
+        const pending =
+            card.querySelector(".weather-pending");
+
+        if (pending) {
+            pending.textContent = message;
+            return;
+        }
+
+        const content =
+            card.querySelector(".weather-live-content");
+
+        if (content) {
+            content.textContent = message;
+        }
+
+    }
+
+
+    function createWeatherContent(card) {
+
+        if (!card) {
+            return null;
+        }
+
+        let content = card.querySelector(
+            ".weather-live-content"
+        );
+
+        if (!content) {
+
+            content = document.createElement("div");
+
+            content.className = "weather-live-content";
+
+            const pending =
+                card.querySelector(".weather-pending");
+
+            if (pending) {
+                pending.remove();
+            }
+
+            card.appendChild(content);
+
+        }
+
+        return content;
+
+    }
+
+
+    async function fetchJson(url) {
+
+        const response = await fetch(url, {
+            cache: "no-store",
+            headers: {
+                "Accept": "application/geo+json, application/json"
+            }
+        });
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Request failed with status " + response.status
+            );
+
+        }
+
+        return response.json();
+
+    }
+
+
+    // =============================================
+    // BUILD LOCATION FROM CMS COORDINATES
+    // =============================================
+
+    function getCoordinates(name, latitude, longitude) {
+
+        const normalizedName = String(name || "").trim();
+
+        const lat = Number(latitude);
+        const lon = Number(longitude);
+
+        if (!normalizedName) {
+            throw new Error("Weather location name is missing.");
+        }
+
+        if (
+            latitude === null ||
+            latitude === undefined ||
+            longitude === null ||
+            longitude === undefined ||
+            !Number.isFinite(lat) ||
+            !Number.isFinite(lon) ||
+            lat < -90 ||
+            lat > 90 ||
+            lon < -180 ||
+            lon > 180
+        ) {
+            throw new Error(
+                "Valid latitude and longitude are required for " +
+                normalizedName + "."
+            );
+        }
+
+        return {
+            name: normalizedName,
+            latitude: lat,
+            longitude: lon
+        };
+
+    }
+
+
+    // =============================================
+    // GET NWS FORECAST AND CURRENT OBSERVATION
+    // =============================================
+
+    async function getWeather(coordinates) {
+
+        const pointUrl =
+            NWS_BASE_URL +
+            "/points/" +
+            coordinates.latitude +
+            "," +
+            coordinates.longitude;
+
+
+        const pointData = await fetchJson(pointUrl);
+
+        const properties = pointData.properties || {};
+
+        const forecastUrl = properties.forecast;
+        const hourlyUrl = properties.forecastHourly;
+        const stationsUrl = properties.observationStations;
+
+
+        if (!forecastUrl || !hourlyUrl) {
+
+            throw new Error(
+                "NWS forecast links were not available."
+            );
+
+        }
+
+
+        const results = await Promise.allSettled([
+
+            fetchJson(forecastUrl),
+
+            fetchJson(hourlyUrl),
+
+            stationsUrl
+                ? fetchJson(stationsUrl)
+                : Promise.reject(
+                    new Error("Observation stations unavailable.")
+                )
+
+        ]);
+
+
+        const forecastData =
+            results[0].status === "fulfilled"
+                ? results[0].value
+                : null;
+
+        const hourlyData =
+            results[1].status === "fulfilled"
+                ? results[1].value
+                : null;
+
+        const stationsData =
+            results[2].status === "fulfilled"
+                ? results[2].value
+                : null;
+
+
+        let observation = null;
+
+        const station = stationsData?.features?.[0];
+
+        const stationId =
+            station?.properties?.stationIdentifier;
+
+
+        if (stationId) {
+
+            try {
+
+                const observationData = await fetchJson(
+                    NWS_BASE_URL +
+                    "/stations/" +
+                    encodeURIComponent(stationId) +
+                    "/observations/latest"
+                );
+
+                observation =
+                    observationData.properties || null;
+
+            } catch (error) {
+
+                console.warn(
+                    "CURRENT OBSERVATION UNAVAILABLE:",
+                    error
+                );
+
+            }
+
+        }
+
+
+        return {
+            location: coordinates.name,
+            latitude: coordinates.latitude,
+            longitude: coordinates.longitude,
+            forecast: forecastData?.properties?.periods || [],
+            hourly: hourlyData?.properties?.periods || [],
+            observation: observation
+        };
+
+    }
+
+
+    // =============================================
+    // TEMPERATURE FORMAT
+    // =============================================
+
+    function formatTemperature(value) {
+
+        if (
+            value === null ||
+            value === undefined ||
+            Number.isNaN(Number(value))
+        ) {
+            return "N/A";
+        }
+
+        return Math.round(Number(value)) + "°F";
+
+    }
+
+
+    // =============================================
+    // DISPLAY WEATHER CARD
+    // =============================================
+
+    function renderWeather(card, weather) {
+
+        if (!card) {
+            return;
+        }
+
+        const heading = card.querySelector("h3");
+
+        if (heading) {
+            heading.textContent = weather.location.toUpperCase();
+        }
+
+
+        const content = createWeatherContent(card);
+
+        if (!content) {
+            return;
+        }
+
+
+        const observation = weather.observation;
+
+        const currentTemperature =
+            observation?.temperature?.value !== null &&
+            observation?.temperature?.value !== undefined
+                ? Math.round(
+                    observation.temperature.value * 9 / 5 + 32
+                )
+                : null;
+
+
+        const currentCondition =
+            observation?.textDescription ||
+            weather.hourly[0]?.shortForecast ||
+            "Conditions unavailable";
+
+
+        const windSpeed =
+            observation?.windSpeed?.value !== null &&
+            observation?.windSpeed?.value !== undefined
+                ? Math.round(
+                    observation.windSpeed.value * 0.621371
+                ) + " mph"
+                : "Unavailable";
+
+
+        const humidity =
+            observation?.relativeHumidity?.value !== null &&
+            observation?.relativeHumidity?.value !== undefined
+                ? Math.round(observation.relativeHumidity.value) + "%"
+                : "Unavailable";
+
+
+        const forecast = weather.forecast.slice(0, 4);
+
+
+        const forecastMarkup = forecast.map(function (period) {
+
+            return `
+                <div class="weather-forecast-period">
+
+                    <strong>${safeText(period.name)}</strong>
+
+                    <span>${safeText(period.shortForecast)}</span>
+
+                    <b>${formatTemperature(period.temperature)}</b>
+
+                </div>
+            `;
+
+        }).join("");
+
+
+        const currentTemperatureText =
+            currentTemperature !== null
+                ? currentTemperature + "°F"
+                : "Unavailable";
+
+
+        content.innerHTML = `
+
+            <div class="weather-current">
+
+                <span class="weather-current-label">
+                    CURRENT CONDITIONS
+                </span>
+
+                <strong class="weather-temperature">
+                    ${currentTemperatureText}
+                </strong>
+
+                <p class="weather-condition">
+                    ${safeText(currentCondition)}
+                </p>
+
+            </div>
+
+            <div class="weather-details">
+
+                <span>WIND: ${safeText(windSpeed)}</span>
+
+                <span>HUMIDITY: ${safeText(humidity)}</span>
+
+            </div>
+
+            <div class="weather-forecast">
+
+                <h4>UPCOMING FORECAST</h4>
+
+                ${forecastMarkup || `
+                    <p>Forecast currently unavailable.</p>
+                `}
+
+            </div>
+
+            <p class="weather-updated">
+                Weather data provided by the National Weather Service.
+            </p>
+
+        `;
+
+    }
+
+
+    // =============================================
+    // WEATHER ALERTS
+    // =============================================
+
+    async function showWeatherAlerts(card, coordinates) {
+
+        if (!card) {
+            return;
+        }
+
+        try {
+
+            const url =
+                NWS_BASE_URL +
+                "/alerts/active?point=" +
+                coordinates.latitude +
+                "," +
+                coordinates.longitude;
+
+
+            const data = await fetchJson(url);
+
+            const alerts = (data.features || []).map(function (feature) {
+
+                const properties = feature.properties || {};
+
+                return {
+                    event: properties.event || "Weather Alert",
+                    headline: properties.headline || "",
+                    severity: properties.severity || "Unknown"
+                };
+
+            });
+
+
+            let alertBox = card.querySelector(".weather-alerts");
+
+            if (!alertBox) {
+
+                alertBox = document.createElement("div");
+
+                alertBox.className = "weather-alerts";
+
+                card.appendChild(alertBox);
+
+            }
+
+
+            if (!alerts.length) {
+
+                alertBox.innerHTML = `
+                    <p class="weather-no-alerts">
+                        NO ACTIVE WEATHER ALERTS
+                    </p>
+                `;
+
+                return;
+
+            }
+
+
+            alertBox.innerHTML = `
+                <h4>WEATHER ALERTS</h4>
+
+                ${alerts.map(function (alert) {
+
+                    return `
+                        <div class="weather-alert-item">
+
+                            <strong>${safeText(alert.event)}</strong>
+
+                            <span>${safeText(alert.severity)}</span>
+
+                            <p>${safeText(alert.headline)}</p>
+
+                        </div>
+                    `;
+
+                }).join("")}
+            `;
+
+
+        } catch (error) {
+
+            console.warn(
+                "WEATHER ALERTS UNAVAILABLE:",
+                error
+            );
+
+        }
+
+    }
+
+
+    // =============================================
+    // LOAD WEATHER SETTINGS FROM CMS
+    // =============================================
+
+    let weatherRefreshInProgress = false;
+
+    async function initializeWeather() {
+
+        if (weatherRefreshInProgress) {
+            return;
+        }
+
+        weatherRefreshInProgress = true;
+
+        try {
+
+            const settings =
+                await loadJson(WEATHER_SETTINGS_URL);
+
+
+            // WEATHER DISABLED IN CMS
+
+            if (settings.weather_enabled !== true) {
+
+                if (primaryCard) {
+                    primaryCard.hidden = true;
+                }
+
+                if (secondaryCard) {
+                    secondaryCard.hidden = true;
+                }
+
+                return;
+
+            }
+
+
+            // PRIMARY LOCATION
+
+            const primaryLocation = getCoordinates(
+                settings.primary_location || "Fresno, CA",
+                settings.primary_latitude,
+                settings.primary_longitude
+            );
+
+
+            if (primaryCard) {
+
+                primaryCard.hidden = false;
+
+                weatherMessage(
+                    primaryCard,
+                    "LOADING LIVE WEATHER..."
+                );
+
+            }
+
+
+            // SECOND LOCATION
+
+            const secondEnabled =
+                settings.secondary_weather_enabled === true;
+
+            const secondaryLocationName =
+                String(settings.secondary_location || "").trim();
+
+
+            if (secondaryCard) {
+
+                secondaryCard.hidden =
+                    !(secondEnabled && secondaryLocationName);
+
+            }
+
+
+            // LOAD PRIMARY WEATHER
+
+            if (primaryCard) {
+
+                try {
+
+                    const primaryWeather =
+                        await getWeather(primaryLocation);
+
+                    renderWeather(
+                        primaryCard,
+                        primaryWeather
+                    );
+
+                    showWeatherAlerts(
+                        primaryCard,
+                        primaryLocation
+                    );
+
+                } catch (error) {
+
+                    console.error(
+                        "PRIMARY WEATHER ERROR:",
+                        error
+                    );
+
+                    weatherMessage(
+                        primaryCard,
+                        "LIVE WEATHER CURRENTLY UNAVAILABLE"
+                    );
+
+                }
+
+            }
+
+
+            // LOAD SECOND WEATHER LOCATION
+
+            if (
+                secondEnabled &&
+                secondaryLocationName &&
+                secondaryCard
+            ) {
+
+                weatherMessage(
+                    secondaryCard,
+                    "LOADING LIVE WEATHER..."
+                );
+
+
+                try {
+
+                    const secondaryLocation = getCoordinates(
+                        secondaryLocationName,
+                        settings.secondary_latitude,
+                        settings.secondary_longitude
+                    );
+
+                    const secondaryWeather =
+                        await getWeather(secondaryLocation);
+
+                    renderWeather(
+                        secondaryCard,
+                        secondaryWeather
+                    );
+
+                    showWeatherAlerts(
+                        secondaryCard,
+                        secondaryLocation
+                    );
+
+                } catch (error) {
+
+                    console.error(
+                        "SECONDARY WEATHER ERROR:",
+                        error
+                    );
+
+                    weatherMessage(
+                        secondaryCard,
+                        "LIVE WEATHER CURRENTLY UNAVAILABLE"
+                    );
+
+                }
+
+            }
+
+        } catch (error) {
+
+            console.error(
+                "WEATHER SETTINGS ERROR:",
+                error
+            );
+
+            if (primaryCard) {
+                weatherMessage(
+                    primaryCard,
+                    "WEATHER SETTINGS COULD NOT BE LOADED"
+                );
+            }
+
+            if (secondaryCard) {
+                weatherMessage(
+                    secondaryCard,
+                    "WEATHER SETTINGS COULD NOT BE LOADED"
+                );
+            }
+
+        } finally {
+
+            weatherRefreshInProgress = false;
+
+        }
+
+    }
+
+
+    // INITIAL WEATHER LOAD
+
+    initializeWeather();
+
+
+    // REFRESH WEATHER EVERY 30 MINUTES
+
+    window.setInterval(function () {
+
+        initializeWeather();
+
+    }, 30 * 60 * 1000);
+
+});
+
+
+/* =============================================
+   END OF MAIN JAVASCRIPT
+============================================= */
