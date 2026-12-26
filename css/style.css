@@ -876,11 +876,17 @@ h3 {
     text-align: center;
 }
 
+/* =========================================
+   HAUNT THEME CARD IMAGES
+========================================= */
+
 .event-card img {
     display: block;
     width: 100%;
+    height: auto;
     aspect-ratio: 16 / 10;
-    object-fit: cover;
+    object-fit: contain;
+    background-color: #111014;
 }
 
 .event-card-content {
@@ -1712,47 +1718,51 @@ h3 {
 }
 
 
+
 /* =========================================
-   DARK CARNAVAL PAGE
+   DARK CARNIVAL PAGE
 ========================================= */
 
-/* DARK CARNAVAL INTRODUCTION */
+/* DARK CARNIVAL INTRODUCTION */
 
-.dark-carnaval-hero {
-    padding: 40px 5%;
-    background-color: rgba(17, 16, 20, 0.82);
+.dark-carnival-hero {
+    padding: 55px 5%;
+    background-color: rgba(17, 16, 20, 0.88);
 }
 
-.dark-carnaval-main-placeholder {
-    display: flex;
+.dark-carnival-hero .row {
     align-items: center;
-    justify-content: center;
-    width: 100%;
-    min-height: 280px;
-    padding: 20px;
-    background-color: rgba(39, 36, 51, 0.9);
-    border: 1px solid var(--burgundy);
-    color: var(--silver);
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    text-align: center;
+    max-width: 1250px;
+    margin: 0 auto;
 }
 
-.dark-carnaval-heading h1 {
-    margin-bottom: 8px;
+.dark-carnival-hero img {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    max-height: 430px;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+.dark-carnival-heading {
+    padding: 20px;
+}
+
+.dark-carnival-heading h1 {
+    margin-bottom: 12px;
     font-size: clamp(32px, 4vw, 48px);
     letter-spacing: 2px;
 }
 
-.dark-carnaval-heading p {
+.dark-carnival-heading p {
     margin-bottom: 18px;
     color: var(--silver);
     font-size: 19px;
     font-weight: 600;
 }
 
-.dark-carnaval-heading-line {
+.dark-carnival-heading-line {
     width: 100%;
     height: 2px;
     background-color: var(--crimson);
@@ -1761,120 +1771,122 @@ h3 {
 
 /* THE STORY */
 
-.dark-carnaval-story {
-    padding: 35px 5%;
-    background-color: rgba(17, 16, 20, 0.88);
+.dark-carnival-story {
+    padding: 50px 5%;
+    background-color: rgba(17, 16, 20, 0.92);
+    text-align: center;
 }
 
-.dark-carnaval-story h2,
-.dark-carnaval-video-section h2,
-.dark-carnaval-gallery h2 {
-    margin-bottom: 20px;
+.dark-carnival-story h2,
+.dark-carnival-video-section h2,
+.dark-carnival-gallery h2 {
+    margin-bottom: 22px;
     font-size: clamp(25px, 3vw, 34px);
     letter-spacing: 2px;
 }
 
-.dark-carnaval-story p {
-    max-width: 1100px;
+.dark-carnival-story p {
+    max-width: 850px;
     margin: 0 auto;
     color: var(--silver);
-    font-size: 16px;
+    font-size: 17px;
     line-height: 1.9;
 }
 
 
-/* YOUTUBE VIDEO */
+/* YOUTUBE SECTION */
 
-.dark-carnaval-video-section {
-    padding: 40px 5%;
-    background-color: rgba(17, 16, 20, 0.75);
+.dark-carnival-video-section {
+    padding: 45px 5%;
+    background-color: rgba(17, 16, 20, 0.82);
     text-align: center;
 }
 
-.dark-carnaval-video-section > .container > p {
+.dark-carnival-video-section > .container > p {
+    max-width: 750px;
+    margin: 0 auto 22px;
     color: var(--silver);
-    font-size: 14px;
+    font-size: 15px;
+    line-height: 1.8;
 }
 
-.dark-carnaval-video {
-    width: 100%;
-    max-width: 950px;
-    aspect-ratio: 16 / 9;
-    margin: 25px auto 12px;
-    overflow: hidden;
-    border: 2px solid var(--burgundy);
-    box-shadow: 0 0 20px rgba(139, 16, 28, 0.35);
-}
-
-.dark-carnaval-video iframe {
-    display: block;
-    width: 100%;
-    height: 100%;
-    border: 0;
-}
-
-.dark-carnaval-video-fallback a {
+.dark-carnival-video-fallback a {
+    display: inline-block;
+    margin: 10px 0;
+    padding: 14px 30px;
+    border: 2px solid var(--silver);
+    border-radius: 3px;
+    background-color: var(--crimson);
     color: var(--silver);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: bold;
     letter-spacing: 1px;
-    text-decoration: underline;
+    text-decoration: none;
+    transition: all 0.3s ease;
 }
 
-.dark-carnaval-video-fallback a:hover {
-    color: var(--crimson);
+.dark-carnival-video-fallback a:hover {
+    border-color: var(--crimson);
+    background-color: var(--smoky-purple);
+    color: var(--silver);
 }
 
 
 /* THREE-PHOTO GALLERY */
 
-.dark-carnaval-gallery {
-    padding: 40px 5%;
-    background-color: rgba(17, 16, 20, 0.88);
-    text-align: center;
-}
-
-.dark-carnaval-gallery-placeholder {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    padding: 15px;
-    background-color: rgba(39, 36, 51, 0.9);
-    border: 1px solid var(--burgundy);
-    color: var(--silver);
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    text-align: center;
-}
-
-
-/* BOOK DARK CARNAVAL */
-
-.dark-carnaval-booking {
-    padding: 45px 20px;
+.dark-carnival-gallery {
+    padding: 50px 5%;
     background-color: rgba(17, 16, 20, 0.92);
+    text-align: center;
+}
+
+.dark-carnival-gallery .row {
+    max-width: 1250px;
+    margin: 0 auto;
+    align-items: stretch;
+}
+
+.dark-carnival-gallery img {
+    display: block;
+    width: 100%;
+    height: 300px;
+    object-fit: contain;
+    padding: 5px;
+    background-color: rgba(17, 16, 20, 0.95);
+    border: 1px solid var(--burgundy);
+    transition: box-shadow 0.3s ease;
+}
+
+.dark-carnival-gallery img:hover {
+    box-shadow: 0 0 18px rgba(139, 16, 28, 0.55);
+}
+
+
+/* BOOK DARK CARNIVAL */
+
+.dark-carnival-booking {
+    padding: 55px 20px;
+    background-color: rgba(17, 16, 20, 0.95);
     border-top: 1px solid var(--burgundy);
     text-align: center;
 }
 
-.dark-carnaval-booking h2 {
-    margin-bottom: 12px;
+.dark-carnival-booking h2 {
+    margin-bottom: 18px;
     font-size: clamp(25px, 3vw, 35px);
     letter-spacing: 2px;
 }
 
-.dark-carnaval-booking > .container > p {
+.dark-carnival-booking > .container > p {
     color: var(--silver);
-    font-size: 14px;
+    font-size: 15px;
+    line-height: 1.8;
 }
 
-.dark-carnaval-book-button {
+.dark-carnival-book-button {
     display: inline-block;
-    margin: 15px 0;
-    padding: 13px 30px;
+    margin: 18px 0;
+    padding: 14px 32px;
     border: 2px solid var(--silver);
     border-radius: 3px;
     background-color: var(--crimson);
@@ -1886,63 +1898,81 @@ h3 {
     transition: all 0.3s ease;
 }
 
-.dark-carnaval-book-button:hover {
+.dark-carnival-book-button:hover {
     border-color: var(--crimson);
     background-color: var(--smoky-purple);
     color: var(--silver);
 }
 
-.dark-carnaval-booking .dark-carnaval-booking-note {
+.dark-carnival-booking .dark-carnival-booking-note {
     max-width: 750px;
     margin: 12px auto 0;
-    color: rgba(208, 205, 208, 0.75);
-    font-size: 11px;
+    color: rgba(208, 205, 208, 0.8);
+    font-size: 12px;
     line-height: 1.7;
 }
 
 
-/* DARK CARNAVAL MOBILE LAYOUT */
+/* DARK CARNIVAL TABLET LAYOUT */
 
-@media (max-width: 767px) {
+@media (max-width: 991px) {
 
-    .dark-carnaval-hero {
-        padding: 25px 5%;
-        text-align: center;
+    .dark-carnival-hero {
+        padding: 40px 4%;
     }
 
-    .dark-carnaval-main-placeholder {
-        min-height: 220px;
+    .dark-carnival-hero img {
+        max-height: 360px;
     }
 
-    .dark-carnaval-heading {
-        padding-top: 10px;
-    }
-
-    .dark-carnaval-heading-line {
-        max-width: 400px;
-        margin: 0 auto;
-    }
-
-    .dark-carnaval-story,
-    .dark-carnaval-video-section,
-    .dark-carnaval-gallery {
-        padding: 30px 5%;
-    }
-
-    .dark-carnaval-story p {
-        font-size: 14px;
-    }
-
-    .dark-carnaval-gallery-placeholder {
-        aspect-ratio: 16 / 9;
-    }
-
-    .dark-carnaval-booking {
-        padding: 35px 18px;
+    .dark-carnival-gallery img {
+        height: 250px;
     }
 
 }
 
+
+/* DARK CARNIVAL MOBILE LAYOUT */
+
+@media (max-width: 767px) {
+
+    .dark-carnival-hero {
+        padding: 30px 5%;
+        text-align: center;
+    }
+
+    .dark-carnival-hero img {
+        max-height: 300px;
+    }
+
+    .dark-carnival-heading {
+        padding: 20px 5px 5px;
+    }
+
+    .dark-carnival-heading-line {
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    .dark-carnival-story,
+    .dark-carnival-video-section,
+    .dark-carnival-gallery {
+        padding: 35px 5%;
+    }
+
+    .dark-carnival-story p {
+        font-size: 15px;
+    }
+
+    .dark-carnival-gallery img {
+        height: 260px;
+    }
+
+    .dark-carnival-booking {
+        padding: 40px 18px;
+    }
+
+}
 
 /* ========================================
    INSANE ASYLUM PAGE
@@ -3779,46 +3809,55 @@ body::before {
 }
 
 /* =========================================
-   DARK CARNAVAL 18+ ADMISSION RIBBON
+   DARK CARNIVAL 18+ ADMISSION RIBBON
    ========================================= */
 
-.dark-carnaval-card {
-    position: relative;
+.dark-carnival-card {
     overflow: hidden;
 }
 
-.dark-carnaval-ribbon {
+.dark-carnival-image {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.dark-carnival-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.dark-carnival-ribbon {
     position: absolute;
-    top: 18px;
-    right: -38px;
+    bottom: 0;
+    left: 0;
     z-index: 10;
 
-    width: 150px;
-    padding: 8px 0;
+    width: 100%;
+    padding: 9px 12px;
 
-    background: #8b1020;
+    background: rgba(139, 16, 32, 0.95);
     color: #ffffff;
 
     font-family: 'Montserrat', sans-serif;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 800;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
     text-align: center;
 
-    transform: rotate(45deg);
+    border-top: 1px solid rgba(255, 255, 255, 0.5);
 
-    border-top: 1px solid rgba(255, 255, 255, 0.4);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
-
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.5);
     pointer-events: none;
 }
 
 /* =========================================
-   DARK CARNAVAL 18+ PAGE NOTICE
+   DARK CARNIVAL 18+ PAGE NOTICE
    ========================================= */
 
-.dark-carnaval-age-notice {
+.dark-carnival-age-notice {
     max-width: 380px;
     margin: 25px auto 0;
     padding: 16px 20px;
@@ -3843,7 +3882,7 @@ body::before {
     margin-bottom: 5px;
 }
 
-.dark-carnaval-age-notice strong {
+.dark-carnival-age-notice strong {
     display: block;
     color: #d3263d;
     font-size: 25px;
@@ -4962,7 +5001,7 @@ body::before {
 }
 
 /* ========================================= */
-/* DARK CARNAVAL 18+ AGE GATE */
+/* DARK CARNIVAL 18+ AGE GATE */
 /* ========================================= */
 
 body.age-gate-active {
@@ -5139,35 +5178,35 @@ body.age-gate-active > footer {
 }
 
 
-/* DARK CARNAVAL ADMISSION RULES */
+/* DARK CARNIVAL ADMISSION RULES */
 
-.dark-carnaval-age-notice .age-notice-description {
+.dark-carnival-age-notice .age-notice-description {
     text-align: center;
 }
 
-.dark-carnaval-age-notice .age-notice-description h3 {
+.dark-carnival-age-notice .age-notice-description h3 {
     text-align: center;
     margin-bottom: 15px;
 }
 
-.dark-carnaval-age-notice .age-notice-description ul {
+.dark-carnival-age-notice .age-notice-description ul {
     padding-left: 22px;
     margin: 0;
 }
 
-.dark-carnaval-age-notice .age-notice-description li {
+.dark-carnival-age-notice .age-notice-description li {
     margin-bottom: 10px;
     line-height: 1.6;
 }
 
-.dark-carnaval-age-notice .age-notice-description li:last-child {
+.dark-carnival-age-notice .age-notice-description li:last-child {
     margin-bottom: 0;
 }
 
 
-/* DARK CARNAVAL RECTANGULAR AGE NOTICE */
+/* DARK CARNIVAL RECTANGULAR AGE NOTICE */
 
-.dark-carnaval-age-notice {
+.dark-carnival-age-notice {
     width: 100%;
     max-width: 100%;
     padding: 18px 24px;
@@ -5178,79 +5217,79 @@ body.age-gate-active > footer {
     box-shadow: 0 0 12px rgba(158, 27, 50, 0.2);
 }
 
-.dark-carnaval-age-notice > strong {
+.dark-carnival-age-notice > strong {
     display: block;
     text-align: center;
     margin-bottom: 12px;
 }
 
-.dark-carnaval-age-notice .age-notice-description h3 {
+.dark-carnival-age-notice .age-notice-description h3 {
     text-align: center;
     margin-bottom: 12px;
 }
 
-.dark-carnaval-age-notice .age-notice-description ul {
+.dark-carnival-age-notice .age-notice-description ul {
     padding-left: 22px;
     margin-bottom: 0;
     text-align: left;
 }
 
-.dark-carnaval-age-notice .age-notice-description li {
+.dark-carnival-age-notice .age-notice-description li {
     margin-bottom: 6px;
     line-height: 1.4;
 }
 
-.dark-carnaval-age-notice .age-notice-description li:last-child {
+.dark-carnival-age-notice .age-notice-description li:last-child {
     margin-bottom: 0;
 }
 
 
-/* DARK CARNAVAL WARNING SPACING */
+/* DARK CARNIVAL WARNING SPACING */
 
-.dark-carnaval-age-notice {
+.dark-carnival-age-notice {
     height: auto;
     min-height: 0;
     padding: 16px 24px;
 }
 
-.dark-carnaval-age-notice .age-notice-description h3 {
+.dark-carnival-age-notice .age-notice-description h3 {
     margin-top: 4px;
     margin-bottom: 8px;
 }
 
-.dark-carnaval-age-notice .age-notice-description ul {
+.dark-carnival-age-notice .age-notice-description ul {
     margin-top: 0;
     margin-bottom: 0;
 }
 
-.dark-carnaval-age-notice .age-notice-description li {
+.dark-carnival-age-notice .age-notice-description li {
     margin-bottom: 5px;
     line-height: 1.45;
 }
 
-.dark-carnaval-age-notice .age-notice-description li:last-child {
+.dark-carnival-age-notice .age-notice-description li:last-child {
     margin-bottom: 0;
 }
 
 /* MOBILE LAYOUT */
 
 @media (max-width: 767px) {
-    .dark-carnaval-age-notice {
+    .dark-carnival-age-notice {
         width: 100%;
         padding: 16px;
     }
 }
 
 
-/* DARK CARNAVAL 18+ HEADING */
+/* DARK CARNIVAL 18+ HEADING */
 
-.dark-carnaval-age-notice > strong {
+.dark-carnival-age-notice > strong {
     font-size: 30px;
     margin-bottom: 3px;
     line-height: 1.1;
 }
 
-.dark-carnaval-age-notice .age-notice-description h3 {
+.dark-carnival-age-notice .age-notice-description h3 {
     margin-top: 3px;
     margin-bottom: 8px;
 }
@@ -6235,10 +6274,10 @@ body h2 {
 }
 
 body h3 {
-    color: var(--neon-red) !important;
-    font-family: 'Capture it', Arial, sans-serif !important;
-    text-shadow: none !important;
-    animation: h3-neon-flicker 3.9s infinite !important;
+    color: var(--neon-red);
+    font-family: 'Capture it', Arial, sans-serif;
+    text-shadow: none;
+    animation: h3-neon-flicker 3.9s infinite;
 }
 
 /* Heading hover/focus stays neon red with no shadow. */
@@ -7303,9 +7342,9 @@ MATCH INDEX PAGE HERO BUTTONS
     line-height: 1.8;
 }
 
-/* DARK CARNAVAL NOTICE */
+/* DARK CARNIVAL NOTICE */
 
-.experience-age-policy .dark-carnaval-age-notice {
+.experience-age-policy .dark-carnival-age-notice {
     max-width: 900px;
     margin: 22px auto 0;
     padding: 18px 20px;
@@ -7391,7 +7430,7 @@ MATCH INDEX PAGE HERO BUTTONS
         font-size: 13px;
     }
 
-    .experience-age-policy .dark-carnaval-age-notice {
+    .experience-age-policy .dark-carnival-age-notice {
         padding: 15px 12px;
     }
 
@@ -8332,3 +8371,558 @@ MATCH INDEX PAGE HERO BUTTONS
 
 }
 
+
+/* =========================================
+   THE FORGOTTEN WARD PAGE
+   MATCHES THE RAVENSVILLE MASTER LAYOUT
+========================================= */
+
+
+/* =========================================
+   MAIN PAGE
+========================================= */
+
+.forgotten-ward-page {
+    width: 100%;
+    padding-bottom: 0;
+}
+
+
+/* =========================================
+   FORGOTTEN WARD HERO
+========================================= */
+
+.forgotten-ward-hero {
+    padding: 40px 5%;
+    background-color: rgba(17, 16, 20, 0.82);
+}
+
+.forgotten-ward-hero .row {
+    align-items: center;
+}
+
+.coming-soon-logo {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    max-height: 340px;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+.forgotten-ward-heading {
+    padding: 15px 0;
+}
+
+.forgotten-ward-heading h1 {
+    margin-bottom: 8px;
+    color: var(--silver);
+    font-size: clamp(32px, 4vw, 48px);
+    letter-spacing: 2px;
+    line-height: 1.2;
+}
+
+.forgotten-ward-heading p {
+    margin-bottom: 18px;
+    color: var(--silver);
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.7;
+}
+
+.forgotten-ward-heading p:last-child {
+    margin-top: 18px;
+    color: var(--crimson);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.forgotten-ward-divider {
+    width: 100%;
+    height: 2px;
+    background-color: var(--crimson);
+}
+
+
+/* =========================================
+   THE STORY
+========================================= */
+
+.forgotten-ward-story {
+    padding: 35px 5%;
+    background-color: rgba(17, 16, 20, 0.88);
+    border-top: 1px solid var(--burgundy);
+}
+
+.forgotten-ward-story h2,
+.forgotten-ward-video-section h2,
+.forgotten-ward-gallery h2 {
+    margin-bottom: 20px;
+    color: var(--silver);
+    font-size: clamp(25px, 3vw, 34px);
+    letter-spacing: 2px;
+}
+
+.forgotten-ward-story p {
+    max-width: 1100px;
+    margin: 0 auto 20px;
+    color: var(--silver);
+    font-size: 16px;
+    line-height: 1.9;
+    white-space: pre-line;
+}
+
+.forgotten-ward-story .forgotten-ward-final-line {
+    margin-top: 25px;
+    margin-bottom: 0;
+    color: var(--crimson);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-align: center;
+}
+
+
+/* =========================================
+   VIDEO SECTION
+========================================= */
+
+.forgotten-ward-video-section {
+    padding: 40px 5%;
+    background-color: rgba(17, 16, 20, 0.75);
+    text-align: center;
+}
+
+.forgotten-ward-video-section > .container > p {
+    color: var(--silver);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   THREE-PHOTO GALLERY
+========================================= */
+
+.forgotten-ward-gallery {
+    width: 100%;
+    padding: 40px 5%;
+    background-color: rgba(17, 16, 20, 0.88);
+    text-align: center;
+}
+
+.forgotten-ward-gallery .row {
+    align-items: stretch;
+}
+
+.forgotten-ward-photo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 220px;
+    padding: 20px;
+    border: 1px solid var(--burgundy);
+    background-color: rgba(39, 36, 51, 0.9);
+    color: var(--silver);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-align: center;
+    transition: box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.forgotten-ward-photo:hover {
+    border-color: var(--crimson);
+    box-shadow: 0 0 16px rgba(139, 16, 28, 0.5);
+}
+
+
+/* =========================================
+   COMING SOON SECTION
+========================================= */
+
+.forgotten-ward-coming {
+    width: 100%;
+    padding: 35px 20px;
+    background-color: rgba(17, 16, 20, 0.92);
+    border-top: 1px solid var(--burgundy);
+    text-align: center;
+}
+
+.forgotten-ward-coming .coming-soon-logo {
+    width: 100%;
+    max-width: 650px;
+    max-height: 360px;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+
+/* =========================================
+   FORGOTTEN WARD BOOKING
+   MATCHES RAVENSVILLE BOOKING
+========================================= */
+
+.forgotten-ward-booking {
+    padding: 45px 20px;
+    background-color: rgba(17, 16, 20, 0.92);
+    border-top: 1px solid var(--burgundy);
+    text-align: center;
+}
+
+.forgotten-ward-booking h2 {
+    margin-bottom: 12px;
+    color: var(--silver);
+    font-size: clamp(25px, 3vw, 35px);
+    letter-spacing: 2px;
+}
+
+.forgotten-ward-booking > .container > p {
+    color: var(--silver);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.forgotten-ward-booking .experience-action-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 25px auto 18px;
+}
+
+.forgotten-ward-booking .experience-ticket-button,
+.forgotten-ward-booking .ravensville-book-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 180px;
+    min-height: 48px;
+    margin: 0;
+    padding: 14px 22px;
+    border: 1px solid var(--crimson);
+    border-radius: 3px;
+    background-color: var(--crimson);
+    color: var(--silver);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.forgotten-ward-booking .experience-ticket-button:hover,
+.forgotten-ward-booking .experience-ticket-button:focus-visible,
+.forgotten-ward-booking .ravensville-book-button:hover,
+.forgotten-ward-booking .ravensville-book-button:focus-visible {
+    border-color: var(--silver);
+    background-color: transparent;
+    color: var(--silver);
+    outline: none;
+}
+
+.forgotten-ward-booking .forgotten-ward-booking-note {
+    max-width: 750px;
+    margin: 12px auto 0;
+    color: rgba(208, 205, 208, 0.75);
+    font-size: 11px;
+}
+
+
+/* =========================================
+   SHARED FEATURE STRIP
+========================================= */
+
+.forgotten-ward-page + .experience-features {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 30px 5%;
+    background-color: #111014;
+    background-image: none;
+    border-top: 1px solid rgba(208, 205, 208, 0.15);
+    border-bottom: 1px solid rgba(208, 205, 208, 0.15);
+}
+
+.forgotten-ward-page + .experience-features .container {
+    width: 100%;
+    max-width: 1200px;
+    padding: 0;
+}
+
+.forgotten-ward-page + .experience-features .row {
+    align-items: center;
+    row-gap: 20px;
+}
+
+.forgotten-ward-page + .experience-features .col-6 {
+    padding: 12px 18px;
+}
+
+.forgotten-ward-page + .experience-features .col-lg-3:not(:last-child) {
+    border-right: 1px solid rgba(208, 205, 208, 0.18);
+}
+
+.forgotten-ward-page + .experience-features h3 {
+    margin: 0 0 8px;
+    color: var(--crimson);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.forgotten-ward-page + .experience-features p {
+    margin: 0;
+    color: rgba(208, 205, 208, 0.65);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   TABLET LAYOUT
+========================================= */
+
+@media (max-width: 991px) {
+
+    .forgotten-ward-hero {
+        padding: 30px 4%;
+    }
+
+    .forgotten-ward-heading h1 {
+        font-size: clamp(28px, 4vw, 40px);
+    }
+
+    .forgotten-ward-page + .experience-features .col-lg-3:nth-child(2) {
+        border-right: none;
+    }
+
+    .forgotten-ward-page + .experience-features .col-lg-3:nth-child(1),
+    .forgotten-ward-page + .experience-features .col-lg-3:nth-child(2) {
+        border-bottom: 1px solid rgba(208, 205, 208, 0.18);
+    }
+
+}
+
+
+/* =========================================
+   MOBILE LAYOUT
+========================================= */
+
+@media (max-width: 767px) {
+
+    .forgotten-ward-hero {
+        padding: 25px 5%;
+        text-align: center;
+    }
+
+    .forgotten-ward-hero .row {
+        gap: 15px;
+    }
+
+    .forgotten-ward-hero .coming-soon-logo {
+        max-height: 260px;
+    }
+
+    .forgotten-ward-heading {
+        padding-top: 10px;
+    }
+
+    .forgotten-ward-heading h1 {
+        font-size: clamp(27px, 8vw, 38px);
+    }
+
+    .forgotten-ward-heading p {
+        font-size: 15px;
+    }
+
+    .forgotten-ward-divider {
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    .forgotten-ward-story,
+    .forgotten-ward-video-section,
+    .forgotten-ward-gallery {
+        padding: 30px 5%;
+    }
+
+    .forgotten-ward-story p {
+        font-size: 14px;
+    }
+
+    .forgotten-ward-photo {
+        min-height: 190px;
+    }
+
+    .forgotten-ward-coming {
+        padding: 30px 16px;
+    }
+
+    .forgotten-ward-coming .coming-soon-logo {
+        max-height: 260px;
+    }
+
+    .forgotten-ward-booking {
+        padding: 35px 18px;
+    }
+
+    .forgotten-ward-booking .experience-action-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .forgotten-ward-booking .experience-ticket-button,
+    .forgotten-ward-booking .ravensville-book-button {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .forgotten-ward-page + .experience-features .col-6 {
+        border-right: none;
+    }
+
+}
+
+/* =========================================
+   EXPERIENCE PAGE ANIMATED FOG
+   VISIBLE LAYER OVER THE CORNFIELD HERO
+========================================= */
+
+.experience-page-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.experience-page-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 15% 85%,
+            rgba(210, 210, 215, 0.20),
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 75% 70%,
+            rgba(150, 145, 155, 0.22),
+            transparent 60%
+        ),
+        radial-gradient(
+            ellipse at 50% 100%,
+            rgba(210, 210, 215, 0.18),
+            transparent 50%
+        );
+
+    background-size: 200% 200%;
+
+    animation: experience-fog-drift 18s ease-in-out infinite alternate;
+}
+
+.experience-hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes experience-fog-drift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 60%;
+    }
+
+    100% {
+        background-position: 20% 100%;
+    }
+}
+
+/* =========================================
+   FRIGHT WEAR PRODUCT CARDS
+========================================= */
+
+.fright-wear-image-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #111;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    overflow: hidden;
+}
+
+.fright-wear-image-card img {
+    display: block;
+    width: 100%;
+    height: 540px;
+    object-fit: contain;
+    background: #111;
+}
+
+.fright-wear-image-card h3 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 65px;
+    margin: 0;
+    padding: 12px 8px;
+    color: #e31b23;
+    background: #111;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-align: center;
+    animation: none;
+}
+
+@media (max-width: 767px) {
+    .fright-wear-image-card img {
+        height: auto;
+        max-height: 650px;
+    }
+}
+/* FRIGHT WEAR PRODUCT TITLES */
+
+.fright-wear-image-card h3 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 65px;
+    margin: 0;
+    padding: 12px 8px;
+
+    color: #e31b23;
+    background: #111111;
+
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-align: center;
+}
+/* =========================================
+   HOMEPAGE FRIGHT WEAR FEATURE IMAGE
+========================================= */
+
+.feature-card img.fright-wear-home-image {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+    background-color: #111014;
+}
